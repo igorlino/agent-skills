@@ -10,7 +10,7 @@ Each skill lives in `skills/<name>/` and is installed on its own, without the re
 ## Running tasks (just)
 
 This repository uses the `rich` variant of [justz](https://github.com/igorlino/justz): the command docs live in `config/commands.json`, and `justz` renders and checks them.
-It needs `just`, `justz` and `rumdl`.
+It needs `just`, `justz`, `rumdl`, `uv` and `shellcheck`.
 
 | Task | Command |
 | --- | --- |
@@ -19,6 +19,8 @@ It needs `just`, `justz` and `rumdl`.
 | Lint the Markdown files | `just md-lint` |
 | Fix the Markdown files | `just md-fix` |
 | Check every skill package | `just skills-check` |
+| Check the changelog and the version bumps | `just release-check` |
+| Check and test the scripts | `just scripts-check` |
 
 Run `just ci` before you say a change is done.
 After you add or change a recipe, update `config/commands.json`, then run `justz fmt` and `justz check`.
@@ -30,8 +32,9 @@ After you add or change a recipe, update `config/commands.json`, then run `justz
 | `skills/<name>/SKILL.md` | The entry point of a skill: frontmatter, workflow, rules, a table of references |
 | `skills/<name>/references/` | The longer material, loaded only when needed |
 | `CATALOG.md` | Every skill: what it teaches, the gap it fills, what it leaves out |
+| `CHANGELOG.md` | What changed in each skill version, under `## <skill> v<version> - YYYY-MM-DD` |
 | `evals/<name>.md` | Scenarios to test a skill in a fresh session |
-| `scripts/check/skills.sh` | The checks of `just skills-check` |
+| `scripts/check/` | The checks behind `just skills-check`, `just release-check` and `just scripts-check` |
 | `.claude-plugin/` | The Claude Code plugin and marketplace manifests |
 
 ## Rules for a skill
@@ -47,11 +50,20 @@ After you add or change a recipe, update `config/commands.json`, then run `justz
 - **Keep a skill self-contained.**
   Link only to its own files, or to a full URL.
   `just skills-check` fails on a link that leaves the skill directory.
+- **Keep personal setup out.**
+  A skill must work on any machine: no workstation CLI such as `tz`, no home paths, no skills or settings that exist only in one person's setup.
+  Point to the tool's own install and commands instead.
+  `just skills-check` fails on the common cases.
+- **Ship tests with the scripts.**
+  Put a skill's shell tests in `scripts/tests/*.sh`; `just scripts-check` runs them and ShellChecks every script.
 - **Keep `SKILL.md` an entry point**, under 500 lines: workflow, rules and a table of references.
   Long material goes in `references/`, each with a table of contents.
 - **Write the description as triggers**: when to use the skill and when not to, at most 1024 characters.
   Do not summarize the workflow in it.
-- **Bump `metadata.version`** (SemVer) when a skill changes, and update its `CATALOG.md` entry.
+- **Bump `metadata.version`** (SemVer) when any file in the skill changes: `SKILL.md`, a reference, a script or an asset.
+  Everything under `skills/<name>/` ships to users.
+  Add a `CHANGELOG.md` entry for the new version, and update the skill's `CATALOG.md` entry.
+  `just release-check` fails on a changed skill that kept its version, and on a version with no changelog heading.
 - **Test a new skill in a fresh session** with only the skill and a scenario from `evals/`, on a repository it has not seen.
 
 ## Commits

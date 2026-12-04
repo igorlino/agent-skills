@@ -31,11 +31,23 @@ md-fix:
     @command -v rumdl >/dev/null || { echo "rumdl not found: install it, see https://github.com/rvben/rumdl#installation" >&2; exit 1; }
     rumdl fmt .
 
-[doc('Check every skill: frontmatter, SKILL.md size, links that leave the skill, catalog entry')]
+[doc('Check every skill: frontmatter parsed as YAML, SKILL.md size, links leaving the skill, personal setup, catalog')]
 [group('core')]
 skills-check:
     bash scripts/check/skills.sh
+    @command -v uv >/dev/null || { echo "uv not found: install it, see https://docs.astral.sh/uv/getting-started/installation/" >&2; exit 1; }
+    uv run --quiet --script scripts/check/frontmatter.py
 
-[doc('Everything CI runs: justfile docs, Markdown lint, skill checks')]
+[doc('Check that each skill version has a CHANGELOG.md entry, and that a changed skill has a new version')]
 [group('core')]
-ci: check md-lint skills-check
+release-check:
+    bash scripts/check/release.sh
+
+[doc('ShellCheck and compile the scripts, and run the tests that ship inside skills')]
+[group('core')]
+scripts-check:
+    bash scripts/check/scripts.sh
+
+[doc('Everything CI runs: justfile docs, Markdown lint, skill, release and script checks')]
+[group('core')]
+ci: check md-lint skills-check release-check scripts-check
