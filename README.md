@@ -83,7 +83,7 @@ With the skill, the agent:
 | --- | --- |
 | A claim in a skill that is wrong for your tool version | Open an [issue](https://github.com/igorlino/agent-skills/issues) with the tool version, the command and what it printed |
 | A tool that needs a skill | Open an issue: say what agents get wrong with it today |
-| A change to make | Read [AGENTS.md](AGENTS.md); `just` lists the commands, and `just ci` must pass (needs `just`, [justz](https://github.com/igorlino/justz) and rumdl) |
+| A change to make | Read [AGENTS.md](AGENTS.md); `just` lists the commands, and `just ci` must pass (needs `just`, [justz](https://github.com/igorlino/justz), rumdl, uv and shellcheck) |
 
 ## License
 

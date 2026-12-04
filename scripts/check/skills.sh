@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Check every skill package under skills/: the frontmatter fields, the size of
-# SKILL.md, links that leave the skill directory, and a CATALOG.md entry.
+# SKILL.md, links that leave the skill directory, personal setup (the `tz` CLI,
+# home paths) and a CATALOG.md entry.
 # Usage: scripts/check/skills.sh [skills-dir]   (default: skills)
 # Exit codes: 0 every skill passes, 1 a skill fails a check.
 set -euo pipefail
@@ -10,6 +11,8 @@ skills_dir="${1:-$root/skills}"
 catalog="$root/CATALOG.md"
 max_lines=500
 max_desc=1024
+# The workstation CLI `tz` and its repository, and home directories.
+personal='\btz (ai|apps|sbx|sec|setup|tool|update)\b|\b(w?toolz)\b|~/projects/|/home/[a-z]|/Users/[A-Za-z]'
 fail=0
 
 err() {
@@ -72,6 +75,11 @@ for skill_md in "$skills_dir"/*/SKILL.md; do
     while IFS= read -r hit; do
         err "$name" "link leaves the skill directory: $hit"
     done < <(grep -rnoE '\]\(\.\./[^)]*\)' "$dir" --include='*.md' | sed "s|^$dir/||")
+
+    # A skill is public: no command, path or name from one person's machine.
+    while IFS= read -r hit; do
+        err "$name" "personal setup leaks into the skill: $hit"
+    done < <(grep -rnoE "$personal" "$dir" | sed "s|^$dir/||")
 
     grep -Fq "skills/$name/" "$catalog" 2>/dev/null || err "$name" "CATALOG.md has no entry that links to skills/$name/"
 done

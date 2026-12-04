@@ -17,8 +17,14 @@ jobs:
     runs-on: ubuntu-latest
     env:
       JUSTZ_VERSION: v0.10.0
+      UV_VERSION: 0.13.12
+      # release-check compares each skill with this commit: the pull request's
+      # base, or the commit before the push.
+      SKILLS_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # release-check needs the base commit
       - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
       - uses: rvben/rumdl@ba563d6780c6119bd526c869a730b492c1ad54e5 # v0.3.5
         with:
@@ -28,4 +34,6 @@ jobs:
         run: |
           curl -fsSL "https://raw.githubusercontent.com/igorlino/justz/${JUSTZ_VERSION}/install.sh" | sh -s -- --version "${JUSTZ_VERSION}"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Install uv
+        run: curl -fsSL "https://astral.sh/uv/${UV_VERSION}/install.sh" | env UV_NO_MODIFY_PATH=1 sh
       - run: just ci
