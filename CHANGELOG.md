@@ -6,6 +6,15 @@ A heading names the skill and that version: `## <skill> v<version> - YYYY-MM-DD`
 
 Entries are sorted by date, newest first.
 
+## biometric-1password v4.0.0 - 2026-12-04
+
+### New
+
+- First public release; versions 1 to 3 were private.
+  Choosing between `op run`, `op inject` and `op read`, conduct around the approval prompt, empty secrets with exit code 0, the limits of `op run` masking, WSL, service-account fallback, and storing a secret from a shell with no terminal.
+  Reproduced on 1Password CLI 2.42.0 (Windows `op.exe` from WSL2).
+  `scripts/op-helpers.sh` with its test, `scripts/live-check.sh`, and `references/op.just`.
+
 ## readme-banner-authoring v0.1.0 - 2026-12-04
 
 ### New

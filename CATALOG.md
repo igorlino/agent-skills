@@ -7,6 +7,7 @@ A skill is listed here only when it teaches something an agent cannot get from t
 | --- | --- | --- |
 | [rumdl](skills/rumdl/SKILL.md) | Tool | Adopting, tuning and reviewing the rumdl Markdown linter in a repository |
 | [readme-banner-authoring](skills/readme-banner-authoring/SKILL.md) | Practice | An SVG banner for a README with a terminal demo: what to show, where it renders, motion and alt text |
+| [biometric-1password](skills/biometric-1password/SKILL.md) | Tool | Reading 1Password secrets from an agent shell through the desktop app: the mechanism, the approval prompt, and keeping the value out of the transcript |
 
 ## Skills in other repositories
 
@@ -95,3 +96,56 @@ Three make social or ad banners, or generate raster art with an image model.
 **Tested with:** fontTools 4.69.1, Playwright 1.65.3 with Chromium 159 and Firefox 159, WebKit 26.5, `@vscode/vsce` 4.1.1 and `readme_renderer` 46.0, on the banner of [justz](https://github.com/igorlino/justz).
 In fresh agent sessions on `ducaale/xh` and `simonw/sqlite-utils` (scenarios 1 and 2 in [evals/readme-banner-authoring.md](evals/readme-banner-authoring.md)), both passed; the baseline with `beautify-github-readme` alone made a GIF that loops forever, with no drift check.
 After the fixes, a second fresh session on `sharkdp/fd` passed scenario 1, and its drift check failed on an edited line, a stale SVG and swapped lines.
+
+## biometric-1password
+
+**Install:** `npx skills add igorlino/agent-skills --skill biometric-1password`
+
+**Use it when** an agent, or a recipe an agent runs, needs a secret from 1Password on the operator's own desktop, with the desktop app approving the access.
+
+**What it teaches:**
+
+- Which mechanism to pick: `op run`, `op inject`, `op read`, a keychain cache, a service account or a hand-off to the operator, and why `op run` is the default.
+- What an approval covers: a session, not a command, with a different identity on macOS and Linux (the terminal) and on Windows (the calling process), and its limits of 10 minutes idle, 12 hours and a locked app.
+- How to behave around the prompt: announce it, one at a time (two parallel reads raised two prompts), no retry loop, a tool timeout above `op`'s own 60 seconds, and a hand-off when the count grows.
+- Where an empty secret comes from with exit code 0: an empty field, an exit code lost in a pipe, a variable that did not cross into WSL.
+- That `op run` masks only the exact value: an encoded, reversed or split copy prints in clear.
+- WSL: `op.exe` is a Windows process, so `op run` needs `wsl.exe` and `WSLENV`, and `--file-mode 0600` is not applied.
+- The service-account trap: an empty `OP_SERVICE_ACCOUNT_TOKEN` reads as the signed-in person, and how to close that.
+- Why `op item create` and `op item edit` fail or hang in an agent shell, and how to store a secret without it reaching a command line.
+- What starting the whole agent under `op run` costs.
+
+It ships a bash library (`op-helpers.sh`, for bash 3.2, bash 5 and zsh), its test against a stubbed `op`, a live check that measures the prompt on a real machine, and `just` recipes.
+
+**The gap it fills.**
+A survey of GitHub and skills.sh on 2026-12-04 saved 54 public `SKILL.md` files about the 1Password CLI, many of them copies of a few originals.
+They teach the commands well.
+The counts below are a search of those files for each topic, so they are an upper bound: a file counts when it mentions the topic at all.
+
+| Topic | Files that mention it, of 54 |
+| --- | --- |
+| `op run`, `op inject` or `op read` | 49 |
+| Service accounts | 42 |
+| Masking of `op run` output | 23 |
+| That the masking misses an encoded copy | 1 |
+| tmux as a way to keep a session | 10 |
+| An empty value with exit code 0 | 3 |
+| Telling the user before the prompt appears | 2 |
+| The session's limits (10 minutes, 12 hours) | 2 |
+| WSL | 0 |
+| `op item create` reading standard input in a shell with no terminal | 0 |
+| Task-runner recipes with `just` | 0 |
+
+The most installed skill once required tmux for every `op` call and now forbids it for the app integration; older copies still carry the first advice.
+1Password's own plugin covers 1Password Environments and its MCP server, not the `op` CLI in an agent shell.
+
+**What it leaves out:** a command reference, which `op --help` and 1Password's docs provide.
+Creating and administering service accounts, Connect servers and 1Password Environments.
+The 1Password SSH agent.
+
+**Tested with:** 1Password CLI 2.42.0, the Windows `op.exe` called from WSL2, with the desktop app integration.
+Every row marked "reproduced" in the skill was run there with a test item.
+The macOS toolchain table in `references/platforms.md` and the keychain cache come from earlier use on macOS and were not run again for this version; the skill says so where they appear.
+What the session is in an agent shell on macOS and Linux, where the shell has no terminal, is not in 1Password's docs and was not tested: the skill tells the agent to measure it with the live check.
+The helper library's test passes under bash 5.3, bash 3.2.57 and zsh.
+Scenarios 1, 3 and 6 in [evals/biometric-1password.md](evals/biometric-1password.md) were run in fresh agent sessions against a fake `op` that returns a canary value: the canary reached no `op` argument and no project file, and the gaps the agents reported were fixed (the WSL exception to `op run`, a newline stored with a generated secret, reading back after a write, finding the account that holds a vault).

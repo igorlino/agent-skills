@@ -9,6 +9,7 @@ Each one teaches your agent to use a developer tool the way an experienced maint
 | --- | --- | --- |
 | [rumdl](skills/rumdl/SKILL.md) | Set up, extend or review Markdown linting with [rumdl](https://github.com/rvben/rumdl) | this repository |
 | [readme-banner-authoring](skills/readme-banner-authoring/SKILL.md) | Make the banner at the top of a README: an SVG with a terminal demo of real output, motion that stops, alt text | this repository |
+| [biometric-1password](skills/biometric-1password/SKILL.md) | Read a [1Password](https://www.1password.dev/cli/) secret from your desktop app without printing it, and tell you before an approval prompt appears | this repository |
 | [justz-cli](https://github.com/igorlino/justz/tree/main/skills/justz-cli) | Run and troubleshoot the [justz](https://github.com/igorlino/justz) CLI on top of `just` | `igorlino/justz` |
 | [justfile-authoring](https://github.com/igorlino/justz/tree/main/skills/justfile-authoring) | Write discoverable, documented justfiles | `igorlino/justz` |
 
