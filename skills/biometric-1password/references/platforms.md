@@ -35,6 +35,7 @@ It does not see WSL's environment, and its children are Windows processes.
 | `op.exe run … -- wsl.exe … cmd`, with the secret's variable not in `WSLENV` | The Linux child gets an **empty** variable, and the exit code is 0 | Add every variable name of the env file to `WSLENV` for that call |
 | `op.exe inject -o out` or `op.exe read --out-file f --file-mode 0600` on the WSL filesystem | The file is written with mode `0644` | `chmod 600` it at once, or write it inside a directory that is already `0700` |
 | Read `op.exe`'s output in a pipe | Lines end with a carriage return | `tr -d '\r'`, and keep the exit code with `set -o pipefail` |
+| Call `op.exe` inside `while read …; do …; done` | `op.exe` reads its standard input and swallows the rest of the list, so the loop ends after one pass, with no error | Give the call `</dev/null` |
 | Run a Windows child from a WSL directory | `cmd.exe` warns that UNC paths are not supported | Harmless for `op.exe` itself; relative and absolute WSL paths to `--env-file` worked |
 
 A working `op run` for a Linux command:
@@ -56,6 +57,8 @@ TOKEN="$(set -o pipefail; op.exe read --no-newline 'op://Vault/Item/field' | tr 
 ```
 
 A wrapper named `op` on the `PATH` that calls `op.exe`, forwards the `OP_*` variables and strips the carriage returns lets scripts written for macOS and Linux run unchanged, except for `op run`.
+`scripts/op-helpers.sh` defines one as a shell function when it is sourced and finds `op.exe` but no `op`: it keeps the bytes and the exit code, forwards the `OP_*` variables that are set through `WSLENV`, and passes standard input through, so a JSON template piped into `op item create` arrives.
+A function does not reach a child process: a script started from the shell that sourced the library does not see it.
 Find out whether one is installed before you add another: `file "$(command -v op)"` says "script" for a wrapper and "ELF" for a Linux binary, which cannot reach the Windows app.
 With a wrapper that already strips the carriage returns, do not strip them again.
 

@@ -115,7 +115,7 @@ After the fixes, a second fresh session on `sharkdp/fd` passed scenario 1, and i
 - Why `op item create` and `op item edit` fail or hang in an agent shell, and how to store a secret without it reaching a command line.
 - What starting the whole agent under `op run` costs.
 
-It ships a bash library (`op-helpers.sh`, for bash 3.2, bash 5 and zsh), its test against a stubbed `op`, a live check that measures the prompt on a real machine, and `just` recipes.
+It ships a bash library (`op-helpers.sh`, for bash 3.2, bash 5 and zsh) that also finds the account that holds a vault and wraps `op.exe` under WSL, its test against a stubbed `op`, a live check that measures the prompt on a real machine, and `just` recipes.
 
 **The gap it fills.**
 A survey of GitHub and skills.sh on 2026-12-04 saved 54 public `SKILL.md` files about the 1Password CLI, many of them copies of a few originals.
@@ -148,4 +148,5 @@ Every row marked "reproduced" in the skill was run there with a test item.
 The macOS toolchain table in `references/platforms.md` and the keychain cache come from earlier use on macOS and were not run again for this version; the skill says so where they appear.
 What the session is in an agent shell on macOS and Linux, where the shell has no terminal, is not in 1Password's docs and was not tested: the skill tells the agent to measure it with the live check.
 The helper library's test passes under bash 5.3, bash 3.2.57 and zsh.
+Its account routing and `op.exe` fallback were also run against the real `op.exe` 2.42.0 with two signed-in accounts: it refused `Private`, found the one account of a vault that only one holds, and kept the exit code of a failed read.
 Scenarios 1, 3 and 6 in [evals/biometric-1password.md](evals/biometric-1password.md) were run in fresh agent sessions against a fake `op` that returns a canary value: the canary reached no `op` argument and no project file, and the gaps the agents reported were fixed (the WSL exception to `op run`, a newline stored with a generated secret, reading back after a write, finding the account that holds a vault).

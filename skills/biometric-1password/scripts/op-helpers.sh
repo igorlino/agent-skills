@@ -27,9 +27,18 @@
 #
 # Config:
 #   OP_ACCOUNT_FULL  full account sign-in address (e.g. team.example.1password.com).
-#                    Always name it: with more than one account signed in
-#                    and none named, op fails with "multiple accounts found".
-#                    Falls back to OP_ACCOUNT if that is set.
+#                    Falls back to OP_ACCOUNT if that is set. With neither,
+#                    the helpers pick the account themselves: the only one
+#                    signed in, or the one that holds the reference's vault
+#                    (op_resolve_account_for_vault, below).
+#   OP_HELPERS_CACHE_DIR  where that vault->account mapping is cached
+#                    (default: ${XDG_CACHE_HOME:-$HOME/.cache}/op-helpers).
+#                    Set OP_HELPERS_NO_CACHE=1 to never read or write it.
+#
+# WSL: when there is no `op` on the PATH but the Windows `op.exe` is, sourcing
+# this file defines a shell function named `op` that calls op.exe, forwards the
+# OP_* variables that are set (through WSLENV), strips carriage returns, and
+# keeps op.exe's exit code. It does not change `op run`: see platforms.md.
 #
 # Usage:
 #   source op-helpers.sh
@@ -38,15 +47,190 @@
 #   TOKEN="$(op_read_with_retry 'op://Vault/Item/field')"
 
 # ---------------------------------------------------------------------------
-# internal: resolve the configured account, or fail with a clear message.
+# WSL: an `op` function that calls the Windows op.exe, only when there is no
+# `op` command. op.exe is a Windows process: it sees a WSL variable only when
+# its name is in WSLENV, and it ends its lines with a carriage return.
+# Verified with op.exe 2.42.0 from WSL2.
 # ---------------------------------------------------------------------------
-_op_account() {
-  local account="${OP_ACCOUNT_FULL:-${OP_ACCOUNT:-}}"
-  if [[ -z "${account}" ]]; then
-    echo "op-helpers: set OP_ACCOUNT_FULL (or OP_ACCOUNT) to the full 1Password account address" >&2
+if ! command -v op >/dev/null 2>&1 && command -v op.exe >/dev/null 2>&1; then
+  op() {
+    local _op_v _op_val _op_wslenv="${WSLENV:-}" _op_out _op_rc
+    for _op_v in OP_ACCOUNT OP_BIOMETRIC_UNLOCK_ENABLED OP_SERVICE_ACCOUNT_TOKEN \
+                 OP_CONNECT_HOST OP_CONNECT_TOKEN OP_CACHE OP_DEBUG OP_FORMAT \
+                 OP_ISO_TIMESTAMPS OP_LOAD_DESKTOP_APP_SETTINGS; do
+      eval "_op_val=\${${_op_v}+set}"
+      [[ "${_op_val}" == set ]] || continue
+      case ":${_op_wslenv}:" in
+        *":${_op_v}:"* | *":${_op_v}/"*) ;;
+        *) _op_wslenv="${_op_wslenv:+${_op_wslenv%:}:}${_op_v}" ;;
+      esac
+    done
+    # The trailing x keeps the output's own last newline (command substitution
+    # would drop it), so `op read --no-newline` stays byte-exact.
+    # _op_timeout cannot run a shell function under `timeout`, so it passes
+    # the limit in _OP_HELPERS_TIMEOUT; WSL always has GNU timeout.
+    if [[ -n "${_OP_HELPERS_TIMEOUT:-}" ]] && command -v timeout >/dev/null 2>&1; then
+      _op_out="$(WSLENV="${_op_wslenv}" timeout "${_OP_HELPERS_TIMEOUT}" op.exe "$@"; _op_rc=$?; printf x; exit "${_op_rc}")"
+    else
+      _op_out="$(WSLENV="${_op_wslenv}" op.exe "$@"; _op_rc=$?; printf x; exit "${_op_rc}")"
+    fi
+    _op_rc=$?
+    _op_out="${_op_out%x}"
+    printf '%s' "${_op_out//$'\r'/}"
+    return "${_op_rc}"
+  }
+  _OP_HELPERS_OPEXE=1
+fi
+
+# ---------------------------------------------------------------------------
+# op_extract_vault <op://ref | file | vault>
+#
+# Prints the vault segment of an op://<Vault>/<Item>/<field> reference, or of
+# the first reference inside a file (an .op.env or an op inject template), or
+# the argument itself when it is neither. Touches no secret and no account.
+# ---------------------------------------------------------------------------
+op_extract_vault() {
+  local input="${1:-}" ref=""
+  [[ -n "${input}" ]] || return 1
+  if [[ "${input}" == op://* ]]; then
+    ref="${input#op://}"
+    printf '%s' "${ref%%/*}"
+    return 0
+  fi
+  if [[ -f "${input}" ]]; then
+    ref="$(grep -Eo 'op://[^/"'\'']+/' "${input}" 2>/dev/null | head -n 1)"
+    [[ -n "${ref}" ]] || return 1
+    ref="${ref#op://}"
+    printf '%s' "${ref%/}"
+    return 0
+  fi
+  printf '%s' "${input}"
+}
+
+# ---------------------------------------------------------------------------
+# op_list_account_urls
+#
+# Prints the sign-in address of each account signed in to the CLI, one per
+# line. `op account list` needs no session, so this never raises a prompt.
+# ---------------------------------------------------------------------------
+op_list_account_urls() {
+  op account list 2>/dev/null | tr -d '\r' | awk 'NR > 1 && NF > 0 { print $1 }'
+}
+
+# internal: does <account> hold a vault whose name or ID is <vault>?
+# May raise an approval prompt for that account. stdin is /dev/null: the
+# caller loops over a list on stdin, and under WSL op.exe reads its stdin,
+# which would swallow the rest of the list (reproduced with op.exe 2.42.0).
+_op_account_has_vault() {
+  local account="$1" vault="$2" out
+  if command -v jq >/dev/null 2>&1; then
+    out="$(_op_timeout 120 op vault list --account "${account}" --format=json 2>/dev/null </dev/null)" || return 1
+    printf '%s' "${out}" | jq -e --arg v "${vault}" 'any(.[]; .name == $v or .id == $v)' >/dev/null 2>&1
+  else
+    out="$(_op_timeout 120 op vault list --account "${account}" 2>/dev/null </dev/null | tr -d '\r')" || return 1
+    printf '%s\n' "${out}" | awk -v v="${vault}" '
+      NR > 1 && NF > 0 { id = $1; $1 = ""; sub(/^ +/, ""); if (id == v || $0 == v) found = 1 }
+      END { exit !found }'
+  fi
+}
+
+# internal: the cache file of vault -> account, or nothing when disabled.
+_op_vault_cache() {
+  [[ "${OP_HELPERS_NO_CACHE:-0}" == 1 ]] && return 1
+  printf '%s/vault-accounts.tsv' "${OP_HELPERS_CACHE_DIR:-${XDG_CACHE_HOME:-${HOME}/.cache}/op-helpers}"
+}
+
+# ---------------------------------------------------------------------------
+# op_resolve_account_for_vault [op://ref | file | vault]
+#
+# Prints the account to pass to --account:
+#   1. OP_ACCOUNT_FULL or OP_ACCOUNT, when set;
+#   2. the only account, when one is signed in;
+#   3. with several, the one account whose vault list holds the vault named by
+#      the argument. A vault found in more than one account is an error, not a
+#      guess: built-in vaults such as "Private" or "Personal" exist in every
+#      account. The answer is cached (mode 0600; vault and account names only,
+#      no secret) and used again while that account is still signed in.
+#
+# Step 3 runs `op vault list` for each account, and each can raise an approval
+# prompt: it says so on stderr first. Returns 2 when it cannot decide.
+# ---------------------------------------------------------------------------
+op_resolve_account_for_vault() {
+  local hint="${1:-}" explicit="${OP_ACCOUNT_FULL:-${OP_ACCOUNT:-}}"
+  local accounts count=0 only="" line vault cache cached matches="" nmatch=0
+  if [[ -n "${explicit}" ]]; then
+    printf '%s' "${explicit}"
+    return 0
+  fi
+
+  accounts="$(op_list_account_urls)"
+  while IFS= read -r line; do
+    [[ -n "${line}" ]] || continue
+    count=$((count + 1))
+    [[ -n "${only}" ]] || only="${line}"
+  done <<EOF_ACCOUNTS
+${accounts}
+EOF_ACCOUNTS
+
+  if [[ "${count}" -eq 0 ]]; then
+    echo "op-helpers: no account is signed in to the 1Password CLI (is the desktop app's CLI integration on?)" >&2
     return 2
   fi
-  printf '%s' "${account}"
+  if [[ "${count}" -eq 1 ]]; then
+    printf '%s' "${only}"
+    return 0
+  fi
+
+  vault="$(op_extract_vault "${hint}" 2>/dev/null)" || vault=""
+  if [[ -z "${vault}" ]]; then
+    echo "op-helpers: ${count} accounts are signed in; set OP_ACCOUNT, or pass an op:// reference so the account can be found by its vault" >&2
+    return 2
+  fi
+
+  if cache="$(_op_vault_cache)" && [[ -f "${cache}" ]]; then
+    cached="$(awk -F'\t' -v v="${vault}" '$1 == v { print $2; exit }' "${cache}" 2>/dev/null)"
+    if [[ -n "${cached}" ]] && printf '%s\n' "${accounts}" | grep -Fxq -- "${cached}"; then
+      printf '%s' "${cached}"
+      return 0
+    fi
+  fi
+
+  echo "op-helpers: looking for vault '${vault}' in ${count} accounts; each may raise a 1Password approval prompt" >&2
+  while IFS= read -r line; do
+    [[ -n "${line}" ]] || continue
+    if _op_account_has_vault "${line}" "${vault}"; then
+      nmatch=$((nmatch + 1))
+      matches="${matches:+${matches}, }${line}"
+      only="${line}"
+    fi
+  done <<EOF_ACCOUNTS
+${accounts}
+EOF_ACCOUNTS
+
+  if [[ "${nmatch}" -eq 0 ]]; then
+    echo "op-helpers: no signed-in account has a vault named '${vault}' (or a prompt was not approved); set OP_ACCOUNT" >&2
+    return 2
+  fi
+  if [[ "${nmatch}" -gt 1 ]]; then
+    echo "op-helpers: vault '${vault}' exists in ${nmatch} accounts (${matches}); set OP_ACCOUNT to choose" >&2
+    return 2
+  fi
+
+  if cache="$(_op_vault_cache)"; then
+    ( umask 077
+      mkdir -p "$(dirname "${cache}")" 2>/dev/null &&
+      { awk -F'\t' -v v="${vault}" '$1 != v' "${cache}" 2>/dev/null; printf '%s\t%s\n' "${vault}" "${only}"; } > "${cache}.$$" &&
+      mv -f "${cache}.$$" "${cache}" ) 2>/dev/null || true
+  fi
+  printf '%s' "${only}"
+}
+
+# ---------------------------------------------------------------------------
+# internal: the account for a call, from the environment or the hint
+# (a reference, a file of references, or a vault name).
+# ---------------------------------------------------------------------------
+_op_account() {
+  op_resolve_account_for_vault "${1:-}"
 }
 
 # ---------------------------------------------------------------------------
@@ -60,6 +244,11 @@ _op_account() {
 _OP_TIMEOUT_WARNED=0
 _op_timeout() {
   local secs="$1"; shift
+  if [[ "${1:-}" == op && "${_OP_HELPERS_OPEXE:-0}" == 1 ]]; then
+    shift
+    _OP_HELPERS_TIMEOUT="${secs}" op "$@"
+    return
+  fi
   if command -v timeout >/dev/null 2>&1; then
     timeout "${secs}" "$@"
   elif command -v gtimeout >/dev/null 2>&1; then
@@ -102,8 +291,14 @@ op_doctor() {
     echo "op_doctor:       use op_read_field (jq-free) or 'brew install jq'."
   fi
 
-  if ! account="$(_op_account)"; then
-    rc=1
+  if ! account="$(_op_account 2>/dev/null)"; then
+    if [[ "$(op_list_account_urls | grep -c .)" -gt 1 ]]; then
+      echo "op_doctor: note  several accounts are signed in and OP_ACCOUNT is not set:"
+      echo "op_doctor:       the helpers pick the account by the reference's vault (each lookup may prompt)."
+    else
+      echo "op_doctor: FAIL  no account is signed in to the CLI (desktop app CLI integration off?)" >&2
+      rc=1
+    fi
   else
     echo "op_doctor: ok    account = ${account}"
     if ! OP_BIOMETRIC_UNLOCK_ENABLED=true _op_timeout 30 \
@@ -133,7 +328,7 @@ op_read_biometric() {
     echo "usage: op_read_biometric <op://ref> [timeout_seconds]" >&2
     return 2
   fi
-  account="$(_op_account)" || return 2
+  account="$(_op_account "${ref}")" || return 2
 
   value="$(
     OP_BIOMETRIC_UNLOCK_ENABLED=true _op_timeout "${timeout_s}" \
@@ -150,7 +345,7 @@ op_read_biometric() {
 }
 
 # ---------------------------------------------------------------------------
-# op_warm_session [timeout_seconds]
+# op_warm_session [timeout_seconds] [op://ref | file | vault]
 #
 # Take the approval prompt before a batch of reads, so the operator's reaction
 # time is spent here and the reads that follow can use a short timeout. Also
@@ -158,8 +353,8 @@ op_read_biometric() {
 # Best-effort; always returns 0.
 # ---------------------------------------------------------------------------
 op_warm_session() {
-  local timeout_s="${1:-60}" account
-  account="$(_op_account)" || return 0
+  local timeout_s="${1:-60}" hint="${2:-}" account
+  account="$(_op_account "${hint}")" || return 0
   OP_BIOMETRIC_UNLOCK_ENABLED=true _op_timeout "${timeout_s}" \
     op whoami --account "${account}" >/dev/null 2>&1 || true
   return 0
@@ -178,7 +373,7 @@ op_read_with_retry() {
     echo "usage: op_read_with_retry <op://ref> [timeout_seconds] [retries]" >&2
     return 2
   fi
-  op_warm_session
+  op_warm_session 60 "${ref}"
   while (( attempt <= retries )); do
     if value="$(op_read_biometric "${ref}" "${timeout_s}")"; then
       printf '%s' "${value}"
@@ -223,7 +418,7 @@ op_read_to_file() {
     echo "usage: op_read_to_file <op://ref> <out_path> [timeout_seconds]" >&2
     return 2
   fi
-  account="$(_op_account)" || return 2
+  account="$(_op_account "${ref}")" || return 2
 
   OP_BIOMETRIC_UNLOCK_ENABLED=true _op_timeout "${timeout_s}" \
     op read --no-newline --out-file "${out}" --file-mode 0600 --force \
@@ -260,10 +455,41 @@ op_run_biometric() {
     echo "op_run_biometric: env file not found: ${env_file}" >&2
     return 2
   fi
-  account="$(_op_account)" || return 2
+  account="$(_op_account "${env_file}")" || return 2
 
   OP_BIOMETRIC_UNLOCK_ENABLED=true \
     op run --env-file="${env_file}" --account "${account}" -- "$@"
+}
+
+# ---------------------------------------------------------------------------
+# op_inject_biometric <template> <out_file> [timeout_seconds]
+#
+# Renders an op:// template into <out_file>, mode 0600, with the account found
+# from the template's first reference. The output holds REAL secrets: add it
+# to .gitignore and delete it when done (references/advanced.md).
+# ---------------------------------------------------------------------------
+op_inject_biometric() {
+  local tpl="${1:-}" out="${2:-}" timeout_s="${3:-120}" account
+  if [[ -z "${tpl}" || -z "${out}" ]]; then
+    echo "usage: op_inject_biometric <template> <out_file> [timeout_seconds]" >&2
+    return 2
+  fi
+  if [[ ! -f "${tpl}" ]]; then
+    echo "op_inject_biometric: template not found: ${tpl}" >&2
+    return 2
+  fi
+  account="$(_op_account "${tpl}")" || return 2
+
+  ( umask 077
+    OP_BIOMETRIC_UNLOCK_ENABLED=true _op_timeout "${timeout_s}" \
+      op inject --force -i "${tpl}" -o "${out}" --account "${account}" >/dev/null 2>&1 ) \
+    || { echo "op_inject_biometric: failed to render ${tpl} into ${out}" >&2; return 1; }
+  # Under WSL, op.exe wrote 0644 whatever the umask: set the mode explicitly.
+  chmod 600 "${out}" 2>/dev/null || true
+  if [[ ! -s "${out}" ]]; then
+    echo "op_inject_biometric: wrote an EMPTY file from ${tpl}" >&2
+    return 1
+  fi
 }
 
 # ---------------------------------------------------------------------------
@@ -293,7 +519,7 @@ op_read_field() {
     echo "usage: op_read_field <title> <vault> <field_label> [timeout_seconds]" >&2
     return 2
   fi
-  account="$(_op_account)" || return 2
+  account="$(_op_account "${vault}")" || return 2
 
   value="$(
     OP_BIOMETRIC_UNLOCK_ENABLED=true _op_timeout "${timeout_s}" \
@@ -320,7 +546,7 @@ op_item_category() {
     return 2
   fi
   _op_need_jq || return 3
-  account="$(_op_account)" || return 2
+  account="$(_op_account "${vault}")" || return 2
 
   OP_BIOMETRIC_UNLOCK_ENABLED=true _op_timeout "${timeout_s}" \
     op item get "${title}" --vault "${vault}" --account "${account}" \
@@ -358,7 +584,7 @@ op_read_by_title_json() {
     return 2
   fi
   _op_need_jq || return 3
-  account="$(_op_account)" || return 2
+  account="$(_op_account "${vault}")" || return 2
 
   value="$(
     OP_BIOMETRIC_UNLOCK_ENABLED=true _op_timeout "${timeout_s}" \
