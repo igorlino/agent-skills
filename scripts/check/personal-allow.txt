@@ -1,0 +1,3 @@
+# Wrong hits of the personal-setup check in skills.sh that must stay in a skill.
+# One per line, exactly as the check prints it without the line number:
+#   <skill>/<file>:<match>

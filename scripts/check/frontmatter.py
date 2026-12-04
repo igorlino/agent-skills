@@ -54,6 +54,9 @@ def check(skill_md: Path) -> list[str]:
         problems.append('metadata.version is not a quoted string, e.g. version: "1.0.0"')
     elif not SEMVER.match(version):
         problems.append(f"metadata.version '{version}' is not SemVer")
+    tested = meta.get("tested-with")
+    if not isinstance(tested, str) or not tested.strip():
+        problems.append('metadata.tested-with is missing: name the tool versions the claims were verified on')
     return problems
 
 

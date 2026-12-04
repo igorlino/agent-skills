@@ -45,7 +45,7 @@ After you add or change a recipe, update `config/commands.json`, then run `justz
 - **Do not copy the tool's docs.**
   Link to them, and to the tool's own commands (`<tool> explain`, `<tool> config --defaults`).
   A copied count or default goes stale with the next release.
-- **Verify every claim on a named version** of the tool, and record it in `metadata.tested-with`.
+- **Verify every claim on a named version** of the tool, and record it in `metadata.tested-with`; `just skills-check` fails without it.
   Reproduce a pitfall before you write it down.
 - **Keep a skill self-contained.**
   Link only to its own files, or to a full URL.
@@ -53,7 +53,7 @@ After you add or change a recipe, update `config/commands.json`, then run `justz
 - **Keep personal setup out.**
   A skill must work on any machine: no workstation CLI such as `tz`, no home paths, no skills or settings that exist only in one person's setup.
   Point to the tool's own install and commands instead.
-  `just skills-check` fails on the common cases.
+  `just skills-check` fails on the common cases; a wrong hit goes in `scripts/check/personal-allow.txt`.
 - **Ship tests with the scripts.**
   Put a skill's shell tests in `scripts/tests/*.sh`; `just scripts-check` runs them and ShellChecks every script.
 - **Keep `SKILL.md` an entry point**, under 500 lines: workflow, rules and a table of references.
@@ -63,7 +63,10 @@ After you add or change a recipe, update `config/commands.json`, then run `justz
 - **Bump `metadata.version`** (SemVer) when any file in the skill changes: `SKILL.md`, a reference, a script or an asset.
   Everything under `skills/<name>/` ships to users.
   Add a `CHANGELOG.md` entry for the new version, and update the skill's `CATALOG.md` entry.
-  `just release-check` fails on a changed skill that kept its version, and on a version with no changelog heading.
+  `just release-check` fails on a changed skill without a higher version, and on a version with no changelog heading.
+- **Do not give the plugin a version.**
+  Leave `version` out of `.claude-plugin/plugin.json` and the marketplace entry.
+  Claude Code then takes the version from the commit, so plugin users get each skill release; a pinned version keeps them on the old copy until the string changes.
 - **Test a new skill in a fresh session** with only the skill and a scenario from `evals/`, on a repository it has not seen.
 
 ## Commits

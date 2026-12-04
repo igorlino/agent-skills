@@ -11,8 +11,15 @@ skills_dir="${1:-$root/skills}"
 catalog="$root/CATALOG.md"
 max_lines=500
 max_desc=1024
-# The workstation CLI `tz` and its repository, and home directories.
-personal='\btz (ai|apps|sbx|sec|setup|tool|update)\b|\b(w?toolz)\b|~/projects/|/home/[a-z]|/Users/[A-Za-z]'
+# Personal setup: the workstation CLI `tz` with one of its groups, its
+# repository, a projects directory under the home, and a home directory.
+# `tz setup`, `tz update` and a bare `toolz` are left out: they are also
+# time-zone text and a Python library.
+personal='\btz (ai|apps|sbx|sec|tool) +-?[a-z]|author: *w?toolz|(projects|igorlino)/w?toolz|(~|[$]HOME)/projects/|/home/[a-z_][a-z0-9_-]*|/Users/[A-Za-z][A-Za-z0-9._-]*'
+# Home directories that are placeholders or shared system accounts, not a person.
+placeholder=':(/home/|/Users/)(user|username|you|yourname|me|name|runner|linuxbrew|Shared)$'
+# A wrong hit that must stay: one "<skill>/<file>:<match>" per line in this file.
+allow="$root/scripts/check/personal-allow.txt"
 fail=0
 
 err() {
@@ -38,6 +45,12 @@ field() {
         END { if (block && !done) print out }
     '
 }
+
+# A grep without these options or without \b finds nothing, and the check would
+# pass on a skill full of personal setup. Prove the pattern on a known line.
+if ! grep -InoE "$personal" <<<'run tz tool op, see /home/zed' >/dev/null 2>&1; then
+    err "skills" "this grep cannot run the personal-setup pattern (needs -I, -o, -E and \\b)"
+fi
 
 shopt -s nullglob
 found=0
@@ -78,8 +91,13 @@ for skill_md in "$skills_dir"/*/SKILL.md; do
 
     # A skill is public: no command, path or name from one person's machine.
     while IFS= read -r hit; do
-        err "$name" "personal setup leaks into the skill: $hit"
-    done < <(grep -rnoE "$personal" "$dir" | sed "s|^$dir/||")
+        err "$name" "personal setup leaks into the skill: $hit (a wrong hit goes in scripts/check/personal-allow.txt)"
+    done < <(grep -rInoE "$personal" "$dir" | sed "s|^$dir/||" | grep -vE "$placeholder" |
+        while IFS= read -r hit; do
+            # Drop the line number for the allow-list, so an entry survives an edit above it.
+            key="$name/$(sed -E 's/^([^:]*):[0-9]+:/\1:/' <<<"$hit")"
+            grep -Fxq -- "$key" "$allow" 2>/dev/null || echo "$hit"
+        done)
 
     grep -Fq "skills/$name/" "$catalog" 2>/dev/null || err "$name" "CATALOG.md has no entry that links to skills/$name/"
 done
