@@ -10,7 +10,7 @@
     {
       "name": "agent-skills",
       "source": "./",
-      "description": "Skills for adopting and tuning developer tools, starting with the rumdl Markdown linter"
+      "description": "Skills that give a coding agent the judgment a tool's --help does not: rumdl, README banners, 1Password from an agent shell"
     },
     {
       "name": "justz",
