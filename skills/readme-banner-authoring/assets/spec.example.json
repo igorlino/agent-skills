@@ -1,0 +1,15 @@
+{
+  "title": "justz",
+  "prompt": "$",
+  "tagline": "help · checks · completion · for just",
+  "label": "justz banner. A terminal runs justz help deploy, which shows the deploy command's description, its tags asks-first and production, an example and its env option. Then justz check reports no problems.",
+  "window": "justz",
+  "transcript": "transcript.example.txt",
+  "styles": [
+    {"match": "^ok:", "color": "accent"},
+    {"match": "^  Tags:", "color": "accent3"},
+    {"match": "^    <", "color": "accent2"},
+    {"match": "^    ", "color": "dim"}
+  ],
+  "motion": true
+}
