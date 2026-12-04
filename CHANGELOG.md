@@ -6,6 +6,22 @@ A heading names the skill and that version: `## <skill> v<version> - YYYY-MM-DD`
 
 Entries are sorted by date, newest first.
 
+## biometric-1password v4.1.0 - 2026-12-04
+
+### New
+
+- `op_resolve_account_for_vault` in `scripts/op-helpers.sh`: without `OP_ACCOUNT`, the helpers use the only signed-in account, or the one whose vault list holds the reference's vault.
+  A vault found in several accounts is an error, not a guess: built-in vaults such as `Private` exist in every account.
+  The answer is cached in `${XDG_CACHE_HOME:-~/.cache}/op-helpers/vault-accounts.tsv` (mode 0600); `OP_HELPERS_NO_CACHE=1` turns that off.
+- `op_inject_biometric`: renders a template with the account found from its first reference, and sets mode 0600.
+- Under WSL with no `op` on the `PATH`, sourcing the library defines an `op` function that calls `op.exe`, keeps the bytes and the exit code, strips carriage returns, forwards `OP_*` variables through `WSLENV`, and passes standard input through.
+  These came from a private copy of the library; routing was rewritten to refuse an ambiguous vault and to use a cache path of its own.
+
+### Fixed
+
+- `references/platforms.md`: `op.exe` reads its standard input under WSL, so inside a `while read` loop it swallows the rest of the list; reproduced with `op.exe` 2.42.0.
+- The helper test no longer skips the cases without `jq` or `perl` on hosts where `/bin` and `/usr/bin` are one directory: it builds a PATH with only the tools it names.
+
 ## biometric-1password v4.0.0 - 2026-12-04
 
 ### New

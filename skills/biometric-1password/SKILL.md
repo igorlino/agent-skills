@@ -16,7 +16,7 @@ compatibility: >
 metadata:
   author: igorlino
   domain: secrets
-  version: "4.0.0"
+  version: "4.1.0"
   tested-with: "1Password CLI 2.42.0 (Windows op.exe called from WSL2 Ubuntu, desktop app integration); helper scripts under bash 5.3, bash 3.2.57 and zsh"
   tags: [1password, op, secrets, credentials, biometric, wsl]
 ---
@@ -181,6 +181,8 @@ Do not tell the operator to "approve the Touch ID prompt" unless you know the ma
 **Always name the account.**
 With two accounts signed in and neither `--account` nor `OP_ACCOUNT`, `op` fails with `multiple accounts found. Use the --account flag or set the OP_ACCOUNT environment variable to select an account`.
 Use the full sign-in address (`team.example.1password.com`), and set `OP_ACCOUNT` once in the project's environment so every call inherits it.
+When you do not know which account holds a vault, `op_resolve_account_for_vault` in `scripts/op-helpers.sh` finds it and caches the answer.
+It refuses a vault that exists in more than one account: built-in vaults such as `Private` exist in every account.
 
 **Give a call that may prompt more than a minute.**
 A cold call waits for a person to notice the prompt, read it and approve it: measured approvals took 14 to 16 seconds, and a warm read under WSL took 3 seconds.
@@ -298,8 +300,10 @@ That is one call, and the filter drops every value before anything is printed.
 
 ## Helpers and the live check
 
-`scripts/op-helpers.sh` is a bash library with these rules built in: `op_doctor` (prerequisites, no secret), `op_read_biometric`, `op_read_with_retry`, `op_preflight_len` (length only), `op_read_to_file`, `op_run_biometric`, `op_read_field` (no `jq`), `op_item_category`, `op_read_by_title_json` (titles with special characters).
+`scripts/op-helpers.sh` is a bash library with these rules built in: `op_doctor` (prerequisites, no secret), `op_read_biometric`, `op_read_with_retry`, `op_preflight_len` (length only), `op_read_to_file`, `op_run_biometric`, `op_inject_biometric` (mode 0600), `op_read_field` (no `jq`), `op_item_category`, `op_read_by_title_json` (titles with special characters), and `op_resolve_account_for_vault`.
 It treats an empty value as a failure, needs no `jq`, and runs under bash 3.2, bash 5 and zsh.
+Without `OP_ACCOUNT`, each helper picks the account itself: the only one signed in, or the one that holds the reference's vault.
+Under WSL with no `op` on the `PATH`, sourcing it defines an `op` function that calls `op.exe` (`references/platforms.md`).
 `scripts/tests/op-helpers-test.sh` checks that against a stubbed `op`, with no session and no network.
 
 **On a new machine or harness, run the live check once, from the agent's shell.**
