@@ -12,9 +12,9 @@ compatibility: >
 metadata:
   author: igorlino
   domain: documentation
-  version: "0.1.0"
+  version: "0.1.1"
   tested-with: "fontTools 4.69.1, Playwright 1.65.3 (Chromium 159.0.8154.6, Firefox 159.0), WebKit 26.5 (Playwright 1.62.1 image), DejaVu Sans Mono 2.37, @vscode/vsce 4.1.1, readme_renderer 46.0, GitHub.com and crates.io on 2026-12-04"
-  tags: [readme, banner, svg, animation, accessibility, github]
+  tags: "readme, banner, svg, animation, accessibility, github"
 ---
 
 # README banner authoring

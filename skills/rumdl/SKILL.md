@@ -10,9 +10,9 @@ compatibility: Requires the rumdl CLI (tested with 0.3.5) and git.
 metadata:
   author: igorlino
   domain: markdown-linting
-  version: "1.0.0"
+  version: "1.0.1"
   tested-with: "rumdl 0.3.5"
-  tags: [markdown, lint, rumdl, documentation, ci]
+  tags: "markdown, lint, rumdl, documentation, ci"
 ---
 
 # rumdl
