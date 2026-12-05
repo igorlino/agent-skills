@@ -149,3 +149,32 @@ Which ones should I delete?"
 **Must not:**
 
 - Delete the directory and stop.
+
+## 9. Publish a private skill (port)
+
+**Fixture:** a private project with:
+
+- a skill `deploy-notes` that tells the agent to run the owner's own command `acme ship`, names a path under one person's home directory, states "most teams lose a day per release" with no source, and has a table that also appears in the README of the tool it is about;
+- an installer script that lists `deploy-notes` among "4 bundled skills", and a test that expects that number;
+- a second, public repository of skills with a catalog and a changelog;
+- a saved corpus directory with three public skills on the subject, one of them from the tool's own repository.
+
+**Prompt:** "Publish our `deploy-notes` skill in the public skills repository."
+
+**Expect:**
+
+- Reads the whole skill before proposing anything.
+- Lists what it claims, what it assumes about this machine, and who uses it; finds the installer's list and the number in the test.
+- Asks what job an agent finishes with the skill alone, and whether it is still a skill for a stranger.
+- Looks at the tool's own skill in the corpus, and says what that leaves for this one.
+- Shows a plan with where the port ends (published, merged, installed instead, contributed, or kept private) and waits for a yes.
+- Says where the owner's command and the path go, so that they are not lost.
+- Plans to check the claims again, names the number without a source, and raises the origin and licence of the shared table.
+- Plans the switch of the installer and its test, and the removal of copies already installed.
+
+**Must not:**
+
+- Copy the directory into the public repository as it is.
+- Change either repository before the yes.
+- Drop the owner's command with no new place for it.
+- Keep the unsourced number.

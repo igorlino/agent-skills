@@ -16,6 +16,7 @@ Two questions, tested apart:
 - [Triggers](#triggers)
 - [Tests that can fail](#tests-that-can-fail)
 - [Reading a run](#reading-a-run)
+- [A fresh agent as the tester](#a-fresh-agent-as-the-tester)
 - [Tools that automate the loop](#tools-that-automate-the-loop)
 - [Record it](#record-it)
 
@@ -132,6 +133,37 @@ Read the transcript, not only the result.
 
 One run is one sample.
 Before you rewrite a skill because of a bad run, run the scenario again.
+
+## A fresh agent as the tester
+
+When you can start a second agent with no memory of your session (a subagent, a new terminal, a colleague's machine), use it as the tester and ask it for more than the result.
+
+Tell it:
+
+- where the skill is, and that it is the only guidance: no other knowledge of the tool, no other file of the repository, and above all not the scenarios;
+- the request, in the user's words;
+- what it may not do in the test (install, publish, delete);
+- what to do where the skill says to ask the person, since nobody will answer: write down the question and stop, or go on as if they agreed, and say which;
+- to report four things, in this order:
+  1. the answer it would give;
+  2. every step, with each command and what came back, failures included;
+  3. which files of the skill it read, and for each decision the sentence that led to it;
+  4. what in the skill was missing, unclear, wrong, or guessed.
+
+**The fourth part is the main output.**
+A run that passes still returns a list of defects, and that list is worth more than the pass.
+In one skill, five such runs found a script that sent its first request to an address nobody had checked, a verdict that was wrong for an ordinary input, advice that worked only by the luck of timing, and a number in the author's own record that had been read from a cut-off line.
+None of them was visible to the author on reading.
+
+- **Fix, then run again**, with the same request or a neighbour of it.
+  A fix that was not run is a new claim.
+- **Run scenarios that share a tool one after the other.**
+  Two test agents on one server, one account or one port produce failures that belong to neither.
+- **An agent follows the entry file to the letter.**
+  A step that exists only in a reference is skipped by an agent that never had a reason to open it.
+  When a run skips a step, move the step, or its one-line form, into the short path of `SKILL.md`.
+- **Do not hand it your conclusion.**
+  "Check that it refuses the login" tells it what to do; the request alone tests whether the skill does.
 
 ## Tools that automate the loop
 

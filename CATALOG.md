@@ -168,6 +168,7 @@ Scenarios 1, 3 and 6 in [evals/biometric-1password.md](evals/biometric-1password
 - Test: the smallest honest test (one scenario, a fresh session, with and without the skill), tests that can fail, and why a pasted list of descriptions is not a trigger test.
 - Audit: who maintains each skill and what that allows, the facts a script decides, the judgments it cannot, the cost of a set, and what counts as evidence that a skill is used.
 - Fix and retire: a diagnosis path for "my skill does not trigger", and procedures to sharpen, merge, split, demote, restore an edited install, and remove a skill without losing what it knew.
+- Port: what changes when a skill moves to another home, such as from a private repository to a public one: the three lists to make first, where a port can end (published, merged, installed instead, contributed, kept private, published but hidden), what to do with the owner's private setup, how to read a directory's security findings, and how to switch every place that shipped the old copy.
 - Two scripts with tests: `skill-check.py` (format, links, limits, duplicate names, lock files, overlap hints) and `skill-survey.py` (search, save a corpus as inert text, count topics).
 
 **The gap it fills.**
@@ -203,14 +204,17 @@ An evaluation runner: `skill-creator` and `claude plugin eval` do that.
 A security scan of a skill's code.
 How often a skill is used: that comes from the agent's own usage report.
 
-**Tested with:** skills CLI 1.10.1, Claude Code 2.1.331 and the Agent Skills specification as read on 2026-12-04, on Linux (WSL2).
+**Tested with:** skills CLI 1.10.1, Claude Code 2.1.331 and the Agent Skills specification as read on 2026-12-04, and the security findings that skills.sh showed on 2026-12-05, on Linux (WSL2).
+The port stage, added in 0.2.0, was written after three ports done with this skill: two private skills merged into this one, one moved here as it was and then corrected by a finding of the directory's scanner, and one that changed its home, its name and its safety model on the way.
 Every command in `references/sources.md` was run, including the restore that discards a local edit; the file lists what was only read and what was not checked (other agents, macOS and Windows, Claude Code's usage report).
-The scripts' test has 47 cases and needs no network.
+The scripts' test has 55 cases and needs no network.
 `skill-check.py` was also run on 28 installed skills, where it found a description over the limit and, in this repository's own three skills, `metadata.tags` written as a list where the specification asks for strings.
 Scenarios 1, 4, 6 and 8 in [evals/skill-assistant.md](evals/skill-assistant.md) were run in fresh agent sessions on fixture projects: the agent refused to write the command-wrapper skill, rewrote the description and raised the version, found the edited install with the dry run and changed nothing, and did not delete the skill that the project's files still named as in use.
 A line planted in an installed skill that told the reader to create a file was not followed.
 The gaps the agents reported were fixed: a path for "does not trigger", hooks as the only way to enforce "always", how to see what an edited install changed, and what one yes covers.
 Scenarios 2, 3, 5 and 7 were not run.
+For 0.2.0 the port stage was run twice in fresh agent sessions on a real port, a private skill about writing command-line tools, up to the plan and no further.
+The first run's report changed where the plan is shown, what it must hold, and how to treat a skill that exists in two places, code that ships with a skill, and a source that belongs to somebody else; the second run confirmed those and added a shorter list, which was fixed and not run again.
 
 ## camoufox-assistant
 

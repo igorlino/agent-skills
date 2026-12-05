@@ -6,21 +6,22 @@ description: >
   already cover before writing one (a gap survey), or whether a name is taken; writing or revising a
   `SKILL.md`, its description, references or scripts; testing that a skill triggers and changes the
   result; auditing one skill or every skill in a project or home directory for broken structure,
-  overlap, duplicates, too many skills, edited installed copies, or skills nobody uses; and merging,
-  splitting, demoting or retiring skills. Do not use for installing or updating a skill you already
+  overlap, duplicates, too many skills, edited installed copies, or skills nobody uses; merging,
+  splitting, demoting or retiring skills; and porting a skill to another home, such as from a
+  private repository to a public one. Do not use for installing or updating a skill you already
   chose (run the skills CLI), for writing `AGENTS.md`, `CLAUDE.md` or prompt files, or for scanning a
   skill for malicious code.
 compatibility: The two scripts need Python 3.8 or newer; the survey also needs git and Node.js (npx).
 metadata:
   author: igorlino
   domain: agent-skills
-  version: "0.1.0"
-  tested-with: "skills CLI 1.10.1, Claude Code 2.1.331, agentskills.io specification as of 2026-12-04"
+  version: "0.2.0"
+  tested-with: "skills CLI 1.10.1, Claude Code 2.1.331, agentskills.io specification as of 2026-12-04, skills.sh audits as shown on 2026-12-05"
 ---
 
 # Skill assistant
 
-One set of rules for the whole life of a skill: decide, survey, write, test, check, audit, fix, retire.
+One set of rules for the whole life of a skill: decide, survey, write, test, check, audit, fix, retire, and port.
 The same rule that says "do not write this skill" before it exists says "retire it" once it does, so a finding and its fix never disagree.
 
 Format facts (field names, limits, where an agent loads skills from) are in the tools' own documents.
@@ -62,6 +63,7 @@ Start at the stage the request names.
 A new skill goes through 1 to 5 in order; an audit starts at 6.
 A request to change or remove one skill starts with a one-skill audit of it (stage 6), then goes to 7 or 8.
 "My skill does not trigger" has its own path: [remediation.md](references/remediation.md#a-skill-that-does-not-trigger).
+A skill that moves to another home walks stages 1 to 5 again for its new readers, with steps of its own before and after: stage 9.
 
 | # | Stage | The question it answers | Reference |
 | --- | --- | --- | --- |
@@ -73,6 +75,7 @@ A request to change or remove one skill starts with a one-skill audit of it (sta
 | 6 | Audit | Which skills of this set are broken, redundant, edited or unused? | [audit.md](references/audit.md) |
 | 7 | Fix | How to sharpen, merge, split, demote or update one | [remediation.md](references/remediation.md) |
 | 8 | Retire | How to remove one without losing what it knew | [remediation.md](references/remediation.md#retire) |
+| 9 | Port | A skill moves to another home: what changes, and where does it end? | [port.md](references/port.md) |
 
 ## Verdicts
 
@@ -91,6 +94,9 @@ Stage 1 gives the first three for a skill that does not exist yet.
 | Demote | The body holds no judgment: make it a script, or a line in the project's instruction file, and delete the skill |
 | Update or restore | An installed copy is behind its source or was edited in place, or a lock file lists a skill that is not on disk |
 | Retire | Nothing uses it, or its subject is gone |
+| Publish | A port that ends in the new home, reshaped as far as its new readers need |
+| Contribute | A port that ends as a change to somebody else's skill, because theirs leads and yours adds a few true things |
+| Keep private | A port that ends where it began: the skill's strength depends on its owner's setup, so it is improved in place |
 
 ## The scripts
 
@@ -124,6 +130,7 @@ It does not say that the skill triggers or helps: that is stage 4.
   [testing.md](references/testing.md) says what a test must prove and names the tools that automate it.
 - **It does not judge whether a skill is safe to install.**
   Read the security findings the skills CLI prints at install time, and review the files.
+  It does say how to read such findings about a skill of your own: [port.md](references/port.md#8-read-the-directorys-audit).
 - **It does not know how often a skill is used.**
   That comes from the agent: in Claude Code, the usage report named in [audit.md](references/audit.md#evidence-of-use).
 
@@ -137,4 +144,5 @@ It does not say that the skill triggers or helps: that is stage 4.
 | [references/testing.md](references/testing.md) | Proving that a skill triggers and helps, or writing its eval scenarios |
 | [references/audit.md](references/audit.md) | Checking one skill or a set: inventory, origin, findings, report |
 | [references/remediation.md](references/remediation.md) | Acting on a finding: sharpen, merge, split, demote, update, retire |
+| [references/port.md](references/port.md) | A skill moves: private to public, one repository to another, a bundled copy to an installed one |
 | [references/sources.md](references/sources.md) | You need a format fact, a limit or a command, and where it was checked |
