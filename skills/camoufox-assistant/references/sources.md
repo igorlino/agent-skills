@@ -104,6 +104,9 @@ Of the bot-check marks it looks for, only the Cloudflare ones were seen on a liv
 | Behind the firewall container | That address, `169.254.169.254` and `192.168.1.1`: blocked. `example.com`: 200 |
 | The server container cannot change the rules | No `iptables` in it, and `CapEff: 0000000000000000` as user 0 |
 | `scripts/camoufox-sandbox.sh check` | Four lines of `ok`, "The sandbox holds." |
+| The pinned image has one build | Its index lists `linux/amd64` and an attestation, nothing else (`docker buildx imagetools inspect`) |
+| `pull` with no platform on an Apple Silicon Mac (Apple M5, macOS 27.2.1, Docker 29.10.1) | `no matching manifest for linux/arm64/v8.5 in the manifest list entries` |
+| The same machine, with `--platform linux/amd64` on every command that names the image | `pull` and `check` passed with four lines of `ok`; `initialize` answered; `browse` of `example.com`: 200. No other page was tried there |
 | `scripts/camoufox-sandbox.sh run`, driven over MCP | `sandboxMode` "strict-declared", `sandboxDeclared` true, `strictSandboxRequired` true; `example.com` 200; the practice check passed; no container left behind |
 
 ## Reproduced: Dev Container and microVM
@@ -156,7 +159,7 @@ It says that the result depends on where the browser runs, and nothing about any
 
 ## Not checked
 
-- macOS and Windows as the machine; Docker Engine without Docker Desktop; Podman.
+- macOS on the bare machine, and in the container beyond the one page above; Windows as the machine; Docker Engine without Docker Desktop; Podman.
 - An agent running inside the Dev Container or the microVM.
 - A Dev Container joined to the firewall through a compose file.
 - `browse_screenshot`, `browse_snapshot`, `browse_console`, `browse_network_summary`, and the actions `click`, `scroll`, `fill`, `type`, `press`, `select`, `hover`.

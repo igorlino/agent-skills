@@ -51,8 +51,12 @@ Say what each mode downloads and where it runs.
 
 ## Container mode
 
-Reproduced on Docker Desktop under WSL2.
-Not checked on a Linux machine with Docker Engine alone, on macOS, or with Podman.
+Reproduced on Docker Desktop under WSL2, and on an Apple Silicon Mac.
+Not checked on a Linux machine with Docker Engine alone, or with Podman.
+
+The pinned server image has one build, for `linux/amd64`, and the script asks for that platform by name.
+On a machine of another architecture, such as an Apple Silicon Mac, the runtime runs the image emulated: it works, and it is slower.
+For another image, set `CAMOUFOX_SANDBOX_PLATFORM` when the runtime must not choose the platform itself.
 
 1. Ask the person, and say what happens: an image of about 950 MB is downloaded, and a small firewall image is built.
 

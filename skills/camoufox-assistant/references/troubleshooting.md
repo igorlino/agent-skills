@@ -53,6 +53,7 @@ Every message in the first two tables was seen on the versions named in [sources
 | --- | --- | --- |
 | `docker not found ...` | 3 | Docker is not installed, or not on the `PATH` of the agent |
 | `... its daemon does not answer` | 3 | Start Docker |
+| `no matching manifest for linux/arm64/v8... in the manifest list entries`, then `the server image could not be pulled` | 1 | The image has no build for this machine's architecture. The script names `linux/amd64` for the pinned image, so this comes from version 0.1.0 of the skill, or from an image or a platform that was set by hand. Update the skill, or set `CAMOUFOX_SANDBOX_PLATFORM` to a platform the image has |
 | `the sandbox images are not on this machine. Run: ... pull` | 3 | Ask the person, then run `pull`. `run` never downloads by itself |
 | `the firewall did not report its rules ... The browser was not started.` | 1 | The firewall container could not set its rules: the runtime may not allow `NET_ADMIN`. The output above the message is the firewall's log. Do not go around it |
 | `FAIL  control: ...` from `check` | 1 | The test could not reach its own test service, so it proved nothing. Often a network setting of the runtime |

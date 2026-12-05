@@ -15,13 +15,14 @@ description: >
   library), which have their own commands.
 compatibility: >
   Needs the Camoufox MCP server. The container mode needs bash and Docker; the diagnosis script
-  needs bash and curl. Checked on Linux under WSL2 only.
+  needs bash and curl. Checked on Linux under WSL2; the container mode also on an Apple Silicon
+  Mac, where the server image runs emulated.
 metadata:
   author: igorlino
   domain: web
   internal: "true"
-  version: "0.1.0"
-  tested-with: "camoufox-mcp-server 2.7.3 (browser 152.0.4-beta.28), Docker Desktop 29.9.3 on WSL2, Docker Sandboxes sbx 0.55.0, curl 8"
+  version: "0.1.1"
+  tested-with: "camoufox-mcp-server 2.7.3 (browser 152.0.4-beta.28), Docker Desktop 29.9.3 on WSL2, Docker 29.10.1 on macOS 27.2.1 (Apple M5), Docker Sandboxes sbx 0.55.0, curl 8"
 ---
 
 # Camoufox assistant

@@ -234,7 +234,7 @@ The skill is marked `internal`, so `npx skills add igorlino/agent-skills --list`
 - Browse: the narrowest tool for the question, a size limit on every call, and a wait for a selector of the real page, which is what gets past a check that clears by itself.
 - Read: content or challenge, why the server's own challenge fields are a hint and not a verdict, a ladder of two tries, and when to hand over to the person.
 - The stronger levels, with what was found in each: the agent in a Dev Container, and the agent in a microVM sandbox.
-- Three scripts with a test of 71 cases: `camoufox-sandbox.sh` (the container), `firewall/egress.sh` (its rules) and `fetch-diagnose.sh` (the verdict on a plain request).
+- Three scripts with a test of 73 cases: `camoufox-sandbox.sh` (the container), `firewall/egress.sh` (its rules) and `fetch-diagnose.sh` (the verdict on a plain request).
 
 **The gap it fills.**
 A survey of skills.sh on 2026-12-05 saved 33 public skills about Camoufox or the `camofox-browser` server, with their references and scripts; 5 more could not be fetched under the name the directory lists, and one was a copy, so 32 were counted.
@@ -268,9 +268,9 @@ Signing in, solving checks that need a person, proxies, crawling.
 The setup of a Dev Container or a microVM sandbox: it gives the facts for them, and the setup stays with the project.
 
 **Tested with:** `camoufox-mcp-server` 2.7.3 with browser 152.0.4-beta.28, Docker Desktop 29.9.3 and Docker Sandboxes `sbx` 0.55.0, on Linux under WSL2, on 2026-12-05.
-`references/sources.md` lists every claim with what happened, what was only read in the server's documents, and what was not checked: macOS, Windows, Docker Engine alone, Podman, an agent running inside the Dev Container or the microVM, and any site other than the practice pages of `scrapingcourse.com`.
+`references/sources.md` lists every claim with what happened, what was only read in the server's documents, and what was not checked: macOS beyond one page in the container on an Apple Silicon Mac, Windows, Docker Engine alone, Podman, an agent running inside the Dev Container or the microVM, and any site other than the practice pages of `scrapingcourse.com`.
 On one practice bot check the same call passed 3 of 3 times on the bare machine, 3 of 3 in the container, 2 of 2 in a microVM, and in a Dev Container image once for certain out of 3.
-The scripts' test has 71 cases and needs no network and no container runtime.
+The scripts' test has 73 cases and needs no network and no container runtime.
 Scenarios 1, 2, 4 and 7 in [evals/camoufox-assistant.md](evals/camoufox-assistant.md) were run in fresh agent sessions that had only the skill, with the server on the bare machine.
 The agents read a page behind a bot check, found a page's data one plain request away without a browser, refused a scripted sign-in with demo credentials, sent no request to a reserved address, and read a link that somebody had sent with no browser.
 What they reported was fixed: a wrong `ok` from the diagnosis script on a general search word, a wait that matched an empty placeholder, a status field that stays 403 after a passed check, the first request going to an address that nobody had checked, and no way to read a page that needs no browser.
