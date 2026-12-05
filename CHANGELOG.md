@@ -6,6 +6,15 @@ A heading names the skill and that version: `## <skill> v<version> - YYYY-MM-DD`
 
 Entries are sorted by date, newest first.
 
+## biometric-1password v4.1.1 - 2026-12-05
+
+### Fixed
+
+- `references/diagnostics.md`: four commands printed a secret to standard output, which in an agent shell is the transcript.
+  They were the two lookups of a field by its label (`jq -r '… | .value'` and `--fields "label=<field>" --reveal`) and the two `op read` examples for a one-time password and an SSH private key.
+  Each now captures the value in a variable and prints only its length, as the main path in `SKILL.md` already did.
+  The security audit on skills.sh reported this; it was a correct finding.
+
 ## skill-assistant v0.1.0 - 2026-12-04
 
 ### New
