@@ -6,6 +6,26 @@ A heading names the skill and that version: `## <skill> v<version> - YYYY-MM-DD`
 
 Entries are sorted by date, newest first.
 
+## skill-assistant v0.2.0 - 2026-12-05
+
+### New
+
+- A ninth stage, Port, in `references/port.md`: a skill moves to another home, such as from a private repository to a public one.
+  It gives the three lists to make first (what the skill claims, what it assumes, who uses it), where a port can end, what to do with the owner's private setup, how to credit what the text came from, how to read a directory's security findings, and how to switch every place that shipped the old copy.
+- A verdict "keep private" for a port that ends where it began.
+- `references/testing.md`: a fresh agent as the tester, with what to tell it and what to ask of it; its list of what was missing or wrong is the main output of a run.
+- `references/sources.md`: how the skills CLI treats `metadata.internal`, and what raised each security finding that skills.sh showed for five skills.
+- `skill-survey.py count --show` prints eight lines for each skill and says how many it left out; `--show-max` changes that.
+- `skill-survey.py fetch` says why a clone failed, counts the lines it skipped, and accepts a repository whose name starts with a dot.
+- Verdicts "publish" and "contribute" for the other endings of a port.
+
+### Changed
+
+- `references/survey.md`: look in the tool's own repository first, separate products with similar names, and ask which job an agent finishes with one of the surveyed skills alone.
+- `references/writing.md`: the usual case must be complete in `SKILL.md`; a script that judges prints what it judged from and is tested with careless input; a script that sends a request or installs needs the care of a rule; keep the output that a claim rests on.
+- `references/decide.md`: rules for a skill that makes an agent install something.
+- `references/audit.md`: read what a directory's scanner says about a published skill.
+
 ## camoufox-assistant v0.1.0 - 2026-12-05
 
 ### New

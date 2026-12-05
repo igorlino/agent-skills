@@ -156,6 +156,10 @@ Run the quick survey in [survey.md](survey.md) for each local skill on a public 
 A maintained public skill that covers the same ground is a candidate to replace it, after a side-by-side reading.
 The survey sends search words to a public service: say so before the first query, and write its output to a scratch directory, not into the project.
 
+For a skill that is published in a directory which scans its skills, read what the scanner says about it; the command is in [port.md](port.md#8-read-the-directorys-audit).
+A finding there is a prompt to read the lines it points at.
+It can be right.
+
 ### The set against the project
 
 - A skill for a tool or a language the project no longer has.

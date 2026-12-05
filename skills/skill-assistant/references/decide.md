@@ -144,3 +144,13 @@ A description that matches a conversation is not consent.
 - Use the agent's own switch for this where it has one; in Claude Code it is the `disable-model-invocation` field.
   The field list is in the documents named in [sources.md](sources.md).
 - Where the agent has no switch, say in the first lines of the body that the skill runs only on an explicit request.
+
+**A skill that makes an agent install something** acts on the person's machine, and for a published skill on machines of strangers.
+
+- The agent names the command and what it downloads, and waits for a yes.
+  It does not install because the skill's steps say "install".
+- Name a version, or a digest for an image.
+  "Latest" runs whatever was published last, with the person's rights.
+- Prefer the way that keeps the new code away from the person's files: a container over a package in the home directory, when the tool offers both.
+- A machine or a project may have its own reviewed installer.
+  Tell the agent to look for it first.

@@ -11,6 +11,8 @@ When a document and this file disagree, the document is right and this file is s
 - [Facts this skill relies on](#facts-this-skill-relies-on)
 - [Commands of the skills CLI](#commands-of-the-skills-cli)
 - [Lock files](#lock-files)
+- [Hidden skills](#hidden-skills)
+- [The directory's security findings](#the-directorys-security-findings)
 - [Not checked](#not-checked)
 
 ## Documents
@@ -58,7 +60,7 @@ Reproduced with skills CLI 1.10.1 (`npx skills --version`) on Linux.
 | --- | --- |
 | `npx skills find <query>` | Printed matches as `owner/repo@skill N installs`, with no prompt when a query is given. The match is loose |
 | `npx skills add <owner/repo> --list` | Listed the repository's skills with their descriptions; installed nothing |
-| `npx skills use <owner/repo>@<skill>` | Printed the `SKILL.md`, wrapped in a sentence that tells an agent to follow it, and any security finding of the directory; installed nothing |
+| `npx skills use <owner/repo>@<skill>` | Printed the `SKILL.md`, wrapped in a sentence that tells an agent to follow it; installed nothing. For one skill that `find` had listed, it answered `[SKILLS_USE_NO_MATCHING_SKILL]`. For a skill with a finding it also printed a line that starts `[SKILLS_AUDIT_FLAGGED]`, the level, the number of issues and the address of the review |
 | `npx skills add <owner/repo> --skill <name> -y -a universal` | Installed into `.agents/skills/<name>` of the project and wrote `skills-lock.json` |
 | `npx skills list` | Listed the project's installed skills with their source |
 | `npx skills install --dry-run` | For an installed skill with a local edit: "does not match skills-lock.json; would restore the locked version". Changed nothing |
@@ -87,6 +89,46 @@ The lock file is the only record of where it came from.
 `skill-check.py` reads both files for the source and the commit.
 It does not recompute the hashes; use `npx skills install --dry-run` to find an edited copy.
 
+## Hidden skills
+
+The skills CLI reads `metadata.internal` (its document: `docs/creating-skills.md` in <https://github.com/vercel-labs/skills>).
+Write it as the string `"true"`, which keeps the metadata a map of strings.
+
+Reproduced with skills CLI 1.10.1, on a local source and on a public repository:
+
+| Command | A skill with `metadata.internal: "true"` |
+| --- | --- |
+| `npx skills add <source> --list` | Not listed |
+| The same with `INSTALL_INTERNAL_SKILLS=1` | Listed |
+| `npx skills add <source> --skill <name> -y` | Installed, with no variable set |
+| `npx skills use <owner/repo>@<skill>` | Printed, with no variable set |
+
+Seen on skills.sh on 2026-12-05, a few hours after such a skill was published and installed once with telemetry off: the repository's page did not list it, a page for it existed at its own address, and it had no audit page.
+That is one look at one skill; it is not a statement about what the directory does later.
+
+The CLI's README says that `DISABLE_TELEMETRY=1` or `DO_NOT_TRACK=1` turns off its usage reports and its security-audit requests.
+Read, not reproduced: what the CLI sends was not inspected.
+
+## The directory's security findings
+
+skills.sh shows the results of scanners for a listed skill, and `npx skills use` prints a summary that names each scanner with a finding.
+Two were seen, Snyk and Socket; the Snyk result is at `https://skills.sh/<owner>/<repo>/<skill>/security/snyk`, and the table below is from that one.
+Read on 2026-12-04 and 2026-12-05 for five skills; the wording of the scanner may change.
+
+| Code and title | What raised it, in a real skill |
+| --- | --- |
+| W007, insecure credential handling | A reference with commands that print a resolved secret; in another skill, an example that types a password into a tool call |
+| W011, third-party content exposure | A skill that reads public skills; a skill that reads web pages |
+| W012, unverifiable external dependency | A named GitHub Action and a hook repository; an instruction to install another skill |
+| W013, attempt to modify system services | Editing CI workflows and hooks; citing `npx skills install -y`; a cache in the OS keychain |
+| E004, prompt injection | A ready-made configuration that turns a tool's unsafe options on |
+
+- Levels seen: medium, high (shown as a failure) and critical.
+  One low-weight finding was enough for medium.
+- The W007 finding of the first kind was correct, and the skill was fixed.
+  Two days after the fix the page still showed the earlier analysis, with its date: a rescan is not immediate.
+- No skill of the five that runs commands had a clean result.
+
 ## Not checked
 
 - Any agent other than Claude Code: where it loads skills from, how it lists descriptions, what it does with two skills of one name.
@@ -94,3 +136,5 @@ It does not recompute the hashes; use `npx skills install --dry-run` to find an 
 - How the hashes in the lock files are computed.
 - The skills CLI on macOS and Windows.
 - Claude Code's usage report itself, and `claude plugin eval`: cited from the documents, not run.
+- When skills.sh scans a skill again, and whether it lists or scans a hidden skill later on.
+- Any directory other than skills.sh.

@@ -146,8 +146,19 @@ has "saved by directory" "${out}" "$(printf 'OK\towner/repo\talpha')"
 has "found by frontmatter name" "${out}" "$(printf 'OK\towner/repo\tbeta')"
 has "missing skill reported" "${out}" "$(printf 'MISS\towner/repo\tmissing')"
 has "failed clone reported" "${out}" "$(printf 'MISS\towner/none\tx\tclone failed')"
+has "failed clone says why" "${out}" "$(printf 'MISS\towner/none\tx\tclone failed: ')"
 has "unsafe repository name skipped" "$(cat "${work}/fetch.err")" "skipped a line"
-has "summary counts" "$(cat "${work}/fetch.err")" "2 saved, 2 missing"
+has "summary counts, with the skipped lines" "$(cat "${work}/fetch.err")" "2 saved, 2 missing, 2 line(s) skipped"
+has "unsafe name is named as the reason" "$(cat "${work}/fetch.err")" "not safe to use as a path"
+dot="${work}/remote/owner/.dotfiles"
+skill "${dot}/skills/gamma" gamma "Use when testing. Do not use otherwise."
+git -C "${dot}" init -q
+git -C "${dot}" -c user.name=t -c user.email=t@example.com add -A
+git -C "${dot}" -c user.name=t -c user.email=t@example.com commit -q -m fixture
+out2="$(printf '1\towner/.dotfiles\tgamma\n1\towner/..\tx\n' |
+    python3 "${survey}" fetch --out "${work}/corpus-dot" --base-url "file://${work}/remote" 2>/dev/null)"
+has "a repository name that starts with a dot is fetched" "${out2}" "$(printf 'OK\towner/.dotfiles\tgamma')"
+yes "a repository named .. is not" test ! -e "${work}/corpus-dot/owner__..__x"
 yes "script copied as text" test -f "${work}/corpus/owner__repo__alpha/scripts/run.sh"
 yes "copy is not executable" test ! -x "${work}/corpus/owner__repo__alpha/scripts/run.sh"
 yes "binary left out" test ! -e "${work}/corpus/owner__repo__alpha/blob.bin"
@@ -163,6 +174,16 @@ has "topic counted, ours no" "${out}" "| Evals | 1 | no |"
 has "topic with no hit" "${out}" "| Nothing | 0 | no |"
 out="$(python3 "${survey}" count --topics "${work}/topics.tsv" "${work}/corpus" --show Evals)"
 has "show prints the matching line" "${out}" "SKILL.md:"
+# The copy sorts first, so it is the one that is counted and shown.
+for n in 1 2 3 4 5 6 7 8 9 10 11 12; do echo "line ${n} about evals"; done > "${work}/corpus/copy__repo__alpha/many.md"
+out="$(python3 "${survey}" count --topics "${work}/topics.tsv" "${work}/corpus" --show Evals)"
+is "show keeps to eight lines for a skill" "$(printf '%s\n' "${out}" | grep -c '^copy__repo__alpha/')" 8
+has "show says how many it left out" "${out}" "more line(s) not shown; --show-max 0 prints all"
+out="$(python3 "${survey}" count --topics "${work}/topics.tsv" "${work}/corpus" --show Evals --show-max 0)"
+is "show-max 0 prints all" "$(printf '%s\n' "${out}" | grep -c 'about evals')" 12
+out="$(python3 "${survey}" count --topics "${work}/topics.tsv" "${work}/corpus" --show Evals --show-max 2)"
+is "show-max 2 prints two" "$(printf '%s\n' "${out}" | grep -c '^copy__repo__alpha/')" 2
+rm -f "${work}/corpus/copy__repo__alpha/many.md"
 printf 'no tab here\n' > "${work}/bad-topics.tsv"
 set +e; python3 "${survey}" count --topics "${work}/bad-topics.tsv" "${work}/corpus" >/dev/null 2>&1; rc=$?; set -e
 is "bad topics file exits 2" "${rc}" 2

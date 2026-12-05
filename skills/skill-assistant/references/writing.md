@@ -92,6 +92,10 @@ Make it the part every use needs: what to do first, the rules, the choices, and 
   "Use `op run`; use `op read` only when the value must be in a file" beats three options without a ranking.
 - **Say what the skill does not cover**, where a reader could expect it to.
 - **End each procedure with a check** the agent can run: a command, an exit code, a length.
+- **Make the common path complete in `SKILL.md`.**
+  An agent in a hurry follows the entry file's steps and opens a reference only when a step sends it there.
+  Every step of the usual case belongs in that path, in one line each, with the reference for the detail.
+  A step that lives only in a reference is a step that is skipped.
 
 ## References
 
@@ -119,6 +123,13 @@ Put a script in the skill when a step is certain and an agent would otherwise re
   A script in a skill runs on machines you never see; a test is the only review it gets there.
 - The body says when to run it and how to read its output.
   The script does not replace that.
+- **A script that judges prints what it judged from.**
+  A verdict with the signals behind it can be doubted; a bare verdict is obeyed.
+  Say in its output what the exit code means when a verdict is not a failure of the script.
+- **Test it with the lazy input**, not only the careful one: a general word where you expected a specific one, no argument at all, a tiny file.
+  That is what an agent gives it.
+- **A script that sends a request, installs or writes outside its directory is an actor.**
+  It needs the same care as the skill's own rules: check where a request goes before it is sent, never fetch a version called "latest", and never install without the person's yes.
 
 ## Claims
 
@@ -136,6 +147,10 @@ A wrong claim in it is repeated by every agent that loads it.
   An honest gap is useful; a guess written as a fact is a trap.
 - **Do not cite a number without a source.**
   "Most skills" and "a study found" are not sources.
+- **Keep what a run printed**, for every claim that rests on it.
+  A result that was read from a shortened line, or remembered, is the kind that turns out wrong.
+- **Name what the text came from.**
+  If a part derives from another skill or from a tool's documents, check its licence and credit it in the skill's sources ([port.md](port.md#7-credit-what-it-came-from)).
 
 ## Words that travel
 
@@ -188,6 +203,7 @@ Do not write fields that an installer adds, and do not edit a lock file by hand.
 - [ ] Every reference is linked from `SKILL.md` with a "read it when".
 - [ ] Every claim was reproduced on the version the skill names.
 - [ ] Nothing in it works on one machine only.
+- [ ] The usual case can be done from `SKILL.md` alone.
 - [ ] `scripts/skill-check.py` reports no error and no warning; each hint was read.
 - [ ] One scenario ran in a fresh session, with and without the skill, and the difference is written down.
 - [ ] The version is raised and the change is recorded.
