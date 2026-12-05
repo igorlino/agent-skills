@@ -6,6 +6,21 @@ A heading names the skill and that version: `## <skill> v<version> - YYYY-MM-DD`
 
 Entries are sorted by date, newest first.
 
+## camoufox-assistant v0.1.1 - 2026-12-05
+
+### Fixed
+
+- `scripts/camoufox-sandbox.sh pull` failed on an Apple Silicon Mac with `no matching manifest for linux/arm64/v8.5 in the manifest list entries`.
+  The pinned server image has one build, for `linux/amd64`, and the script let the runtime choose the platform.
+  It now names `linux/amd64` on every command that uses the pinned image, so a machine of another architecture runs it emulated.
+  Reproduced on an Apple M5 with Docker 29.10.1: `pull` and `check` pass, and `example.com` returns 200.
+
+### Added
+
+- `CAMOUFOX_SANDBOX_PLATFORM` sets the platform of the server image.
+  Another image set with `CAMOUFOX_SANDBOX_IMAGE` gets no platform unless this is set.
+- Two test cases for the platform, 73 in all.
+
 ## readme-banner-authoring v0.1.2 - 2026-12-05
 
 ### Added

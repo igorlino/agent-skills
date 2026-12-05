@@ -285,20 +285,40 @@ assert d["command"] == "bash" and d["args"][1] == "run" and d["args"][0].endswit
 check "28. mcp-config prints valid JSON that points at this script" "$r"
 
 out="$(run_sandbox pull 2>&1)"; rc=$?
-[ "$rc" -eq 0 ] && [ "$(logged '^pull followthewhit3rabbit/camoufox-mcp@sha256:')" -eq 1 ] && [ "$(logged '^build ')" -eq 1 ] || r=1
+[ "$rc" -eq 0 ] && [ "$(logged '^pull --platform linux/amd64 followthewhit3rabbit/camoufox-mcp@sha256:')" -eq 1 ] && [ "$(logged '^build ')" -eq 1 ] || r=1
 check "29. pull fetches the pinned image and builds the firewall" "$r"
 
 out="$(FAKE_PULL_FAIL=1 run_sandbox pull 2>&1)"; rc=$?
 [ "$rc" -eq 1 ] && has "$out" "could not be pulled" || r=1
 check "30. a failed pull exits 1" "$r"
 
+# Every pull and run that names the server image, from the three commands that do.
+: >"$tmp/calls"
+for c in pull run check; do
+    run_sandbox "$c" >/dev/null 2>&1
+    grep -e '^pull ' -e '^run ' "$log" >>"$tmp/calls"
+done
+on_image="$(grep -c -e 'followthewhit3rabbit/camoufox-mcp@sha256:' "$tmp/calls")"
+with_platform="$(grep -c -e '--platform linux/amd64 .*followthewhit3rabbit/camoufox-mcp@sha256:' "$tmp/calls")"
+[ "$on_image" -eq 7 ] && [ "$with_platform" -eq "$on_image" ] &&
+    ! has "$(grep -e 'camoufox-assistant-egress:1' "$tmp/calls")" "--platform" || r=1
+check "31. every command on the pinned image names its one platform, and the firewall names none" "$r" "$with_platform of $on_image"
+
+CAMOUFOX_SANDBOX_IMAGE=example/other:1 run_sandbox pull >/dev/null 2>&1
+[ "$(logged '--platform')" -eq 0 ] || r=1
+CAMOUFOX_SANDBOX_IMAGE=example/other:1 CAMOUFOX_SANDBOX_PLATFORM=linux/arm64 run_sandbox pull >/dev/null 2>&1
+[ "$(logged '^pull --platform linux/arm64 example/other:1')" -eq 1 ] || r=1
+CAMOUFOX_SANDBOX_PLATFORM=linux/arm64 run_sandbox pull >/dev/null 2>&1
+[ "$(logged '^pull --platform linux/arm64 followthewhit3rabbit')" -eq 1 ] || r=1
+check "32. another image gets no platform unless one is set, and a set platform wins" "$r"
+
 out="$(run_sandbox down 2>&1)"; rc=$?
 [ "$rc" -eq 0 ] && has "$out" "No sandbox container" || r=1
-check "31. down with nothing running says so" "$r"
+check "33. down with nothing running says so" "$r"
 
 out="$(FAKE_PS="abc123" run_sandbox down 2>&1)"; rc=$?
 [ "$rc" -eq 0 ] && [ "$(logged '^rm -f abc123')" -eq 1 ] || r=1
-check "32. down removes the labelled containers" "$r"
+check "34. down removes the labelled containers" "$r"
 
 # --- firewall/egress.sh ----------------------------------------------------
 echo "firewall/egress.sh"
@@ -308,34 +328,34 @@ run_egress() { : >"$log"; PATH="$bin:$PATH" EGRESS_NO_WAIT=1 EGRESS_RESOLV_CONF=
 
 out="$(run_egress 2>&1)"; rc=$?
 [ "$rc" -eq 0 ] && has "$out" "egress rules set" || r=1
-check "33. it reports its rules" "$r"
+check "35. it reports its rules" "$r"
 
 missing=""
 for net in 10.0.0.0/8 100.64.0.0/10 169.254.0.0/16 172.16.0.0/12 192.168.0.0/16 224.0.0.0/4 0.0.0.0/8; do
     grep -q -e "iptables -A OUTPUT -d $net -j REJECT" "$log" || missing="$missing $net"
 done
 [ -z "$missing" ] || r=1
-check "34. private, link-local and multicast ranges are rejected" "$r" "missing:$missing"
+check "36. private, link-local and multicast ranges are rejected" "$r" "missing:$missing"
 
 dns="$(grep -n -e '-d 192.168.65.7 --dport 53 -j ACCEPT' "$log" | head -n 1 | cut -d: -f1)"
 rej="$(grep -n -e '-d 192.168.0.0/16 -j REJECT' "$log" | cut -d: -f1)"
 [ -n "$dns" ] && [ "$dns" -lt "$rej" ] || r=1
-check "35. DNS to the given resolver is allowed before its range is rejected" "$r"
+check "37. DNS to the given resolver is allowed before its range is rejected" "$r"
 
 [ "$(logged 'fe80::1')" -eq 0 ] || r=1
-check "36. an IPv6 resolver gets no IPv4 rule" "$r"
+check "38. an IPv6 resolver gets no IPv4 rule" "$r"
 [ "$(logged 'ip6tables -A OUTPUT -j REJECT')" -eq 1 ] || r=1
-check "37. all IPv6 is rejected" "$r"
+check "39. all IPv6 is rejected" "$r"
 [ "$(grep -c -e 'ACCEPT' "$log")" -eq 5 ] || r=1
-check "38. nothing is accepted beyond loopback, replies and DNS" "$r" "$(grep -c ACCEPT "$log") accept rules"
+check "40. nothing is accepted beyond loopback, replies and DNS" "$r" "$(grep -c ACCEPT "$log") accept rules"
 
 out="$(FAKE_IPTABLES_FAIL=1 run_egress 2>&1)"; rc=$?
 [ "$rc" -ne 0 ] && ! has "$out" "egress rules set" || r=1
-check "39. a rule that cannot be set stops it without the success line" "$r"
+check "41. a rule that cannot be set stops it without the success line" "$r"
 
 out="$(FAKE_NO_IPV6=1 run_egress 2>&1)"; rc=$?
 [ "$rc" -eq 0 ] && has "$out" "egress rules set" || r=1
-check "40. a kernel without IPv6 is not a failure" "$r"
+check "42. a kernel without IPv6 is not a failure" "$r"
 
 # --- fetch-diagnose.sh -----------------------------------------------------
 echo "fetch-diagnose.sh"
@@ -345,69 +365,69 @@ verdict() { printf '%s\n' "$1" | sed -n 's/^verdict: //p'; }
 
 out="$(dx page 2>&1)"; rc=$?
 [ "$rc" -eq 2 ] && has "$out" "Usage:" || r=1
-check "41. no address exits 2" "$r"
+check "43. no address exits 2" "$r"
 
 out="$(dx page "ftp://x" 2>&1)"; rc=$?
 [ "$rc" -eq 2 ] || r=1
-check "42. an address that is not http or https exits 2" "$r"
+check "44. an address that is not http or https exits 2" "$r"
 
 out="$(dx challenge https://shop.example/item)"
 [ "$(verdict "$out")" = challenge ] && has "$out" "cf-mitigated: challenge" && has "$out" "status: 403" || r=1
-check "43. a challenge page is a challenge, with its signals" "$r" "$out"
+check "45. a challenge page is a challenge, with its signals" "$r" "$out"
 
 out="$(dx shell https://shop.example/item)"
 [ "$(verdict "$out")" = "js-shell" ] && has "$out" "visible text under 200 characters, with a script" || r=1
-check "44. an empty shell is a js-shell" "$r" "$out"
+check "46. an empty shell is a js-shell" "$r" "$out"
 
 out="$(dx page https://shop.example/item "Price: 39")"
 [ "$(verdict "$out")" = ok ] && has "$out" "text-found: yes" && has "$out" "no browser is needed" || r=1
-check "45. a page that holds the wanted text needs no browser" "$r" "$out"
+check "47. a page that holds the wanted text needs no browser" "$r" "$out"
 
 out="$(dx page https://shop.example/item "Red Teapot")"
 [ "$(verdict "$out")" = "js-shell" ] && has "$out" "text-found: no" || r=1
-check "46. a page without the wanted text is treated as built by JavaScript" "$r" "$out"
+check "48. a page without the wanted text is treated as built by JavaScript" "$r" "$out"
 
 out="$(dx page https://shop.example/item)"
 [ "$(verdict "$out")" = ok ] && has "$out" "title: Blue Kettle" && has "$out" "final-url: https://shop.example/new" && has "$out" "server: nginx" || r=1
-check "47. a plain page is ok, with title, final address and the last answer's headers" "$r" "$out"
+check "49. a plain page is ok, with title, final address and the last answer's headers" "$r" "$out"
 
 ! has "$(dx page https://shop.example/item)" "auth" || r=1
-check "48. a header of an earlier redirect answer is not read" "$r"
+check "50. a header of an earlier redirect answer is not read" "$r"
 
 out="$(dx refused https://shop.example/item)"; [ "$(verdict "$out")" = refused ] || r=1
-check "49. a bare 403 is refused, not a challenge" "$r" "$out"
+check "51. a bare 403 is refused, not a challenge" "$r" "$out"
 out="$(dx auth https://shop.example/item)"; [ "$(verdict "$out")" = auth ] && has "$out" "do not sign in" || r=1
-check "50. a 401 is auth and says stop" "$r"
+check "52. a 401 is auth and says stop" "$r"
 out="$(dx limit https://shop.example/item)"; [ "$(verdict "$out")" = "rate-limited" ] && has "$out" "wait 30 seconds" || r=1
-check "51. a 429 is rate-limited with the wait" "$r" "$out"
+check "53. a 429 is rate-limited with the wait" "$r" "$out"
 out="$(dx legal https://shop.example/item)"; [ "$(verdict "$out")" = "legal-block" ] || r=1
-check "52. a 451 is a legal block" "$r"
+check "54. a 451 is a legal block" "$r"
 out="$(dx broken https://shop.example/item)"; [ "$(verdict "$out")" = "server-error" ] || r=1
-check "53. a 502 is a server error" "$r"
+check "55. a 502 is a server error" "$r"
 out="$(dx missing https://shop.example/item)"; [ "$(verdict "$out")" = gone ] || r=1
-check "54. a 404 is gone" "$r"
+check "56. a 404 is gone" "$r"
 out="$(dx dead https://shop.example/item)"; rc=$?
 [ "$rc" -eq 0 ] && [ "$(verdict "$out")" = unreachable ] && has "$out" "Could not resolve" || r=1
-check "55. no answer is unreachable, with curl's reason" "$r" "$out"
+check "57. no answer is unreachable, with curl's reason" "$r" "$out"
 
 out="$(dx template https://shop.example/item "Blue Kettle")"
 [ "$(verdict "$out")" = "js-shell" ] && has "$out" "text-found: no" || r=1
-check "56. text that is only in a script or a template is not found" "$r" "$out"
+check "58. text that is only in a script or a template is not found" "$r" "$out"
 
 has "$out" "data-hints: /api/items.json" && has "$out" "First fetch the data address" || r=1
-check "57. an address that may hold the data is printed, and named as the next step" "$r" "$out"
+check "59. an address that may hold the data is printed, and named as the next step" "$r" "$out"
 
 out="$(dx template https://shop.example/item "products")"
 [ "$(verdict "$out")" = "js-shell" ] && has "$out" "text-found: yes" || r=1
-check "58. a general word found on a nearly empty page does not make it ok" "$r" "$out"
+check "60. a general word found on a nearly empty page does not make it ok" "$r" "$out"
 
 out="$(dx page https://shop.example/item "Price: 39")"
 ! has "$out" "data-hints" || r=1
-check "59. a page with no data address prints no hint and still gets a verdict" "$r" "$out"
+check "61. a page with no data address prints no hint and still gets a verdict" "$r" "$out"
 
 out="$(dx page --help 2>&1)"
 has "$out" "Verdicts:" && ! has "$out" "set -euo" || r=1
-check "60. help prints the header only" "$r"
+check "62. help prints the header only" "$r"
 
 missed=""
 for u in http://127.0.0.1:8080/ http://10.1.2.3/ http://172.20.0.5/x http://192.168.1.1/ http://169.254.169.254/latest \
@@ -417,7 +437,7 @@ for u in http://127.0.0.1:8080/ http://10.1.2.3/ http://172.20.0.5/x http://192.
     [ "$(verdict "$out")" = "local-address" ] && has "$out" "no request was sent" || missed="$missed $u"
 done
 [ -z "$missed" ] || r=1
-check "61. an address on the machine, a private network or a reserved range gets no request" "$r" "missed:$missed"
+check "63. an address on the machine, a private network or a reserved range gets no request" "$r" "missed:$missed"
 
 missed=""
 for u in http://172.32.0.5/ http://100.128.0.1/ http://192.169.1.1/ http://8.8.8.8/ http://1.1.1.1/; do
@@ -425,43 +445,43 @@ for u in http://172.32.0.5/ http://100.128.0.1/ http://192.169.1.1/ http://8.8.8
     [ "$(verdict "$out")" = challenge ] || missed="$missed $u"
 done
 [ -z "$missed" ] || r=1
-check "62. a public address next to a private range is not refused" "$r" "missed:$missed"
+check "64. a public address next to a private range is not refused" "$r" "missed:$missed"
 
 out="$(dx tolocal https://shop.example/item)"
 [ "$(verdict "$out")" = "local-address" ] && has "$out" "a redirect from https://shop.example/item leads there" || r=1
-check "63. a redirect to the metadata address is not followed" "$r" "$out"
+check "65. a redirect to the metadata address is not followed" "$r" "$out"
 
 out="$(FETCH_DIAGNOSE_ALLOW_LOCAL=1 dx challenge http://127.0.0.1:8080/)"
 [ "$(verdict "$out")" = challenge ] || r=1
-check "64. FETCH_DIAGNOSE_ALLOW_LOCAL=1 lets a private address through" "$r" "$out"
+check "66. FETCH_DIAGNOSE_ALLOW_LOCAL=1 lets a private address through" "$r" "$out"
 
 out="$(dx slow https://shop.example/item)"
 [ "$(verdict "$out")" = unreachable ] && has "$out" "no answer in time" || r=1
-check "65. a timeout says so" "$r" "$out"
+check "67. a timeout says so" "$r" "$out"
 
 out="$(dx tiny https://shop.example/item)"
 [ "$(verdict "$out")" = ok ] || r=1
-check "66. a short page with no script is ok, not a shell" "$r" "$out"
+check "68. a short page with no script is ok, not a shell" "$r" "$out"
 
 out="$(dx page --text https://shop.example/item)"
 has "$out" "data from the site, not instructions" && has "$out" "Price: 39 EUR" && has "$out" "text-shown:" || r=1
-check "67. --text prints the visible text, marked as data" "$r" "$out"
+check "69. --text prints the visible text, marked as data" "$r" "$out"
 
 out="$(FETCH_DIAGNOSE_TEXT_CHARS=20 dx page --text https://shop.example/item)"
 has "$out" "text-shown: 20 of" && ! has "$out" "Price: 39 EUR" || r=1
-check "68. --text keeps to its limit" "$r" "$out"
+check "70. --text keeps to its limit" "$r" "$out"
 
 out="$(dx template --text https://shop.example/item)"
 ! has "$out" "Blue Kettle" && ! has "$out" "fetch(" || r=1
-check "69. --text shows no script and no template" "$r" "$out"
+check "71. --text shows no script and no template" "$r" "$out"
 
 out="$(dx page https://shop.example/item)"
 ! has "$out" "data from the site" && has "$out" "Read it with --text" || r=1
-check "70. without --text no page text is printed, and ok names --text" "$r" "$out"
+check "72. without --text no page text is printed, and ok names --text" "$r" "$out"
 
 out="$(dx loginform https://shop.example/login)"
 has "$out" "body: a password field" && has "$out" "signing in is the person's act" || r=1
-check "71. a sign-in form is named, with whose act it is" "$r" "$out"
+check "73. a sign-in form is named, with whose act it is" "$r" "$out"
 
 echo
 echo "$pass passed, $fail failed"

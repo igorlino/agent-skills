@@ -17,13 +17,29 @@
 # Environment:
 #   CAMOUFOX_SANDBOX_IMAGE   server image, default the pinned digest below
 #   CAMOUFOX_SANDBOX_MEMORY  memory limit of the server container, default 3g
+#   CAMOUFOX_SANDBOX_PLATFORM  platform of the server image, default linux/amd64
+#                            for the pinned image (its only build; another
+#                            machine, such as an Apple Silicon Mac, runs it
+#                            emulated) and the runtime's choice for another image
 # Exit codes: 0 ok, 1 a check or a step failed, 2 usage, 3 something must be
 # installed or pulled first (the message says what).
 set -euo pipefail
 
 # camoufox-mcp-server 2.7.3, https://github.com/whit3rabbit/camoufox-mcp
 PINNED_IMAGE="followthewhit3rabbit/camoufox-mcp@sha256:45b9174530074eb70d4d5194604fbf4a4eb9d1176909496006d050fb2bcb7bdc"
+# The pinned image is published for this platform only. Without the name, a
+# machine of another architecture finds no build to pull.
+PINNED_PLATFORM="linux/amd64"
 IMAGE="${CAMOUFOX_SANDBOX_IMAGE:-$PINNED_IMAGE}"
+if [ "$IMAGE" = "$PINNED_IMAGE" ]; then
+    PLATFORM="${CAMOUFOX_SANDBOX_PLATFORM:-$PINNED_PLATFORM}"
+else
+    PLATFORM="${CAMOUFOX_SANDBOX_PLATFORM:-}"
+fi
+# The platform argument of every command that names the server image. The
+# firewall image is built on the machine, so it needs none.
+PLATFORM_ARGS=()
+[ -z "$PLATFORM" ] || PLATFORM_ARGS=(--platform "$PLATFORM")
 FW_IMAGE="camoufox-assistant-egress:1"
 DOCKER="${CAMOUFOX_SANDBOX_DOCKER:-docker}"
 MEMORY="${CAMOUFOX_SANDBOX_MEMORY:-3g}"
@@ -107,7 +123,9 @@ remove_orphans() {
 cmd_pull() {
     need_docker
     say "Pulling the server image (about 950 MB the first time)..."
-    "$DOCKER" pull "$IMAGE" >&2 || die "the server image could not be pulled"
+    # ${PLATFORM_ARGS[@]+...}: bash 3.2 treats an empty array as unset under set -u.
+    "$DOCKER" pull ${PLATFORM_ARGS[@]+"${PLATFORM_ARGS[@]}"} "$IMAGE" >&2 ||
+        die "the server image could not be pulled${PLATFORM:+ for $PLATFORM}"
     say "Building the firewall image..."
     "$DOCKER" build -q -t "$FW_IMAGE" "$HERE/firewall" >&2 || die "the firewall image could not be built"
     say "Done. Next: $0 check"
@@ -131,6 +149,7 @@ cmd_run() {
         --network "container:$fw" \
         -e CAMOUFOX_MCP_NETWORK_SANDBOX=1 \
         -e CAMOUFOX_MCP_REQUIRE_NETWORK_SANDBOX=1 \
+        ${PLATFORM_ARGS[@]+"${PLATFORM_ARGS[@]}"} \
         "${args[@]}" "$IMAGE" || rc=$?
     return "$rc"
 }
@@ -141,7 +160,8 @@ probe() {
     while [ "$1" != "--" ]; do net+=("$1"); shift; done
     shift
     # ${net[@]+...}: bash 3.2 treats an empty array as unset under set -u.
-    "$DOCKER" run --rm ${net[@]+"${net[@]}"} --cap-drop ALL --entrypoint node "$IMAGE" -e '
+    "$DOCKER" run --rm ${net[@]+"${net[@]}"} ${PLATFORM_ARGS[@]+"${PLATFORM_ARGS[@]}"} \
+        --cap-drop ALL --entrypoint node "$IMAGE" -e '
         fetch(process.argv[1], { signal: AbortSignal.timeout(8000) })
           .then((r) => console.log(r.status))
           .catch(() => console.log("BLOCKED"));' "$1" 2>/dev/null | tail -n 1
@@ -162,7 +182,7 @@ cmd_check() {
     # A stand-in for a service on the local network: a web server in a second
     # container, which has a private address like any machine next to this one.
     "$DOCKER" run -d --rm --name "$target" --label "$LABEL=check" --cap-drop ALL \
-        --entrypoint node "$IMAGE" -e '
+        ${PLATFORM_ARGS[@]+"${PLATFORM_ARGS[@]}"} --entrypoint node "$IMAGE" -e '
         require("http").createServer((q, s) => s.end("private")).listen(8080);' >/dev/null ||
         die "the test service did not start"
     ip="$("$DOCKER" inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$target")"
