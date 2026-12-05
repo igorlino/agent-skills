@@ -6,6 +6,17 @@ A heading names the skill and that version: `## <skill> v<version> - YYYY-MM-DD`
 
 Entries are sorted by date, newest first.
 
+## skill-assistant v0.1.0 - 2026-12-04
+
+### New
+
+- First release: one skill for the whole life of a skill, with eight rules that hold in every stage.
+  Decide (skill, script, or a part of an existing skill), survey public skills, write, test, check, audit a set, fix, retire.
+- `scripts/skill-check.py`: format, links, limits, duplicate names, lock files of the skills CLI and overlap hints, as text or JSON.
+  It reads only, and needs no package beyond Python 3.8.
+- `scripts/skill-survey.py`: search with `npx skills find`, save a corpus as text files that cannot be run, count topics, and print the matching lines to check a count by hand.
+- It grew from two private skills, one for authoring and one for auditing; they were merged, their unsourced numbers and machine-specific parts were removed, and a test stage and a survey stage were added.
+
 ## biometric-1password v4.1.0 - 2026-12-04
 
 ### New
