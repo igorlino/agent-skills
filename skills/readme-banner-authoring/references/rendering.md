@@ -5,6 +5,7 @@
 - [GitHub](#github)
 - [What an SVG image may contain](#what-an-svg-image-may-contain)
 - [Package registries and marketplaces](#package-registries-and-marketplaces)
+- [Where a click goes](#where-a-click-goes)
 - [Theme](#theme)
 - [Size](#size)
 
@@ -71,6 +72,36 @@ Check each target the project publishes to; what was observed on 2026-12-04:
 An absolute URL to the default branch shows the newest banner on every old release's page too; a URL pinned to a tag keeps each release's banner, but needs updating each release.
 Where SVG is refused, use an absolute URL to a PNG of the finished frame (a screenshot from `verify.py` at full width), or leave the banner out of that README.
 When a registry's page is behind a bot challenge, render the README with that registry's own renderer instead (for PyPI, `readme_renderer[md]`; plain `readme_renderer` does not render Markdown).
+
+## Where a click goes
+
+A banner is the largest thing to click at the top of the page, so decide what the click does.
+Observed on 2026-12-05:
+
+| Target | Plain image `![alt](path)` | Linked image `[![alt](path)](url)` | How it was checked |
+| --- | --- | --- | --- |
+| GitHub | Wrapped in a link to the file's page, `/<owner>/<repo>/blob/<branch>/<path>`, in a new tab | Links to `url` | The README pages of `sharkdp/fd` and `igorlino/justz` |
+| PyPI | No link | Links to `url`; a relative `url` is kept as written and breaks | `readme_renderer[md]` 46.0 |
+| crates.io | No link | Links to `url` | The rendered readme of `bat` 0.27.0 and `xh` 0.26.3 from the crates.io API |
+| VS Code Marketplace, npm | Not checked | Not checked | |
+
+So on GitHub the default click leaves the README for a page that shows only the image.
+Check it on the repository:
+
+```bash
+curl -sL https://github.com/<owner>/<repo> | grep -o '<a[^>]*><img[^>]*banner[^>]*>'
+```
+
+- **A website or a documentation site exists:** ask whether the banner should link to it.
+  It is the usual choice, and it is the maintainer's: the link sends visitors away from the repository.
+- **None exists:** leave the image plain.
+  Do not link it to the repository itself; on GitHub that is a link to the page the reader is on.
+- **Write the target as an absolute HTTPS URL**, so that it works wherever the README is shown.
+- **Keep the line on its own.**
+  A check in the repository that looks for an image-only line (a word budget, a link check, the drift check) may match the plain form only.
+  Search the tests for the banner's path after you change the line, and run them.
+
+A linked banner changes what the alt text must say: see [accessibility.md](accessibility.md#alt-text).
 
 ## Theme
 

@@ -12,8 +12,8 @@ compatibility: >
 metadata:
   author: igorlino
   domain: documentation
-  version: "0.1.1"
-  tested-with: "fontTools 4.69.1, Playwright 1.65.3 (Chromium 159.0.8154.6, Firefox 159.0), WebKit 26.5 (Playwright 1.62.1 image), DejaVu Sans Mono 2.37, @vscode/vsce 4.1.1, readme_renderer 46.0, GitHub.com and crates.io on 2026-12-04"
+  version: "0.1.2"
+  tested-with: "fontTools 4.69.1, Playwright 1.65.3 (Chromium 159.0.8154.6, Firefox 159.0), WebKit 26.5 (Playwright 1.62.1 image), DejaVu Sans Mono 2.37, @vscode/vsce 4.1.1, readme_renderer 46.0, GitHub.com and crates.io on 2026-12-04, image links on 2026-12-05"
   tags: "readme, banner, svg, animation, accessibility, github"
 ---
 
@@ -73,6 +73,10 @@ The judgment is what to show, what each place the README appears can render, and
    The verifier is a tool for you, not for the repository: do not copy it there.
 
 7. **Embed it** with alt text that says what the demo shows, and keep the proof readable as text in the README too: [references/accessibility.md](references/accessibility.md).
+   Decide where a click on the banner goes.
+   A plain image is not "no link" on GitHub: a click opens the image file.
+   When the project has a website or a documentation site, ask whether the banner should link to it, and use an absolute URL: [references/rendering.md](references/rendering.md#where-a-click-goes).
+   A linked banner needs alt text that also names the target.
 
 8. **Guard against drift**: add a check to the project's CI that
    - runs each command of the transcript on the fixture, with the same environment as the capture, and fails when a shown line is no longer in its output, in order;
@@ -103,7 +107,7 @@ The judgment is what to show, what each place the README appears can render, and
 
 | Topic | File | Read when |
 | --- | --- | --- |
-| How GitHub and registries deliver and render the SVG | [references/rendering.md](references/rendering.md) | Choosing SVG or PNG, the embed path, the theme, the size |
+| How GitHub and registries deliver and render the SVG | [references/rendering.md](references/rendering.md) | Choosing SVG or PNG, the embed path, the link target, the theme, the size |
 | Checking it in browsers | [references/verification.md](references/verification.md) | After generating, and before you report |
 | Alt text, legibility and motion for readers | [references/accessibility.md](references/accessibility.md) | Writing the embed line and the README text around it |
 | The generator and the verifier | [scripts/banner.py](scripts/banner.py), [scripts/verify.py](scripts/verify.py) | Their headers document the spec and the checks |
