@@ -1,6 +1,6 @@
 {
   "name": "agent-skills",
-  "description": "Skills that give a coding agent the judgment a tool's --help does not: rumdl, README banners, 1Password from an agent shell, and the skills themselves",
+  "description": "Skills that give a coding agent the judgment a tool's --help does not: rumdl, README banners, 1Password from an agent shell, pages that block a plain fetch, and the skills themselves",
   "author": {
     "name": "Igor Lino"
   },
@@ -15,6 +15,9 @@
     "1password",
     "secrets",
     "skill-authoring",
-    "skill-audit"
+    "skill-audit",
+    "camoufox",
+    "browser",
+    "mcp"
   ]
 }

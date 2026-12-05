@@ -6,6 +6,22 @@ A heading names the skill and that version: `## <skill> v<version> - YYYY-MM-DD`
 
 Entries are sorted by date, newest first.
 
+## camoufox-assistant v0.1.0 - 2026-12-05
+
+### New
+
+- A skill for reading a page that blocks a plain fetch, through the Camoufox MCP server, as one job: diagnose, decide, set up, isolate, browse, read, troubleshoot.
+- `scripts/fetch-diagnose.sh`: one plain request, and a verdict on why it failed, with the signals it was read from and the addresses that may hold the page's data.
+  It sends nothing to an address on the machine, on a private network or in a reserved range, and checks every redirect the same way.
+  With `--text` it prints the page's visible text, so that a page which needs no browser is read with that one guarded request.
+- `scripts/camoufox-sandbox.sh`: the server in a container with no host path, no capability, a read-only system and an egress firewall; `check` proves on the machine that a private address is blocked and the internet is reachable.
+  The server image is pinned by digest, and `run` never downloads by itself.
+- `scripts/firewall/`: the firewall image, Alpine with iptables, which rejects private, link-local, reserved and multicast ranges and all IPv6.
+- A test of 71 cases for the three scripts, with stand-ins for docker, iptables and curl.
+- It grew from a private skill for one workstation.
+  Its machine-specific commands were removed, three of its rules were corrected after they were run, and the isolation and diagnosis stages are new.
+- It is marked `internal`: the skills CLI does not list it, and installs it by name.
+
 ## biometric-1password v4.1.1 - 2026-12-05
 
 ### Fixed
