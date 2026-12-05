@@ -1,3 +1,6 @@
 # Wrong hits of the personal-setup check in skills.sh that must stay in a skill.
 # One per line, exactly as the check prints it without the line number:
 #   <skill>/<file>:<match>
+# /home/myappuser is the home directory inside the server's container image, not a person's.
+camoufox-assistant/references/isolation.md:/home/myappuser
+camoufox-assistant/scripts/camoufox-sandbox.sh:/home/myappuser

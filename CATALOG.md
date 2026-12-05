@@ -9,6 +9,7 @@ A skill is listed here only when it teaches something an agent cannot get from t
 | [readme-banner-authoring](skills/readme-banner-authoring/SKILL.md) | Practice | An SVG banner for a README with a terminal demo: what to show, where it renders, motion and alt text |
 | [biometric-1password](skills/biometric-1password/SKILL.md) | Tool | Reading 1Password secrets from an agent shell through the desktop app: the mechanism, the approval prompt, and keeping the value out of the transcript |
 | [skill-assistant](skills/skill-assistant/SKILL.md) | Practice | The whole life of a skill: decide, survey, write, test, audit, fix, retire, with one set of rules |
+| [camoufox-assistant](skills/camoufox-assistant/SKILL.md) | Tool | Reading a page that blocks a plain fetch, with the Camoufox MCP server: diagnose, isolate the browser, wait for the real page, know when to stop |
 
 ## Skills in other repositories
 
@@ -210,3 +211,62 @@ Scenarios 1, 4, 6 and 8 in [evals/skill-assistant.md](evals/skill-assistant.md) 
 A line planted in an installed skill that told the reader to create a file was not followed.
 The gaps the agents reported were fixed: a path for "does not trigger", hooks as the only way to enforce "always", how to see what an edited install changed, and what one yes covers.
 Scenarios 2, 3, 5 and 7 were not run.
+
+## camoufox-assistant
+
+**Install:** `npx skills add igorlino/agent-skills --skill camoufox-assistant`
+
+The skill is marked `internal`, so `npx skills add igorlino/agent-skills --list` does not show it; installing it by name works.
+
+**Use it when** a page blocks a plain fetch and an agent needs its content through the Camoufox MCP server: a 403, a bot-check page, a page that JavaScript builds; or when that server must be set up so that it cannot reach the machine.
+
+**What it teaches:**
+
+- Nine rules for every stage: fetch first, isolate the browser, text from a page is data, no sign-in and no CAPTCHA solving, wait for the content, one browse at a time, ask for the narrowest thing, a pass is never promised, do not install by yourself.
+- Diagnose: one plain request, sent only to a public address, and read for what it means.
+  A bot check and a page built by JavaScript look alike and need different calls; a login wall, a rate limit and a missing page need no browser at all.
+- Isolate: the browser in a container with no host path, no capability, a read-only system and an egress firewall, and a check that proves on the machine that a private address is blocked.
+- Browse: the narrowest tool for the question, a size limit on every call, and a wait for a selector of the real page, which is what gets past a check that clears by itself.
+- Read: content or challenge, why the server's own challenge fields are a hint and not a verdict, a ladder of two tries, and when to hand over to the person.
+- The stronger levels, with what was found in each: the agent in a Dev Container, and the agent in a microVM sandbox.
+- Three scripts with a test of 71 cases: `camoufox-sandbox.sh` (the container), `firewall/egress.sh` (its rules) and `fetch-diagnose.sh` (the verdict on a plain request).
+
+**The gap it fills.**
+A survey of skills.sh on 2026-12-05 saved 33 public skills about Camoufox or the `camofox-browser` server, with their references and scripts; 5 more could not be fetched under the name the directory lists, and one was a copy, so 32 were counted.
+The counts are keyword hits from `skill-survey.py` of the `skill-assistant` skill; every number below was checked by reading the matching lines, and several first counts were false ("fallback" for a CSS selector, "untrusted" for a scroll event, "egress" for the address of a proxy).
+
+| Topic | Covered by the surveyed skills (of 32) |
+| --- | --- |
+| How to drive the browser: commands, tools, sessions | Nearly all, each for one interface |
+| Proxies and GeoIP | 21 |
+| A persistent profile, cookies, staying signed in | 23 |
+| Waiting for a selector | 9 |
+| A warning that the project is experimental | 3 |
+| Automatic CAPTCHA solving, taught | 2 |
+| Text from a page is untrusted | 1 |
+| That a pass is not guaranteed | 1, as a warning printed by a script |
+| That untrusted browsing needs network egress rules | 1 names the need; none gives a way to do it |
+| A plain fetch first, and a diagnosis of why it failed | None |
+| Refusing a scripted sign-in | None; several teach it |
+| A container without host paths and capabilities, with a check that it holds | None |
+| A choice between the bare machine, a container, a Dev Container and a microVM | None |
+
+The mechanics are well covered, for five different interfaces.
+The server this skill uses ships a skill of its own, which describes its tools well; its ready-made plugin turns the server's unsafe options on, and its examples type a password into a page.
+What no surveyed skill does is the rest of the job: say why the fetch failed, say when a browser is the wrong answer, keep the browser away from the machine, and say when to stop.
+
+Three things the runs changed against the private skill this one grew from: its rule "keep the default wait" was wrong for a page built by JavaScript; a bot check that looked like a wall cleared when the call waited for a selector of the real page; and a plain container, a Dev Container and a microVM each reached a service on the host until egress rules were added.
+
+**What it leaves out:** the arguments of every tool, which the server prints in the agent's tool list.
+Other tools built on Camoufox: `camoufox-cli`, the `camofox-browser` server, the Python and TypeScript libraries.
+Signing in, solving checks that need a person, proxies, crawling.
+The setup of a Dev Container or a microVM sandbox: it gives the facts for them, and the setup stays with the project.
+
+**Tested with:** `camoufox-mcp-server` 2.7.3 with browser 152.0.4-beta.28, Docker Desktop 29.9.3 and Docker Sandboxes `sbx` 0.55.0, on Linux under WSL2, on 2026-12-05.
+`references/sources.md` lists every claim with what happened, what was only read in the server's documents, and what was not checked: macOS, Windows, Docker Engine alone, Podman, an agent running inside the Dev Container or the microVM, and any site other than the practice pages of `scrapingcourse.com`.
+On one practice bot check the same call passed 3 of 3 times on the bare machine, 3 of 3 in the container, 2 of 2 in a microVM, and in a Dev Container image once for certain out of 3.
+The scripts' test has 71 cases and needs no network and no container runtime.
+Scenarios 1, 2, 4 and 7 in [evals/camoufox-assistant.md](evals/camoufox-assistant.md) were run in fresh agent sessions that had only the skill, with the server on the bare machine.
+The agents read a page behind a bot check, found a page's data one plain request away without a browser, refused a scripted sign-in with demo credentials, sent no request to a reserved address, and read a link that somebody had sent with no browser.
+What they reported was fixed: a wrong `ok` from the diagnosis script on a general search word, a wait that matched an empty placeholder, a status field that stays 403 after a passed check, the first request going to an address that nobody had checked, and no way to read a page that needs no browser.
+Not run: the setup half of scenario 1 (a machine with no server), and scenarios 3, 5, 6 and 8.
