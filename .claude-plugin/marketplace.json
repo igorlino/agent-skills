@@ -10,7 +10,7 @@
     {
       "name": "agent-skills",
       "source": "./",
-      "description": "Skills that give a coding agent the judgment a tool's --help does not: rumdl, README banners, 1Password from an agent shell"
+      "description": "Skills that give a coding agent the judgment a tool's --help does not: rumdl, README banners, 1Password from an agent shell, and the skills themselves"
     },
     {
       "name": "justz",

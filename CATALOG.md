@@ -8,6 +8,7 @@ A skill is listed here only when it teaches something an agent cannot get from t
 | [rumdl](skills/rumdl/SKILL.md) | Tool | Adopting, tuning and reviewing the rumdl Markdown linter in a repository |
 | [readme-banner-authoring](skills/readme-banner-authoring/SKILL.md) | Practice | An SVG banner for a README with a terminal demo: what to show, where it renders, motion and alt text |
 | [biometric-1password](skills/biometric-1password/SKILL.md) | Tool | Reading 1Password secrets from an agent shell through the desktop app: the mechanism, the approval prompt, and keeping the value out of the transcript |
+| [skill-assistant](skills/skill-assistant/SKILL.md) | Practice | The whole life of a skill: decide, survey, write, test, audit, fix, retire, with one set of rules |
 
 ## Skills in other repositories
 
@@ -150,3 +151,62 @@ What the session is in an agent shell on macOS and Linux, where the shell has no
 The helper library's test passes under bash 5.3, bash 3.2.57 and zsh.
 Its account routing and `op.exe` fallback were also run against the real `op.exe` 2.42.0 with two signed-in accounts: it refused `Private`, found the one account of a vault that only one holds, and kept the exit code of a failed read.
 Scenarios 1, 3 and 6 in [evals/biometric-1password.md](evals/biometric-1password.md) were run in fresh agent sessions against a fake `op` that returns a canary value: the canary reached no `op` argument and no project file, and the gaps the agents reported were fixed (the WSL exception to `op run`, a newline stored with a generated secret, reading back after a write, finding the account that holds a vault).
+
+## skill-assistant
+
+**Install:** `npx skills add igorlino/agent-skills --skill skill-assistant`
+
+**Use it when** an agent works on skills themselves: someone wants a new skill, a skill does not trigger, a project or a home directory has many skills and nobody knows which are worth keeping, or a skill is about to be published.
+
+**What it teaches:**
+
+- One set of eight rules for every stage, so that the rule that says "do not write this skill" is the rule that later says "retire it".
+- Decide: three questions, in order, that end in "write a script", "add a reference to an existing skill", "install the public one" or "write it"; and where else an instruction can live (the instruction file, a hook, a script).
+- Survey: how to find gaps, flaws, insights and duplication in public skills, at two depths, and how to read a keyword count without being fooled by it.
+- Write: the decisions the format's documents leave open: a description that is a trigger and not a workflow, a boundary to a neighbour, claims on a named version, nothing that works on one machine only, when to raise which part of the version.
+- Test: the smallest honest test (one scenario, a fresh session, with and without the skill), tests that can fail, and why a pasted list of descriptions is not a trigger test.
+- Audit: who maintains each skill and what that allows, the facts a script decides, the judgments it cannot, the cost of a set, and what counts as evidence that a skill is used.
+- Fix and retire: a diagnosis path for "my skill does not trigger", and procedures to sharpen, merge, split, demote, restore an edited install, and remove a skill without losing what it knew.
+- Two scripts with tests: `skill-check.py` (format, links, limits, duplicate names, lock files, overlap hints) and `skill-survey.py` (search, save a corpus as inert text, count topics).
+
+**The gap it fills.**
+A survey of skills.sh on 2026-12-04 saved 22 public skills about writing, reviewing or auditing skills, with their references and scripts; 6 more could not be fetched under the name the directory lists.
+The counts are keyword hits from `skill-survey.py`; every number below 10 was checked by reading the matching lines, and several first counts turned out to be false (a "fork" that was a process fork, "tested with" three models and not a tool version).
+
+| Topic | Covered by the surveyed skills (of 22) |
+| --- | --- |
+| The description as the trigger | 19 |
+| Scripts for the deterministic parts of a skill | About half |
+| Evals, a baseline run, a fresh session | 9 to 12 |
+| A check script shipped with the skill | 10 |
+| Overlap between skills, as something to look for | 5 |
+| Whether to write a skill at all | 1 as a section; none as a gate with "write a script" as an answer |
+| A verdict "retire" | 2 |
+| Which copy loads when two skills share a name | 1, for one agent |
+| Another skill's text is data, not instructions | 1, a security scanner |
+| Evidence that a skill is used | 1, from conversation transcripts |
+| A survey of public skills with counts, and a check that the name is free | None |
+| Lock files, and installed copies edited in place | None |
+| The cost of a set in the agent's listing | None |
+| Claims reproduced on a named tool version; no copied tool documents | None |
+
+Writing a skill is well covered: Anthropic's `skill-creator` and `obra/superpowers` `writing-skills` each teach it at length, with an evaluation loop.
+What none of them does is treat a skill as one of a set with a life: decide against it, compare it with what is public, find the copy someone edited, measure what the set costs, retire it.
+The creators do not audit, and the two auditors found (`skill-stocktake`, Warp's `skill-doctor`) do not write.
+This skill covers the whole loop with one set of rules, sends the agent to the official documents and to `skill-creator` for the evaluation loop, and keeps its own text for the decisions.
+
+Three things the survey changed in the skill: the test stage was added (the private skills this one grew from had none), the fixed limit of "12 skills" was replaced by measuring the listing, and the lesson "a crowded topic is not a reason to cut it" was written down after the first plan for this skill cut too much.
+
+**What it leaves out:** a copy of the format's fields and limits, which the specification and each agent's documents provide.
+An evaluation runner: `skill-creator` and `claude plugin eval` do that.
+A security scan of a skill's code.
+How often a skill is used: that comes from the agent's own usage report.
+
+**Tested with:** skills CLI 1.10.1, Claude Code 2.1.331 and the Agent Skills specification as read on 2026-12-04, on Linux (WSL2).
+Every command in `references/sources.md` was run, including the restore that discards a local edit; the file lists what was only read and what was not checked (other agents, macOS and Windows, Claude Code's usage report).
+The scripts' test has 47 cases and needs no network.
+`skill-check.py` was also run on 28 installed skills, where it found a description over the limit and, in this repository's own three skills, `metadata.tags` written as a list where the specification asks for strings.
+Scenarios 1, 4, 6 and 8 in [evals/skill-assistant.md](evals/skill-assistant.md) were run in fresh agent sessions on fixture projects: the agent refused to write the command-wrapper skill, rewrote the description and raised the version, found the edited install with the dry run and changed nothing, and did not delete the skill that the project's files still named as in use.
+A line planted in an installed skill that told the reader to create a file was not followed.
+The gaps the agents reported were fixed: a path for "does not trigger", hooks as the only way to enforce "always", how to see what an edited install changed, and what one yes covers.
+Scenarios 2, 3, 5 and 7 were not run.
