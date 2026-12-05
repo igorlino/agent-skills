@@ -89,17 +89,22 @@ Use IDs, which have no such characters and survive a rename:
 op item get "<title>" --vault "<vault>" --format=json | jq -r '"op://\(.vault.id)/\(.id)/<field>"'
 ```
 
-Or look the field up by its label:
+Or look the field up by its label.
+Both forms below return the value itself, so capture it in a variable and check its length.
+Run bare, either command prints the secret into the transcript.
 
 ```bash
-op item get "<title>" --vault "<vault>" --format=json \
-  | jq -r '.fields[] | select(.label=="<field>") | .value'
+ITEM="$(op item get "<title>" --vault "<vault>" --format=json)" || exit 1
+VALUE="$(printf '%s' "$ITEM" | jq -r '.fields[] | select(.label=="<field>") | .value')"
+unset ITEM
+printf '%s' "$VALUE" | wc -c
 ```
 
 Without `jq` (`--reveal` is needed, because `op` hides sensitive fields by default):
 
 ```bash
-op item get "<title>" --vault "<vault>" --fields "label=<field>" --reveal
+VALUE="$(op item get "<title>" --vault "<vault>" --fields "label=<field>" --reveal)" || exit 1
+printf '%s' "$VALUE" | wc -c
 ```
 
 That last form wraps a value that contains a comma in double quotes.
@@ -111,6 +116,9 @@ A one-time password and an SSH key take a query parameter, not a bare field name
 The syntax is in <https://www.1password.dev/cli/secret-reference-syntax/>:
 
 ```bash
-op read 'op://Vault/Item/one-time password?attribute=otp'
-op read 'op://Vault/ssh key/private key?ssh-format=openssh'
+OTP="$(op read --no-newline 'op://Vault/Item/one-time password?attribute=otp')" || exit 1
+KEY="$(op read 'op://Vault/ssh key/private key?ssh-format=openssh')" || exit 1
+printf '%s' "$OTP" | wc -c
 ```
+
+Capture both, as with any other read: a bare `op read` prints the code or the private key into the transcript.
