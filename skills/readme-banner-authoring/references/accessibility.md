@@ -15,8 +15,18 @@ Say what the demo shows, not that it is a banner:
 | --- | --- |
 | `![justz](docs/assets/banner.svg)` | `![justz banner. A terminal runs justz help deploy, which shows the deploy command's description, its tags, an example and its option. Then justz check reports no problems.](docs/assets/banner.svg)` |
 
+When the banner is a link, the alt text is also the name of that link: a screen reader says "link", then the alt text.
+A description of the demo alone does not say where the link goes, so end it with the target:
+
+```markdown
+[![justz banner. A terminal runs justz help deploy ... Then justz check reports no problems. Links to the justz website.](docs/assets/banner.svg)](https://example.com/justz/)
+```
+
+Keep a text link to the same target in the README's first lines as well; a reader should not need the image to find it.
+The last sentence is for the README only; leave it out of the spec's `label`.
+
 Put the same sentence in the spec's `label`, which becomes the SVG's `aria-label` for a reader who opens the file directly.
-A repository that budgets README words may count alt text; exclude an image-only line from the count rather than shorten the alt text to fit.
+A repository that budgets README words may count alt text; exclude an image-only line from the count rather than shorten the alt text to fit, and let that rule match a linked image too.
 
 ## Legibility
 

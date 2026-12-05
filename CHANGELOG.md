@@ -6,7 +6,17 @@ A heading names the skill and that version: `## <skill> v<version> - YYYY-MM-DD`
 
 Entries are sorted by date, newest first.
 
-## biometric-1password v4.1.2 - 2026-12-06
+## readme-banner-authoring v0.1.2 - 2026-12-05
+
+### Added
+
+- Where a click on the banner goes.
+  GitHub wraps a plain README image in a link to the file's page; PyPI's renderer and crates.io add no link.
+  The embed step now asks whether the banner should link to the project's website, with an absolute URL.
+- Alt text for a linked banner: it is the link's name, so it ends with the target.
+- A warning that a repository check for an image-only line may match the plain form only.
+
+## biometric-1password v4.1.2 - 2026-12-05
 
 ### Fixed
 
@@ -14,7 +24,7 @@ Entries are sorted by date, newest first.
   The Agent Skills specification defines `metadata` as a map from string keys to string values, so the tags are now one string, separated by commas.
   Nothing else in the skill changed.
 
-## readme-banner-authoring v0.1.1 - 2026-12-06
+## readme-banner-authoring v0.1.1 - 2026-12-05
 
 ### Fixed
 
@@ -22,7 +32,7 @@ Entries are sorted by date, newest first.
   The Agent Skills specification defines `metadata` as a map from string keys to string values, so the tags are now one string, separated by commas.
   Nothing else in the skill changed.
 
-## rumdl v1.0.1 - 2026-12-06
+## rumdl v1.0.1 - 2026-12-05
 
 ### Fixed
 

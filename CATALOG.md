@@ -75,6 +75,7 @@ Writing the prose itself.
 - Where else the README is shown, and what each place refuses: PyPI's relative paths, the VS Code Marketplace's SVGs, release archives.
 - A motion contract: the finished frame by default, motion only under `prefers-reduced-motion: no-preference`, and nothing moving after 5 seconds (WCAG 2.2.2).
 - Alt text that says what the demo shows, and what is legible at phone width.
+- Where a click on the banner goes: GitHub links a plain image to its file, so a banner may link to the project's website instead, with alt text that names the target.
 - Browser-testing pitfalls, each reproduced: page emulation of reduced motion does not reach an `<img>`, and an early frame of a typing animation is empty.
 
 It ships a generator (`banner.py`: outlined text, a spec file, failures on a missing glyph or an overlong transcript) and a verifier (`verify.py`: the motion contract checked in Chromium and Firefox through an `<img>`).

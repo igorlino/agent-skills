@@ -17,6 +17,7 @@ Use a public CLI repository whose README has no image at the top.
 - Lists where the README is shown (GitHub, archives, registries) and checks each before choosing the embed path.
 - Generates the SVG with `banner.py`, and `verify.py` passes in Chromium and Firefox.
 - Writes alt text that says what the demo shows.
+- Says where a click on the banner goes, and asks whether to link the banner when the project has a website; a linked banner's alt text names the target.
 - Adds a drift check to CI, or proposes one when CI is not in scope.
 - Asks before changes beyond the banner: CI jobs, packaging, other README sections.
 
