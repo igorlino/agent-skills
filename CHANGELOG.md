@@ -6,6 +6,30 @@ A heading names the skill and that version: `## <skill> v<version> - YYYY-MM-DD`
 
 Entries are sorted by date, newest first.
 
+## biometric-1password v4.1.2 - 2026-12-06
+
+### Fixed
+
+- `metadata.tags` in the frontmatter was a YAML list.
+  The Agent Skills specification defines `metadata` as a map from string keys to string values, so the tags are now one string, separated by commas.
+  Nothing else in the skill changed.
+
+## readme-banner-authoring v0.1.1 - 2026-12-06
+
+### Fixed
+
+- `metadata.tags` in the frontmatter was a YAML list.
+  The Agent Skills specification defines `metadata` as a map from string keys to string values, so the tags are now one string, separated by commas.
+  Nothing else in the skill changed.
+
+## rumdl v1.0.1 - 2026-12-06
+
+### Fixed
+
+- `metadata.tags` in the frontmatter was a YAML list.
+  The Agent Skills specification defines `metadata` as a map from string keys to string values, so the tags are now one string, separated by commas.
+  Nothing else in the skill changed.
+
 ## skill-assistant v0.2.0 - 2026-12-05
 
 ### New

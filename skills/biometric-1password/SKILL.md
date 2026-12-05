@@ -16,9 +16,9 @@ compatibility: >
 metadata:
   author: igorlino
   domain: secrets
-  version: "4.1.1"
+  version: "4.1.2"
   tested-with: "1Password CLI 2.42.0 (Windows op.exe called from WSL2 Ubuntu, desktop app integration); helper scripts under bash 5.3, bash 3.2.57 and zsh"
-  tags: [1password, op, secrets, credentials, biometric, wsl]
+  tags: "1password, op, secrets, credentials, biometric, wsl"
 ---
 
 # 1Password from an agent shell
