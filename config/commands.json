@@ -4,11 +4,35 @@
     "core": {
       "label": "Core",
       "commands": {
+        "banner": {
+          "desc": "Generate the README banner from docs/assets/banner/ (rewrites docs/assets/banner.svg)",
+          "detail": "Runs the generator of the readme-banner-authoring skill with a pinned fontTools. Needs uv and DejaVu Sans Mono. Change the spec or the transcript, never the SVG.",
+          "env": [
+            {
+              "name": "FONT_DIR",
+              "desc": "The directory with DejaVuSansMono.ttf and DejaVuSansMono-Bold.ttf, when it is not /usr/share/fonts/truetype/dejavu"
+            }
+          ]
+        },
+        "banner-check": {
+          "desc": "Check that the README banner matches its transcript; --run also runs the command it shows",
+          "detail": "Without the flag it works offline: the SVG's transcript sha256 matches the transcript, and the spec's label is the SVG's label and the README's alt text. With the flag it also generates the banner again and compares it with the committed file (needs uv), and runs the pinned skills CLI on this checkout (needs Node.js and the network), failing when a shown line is no longer printed.",
+          "exits": {
+            "0": "the banner matches",
+            "1": "it does not match, or a needed tool is missing"
+          },
+          "args": [
+            {
+              "name": "--run",
+              "desc": "Also generate the banner again and run the command it shows, and compare both with what is committed"
+            }
+          ]
+        },
         "check": {
           "desc": "Check the documentation against the justfile and the registry order"
         },
         "ci": {
-          "desc": "Everything CI runs: justfile docs, Markdown lint, skill, release and script checks"
+          "desc": "Everything CI runs: justfile docs, Markdown lint, skill, release, script and banner checks"
         },
         "help": {
           "desc": "Full command reference, or the focused docs of one group or command (help [group] [term]); -b browses, -j emits JSON"
@@ -40,7 +64,7 @@
         },
         "scripts-check": {
           "desc": "ShellCheck and compile the scripts, and run the tests that ship inside skills",
-          "detail": "Runs every skills/<name>/scripts/tests/*.sh.",
+          "detail": "Runs every skills/<name>/scripts/tests/*.sh and every scripts/check/tests/*.sh.",
           "exits": {
             "0": "every check passes",
             "1": "a check fails, or shellcheck is missing"

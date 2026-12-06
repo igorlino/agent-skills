@@ -48,6 +48,17 @@ release-check:
 scripts-check:
     bash scripts/check/scripts.sh
 
-[doc('Everything CI runs: justfile docs, Markdown lint, skill, release and script checks')]
+[doc('Generate the README banner from docs/assets/banner/ (rewrites docs/assets/banner.svg)')]
 [group('core')]
-ci: check md-lint skills-check release-check scripts-check
+banner:
+    @command -v uv >/dev/null || { echo "uv not found: install it, see https://docs.astral.sh/uv/getting-started/installation/" >&2; exit 1; }
+    uv run --quiet --no-project --with fonttools==4.69.1 python skills/readme-banner-authoring/scripts/banner.py docs/assets/banner/banner.json docs/assets/banner.svg
+
+[doc('Check that the README banner matches its transcript; --run also runs the command it shows')]
+[group('core')]
+banner-check *ARGS:
+    @bash scripts/check/banner.sh "$@"
+
+[doc('Everything CI runs: justfile docs, Markdown lint, skill, release, script and banner checks')]
+[group('core')]
+ci: check md-lint skills-check release-check scripts-check banner-check

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Check the code that ships inside skills, and the repository's own scripts:
 # ShellCheck every shell script, compile every Python script, and run each
-# skill's shell tests (skills/<name>/scripts/tests/*.sh).
+# skill's shell tests (skills/<name>/scripts/tests/*.sh) and the tests of the
+# checks themselves (scripts/check/tests/*.sh).
 # Usage: scripts/check/scripts.sh
 # Exit codes: 0 every check passes, 1 a check fails or shellcheck is missing.
 set -euo pipefail
@@ -31,7 +32,7 @@ while IFS= read -r py; do
 done < <(find scripts skills -type f -name '*.py' | sort)
 
 shopt -s nullglob
-for test in skills/*/scripts/tests/*.sh; do
+for test in scripts/check/tests/*.sh skills/*/scripts/tests/*.sh; do
     echo "run $test"
     bash "$test" || { echo "error: $test failed" >&2; fail=1; }
 done

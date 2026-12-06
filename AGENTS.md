@@ -21,6 +21,8 @@ It needs `just`, `justz`, `rumdl`, `uv` and `shellcheck`.
 | Check every skill package | `just skills-check` |
 | Check the changelog and the version bumps | `just release-check` |
 | Check and test the scripts | `just scripts-check` |
+| Check the README banner against its transcript | `just banner-check` (`--run` also generates it again and runs the command it shows; needs uv and Node.js 22.20 or later) |
+| Generate the README banner | `just banner` |
 
 Run `just ci` before you say a change is done.
 After you add or change a recipe, update `config/commands.json`, then run `justz fmt` and `justz check`.
@@ -36,6 +38,7 @@ After you add or change a recipe, update `config/commands.json`, then run `justz
 | `evals/<name>.md` | Scenarios to test a skill in a fresh session |
 | `scripts/check/` | The checks behind `just skills-check`, `just release-check` and `just scripts-check` |
 | `.claude-plugin/` | The Claude Code plugin and marketplace manifests |
+| `docs/assets/banner/` | The README banner's spec and transcript; `just banner` generates `docs/assets/banner.svg` from them with the script of `readme-banner-authoring`, and nobody edits it by hand |
 
 ## Rules for a skill
 

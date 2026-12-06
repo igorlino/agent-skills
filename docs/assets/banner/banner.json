@@ -1,0 +1,15 @@
+{
+  "title": "agent-skills",
+  "prompt": "$",
+  "tagline": "judgment a tool's --help does not give",
+  "label": "agent-skills banner. A terminal runs npx skills add igorlino/agent-skills --list, which finds 4 skills and lists them: biometric-1password, readme-banner-authoring, rumdl and skill-assistant. Its last line says to use --skill with a name to install one.",
+  "window": "agent-skills",
+  "transcript": "transcript.txt",
+  "styles": [
+    {"match": "^◇  Found", "color": "accent"},
+    {"match": "^│    ", "color": "fg"},
+    {"match": "^└", "color": "dim"},
+    {"match": "^◇", "color": "accent2"}
+  ],
+  "motion": true
+}
