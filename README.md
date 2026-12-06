@@ -1,7 +1,9 @@
 # agent-skills
 
+![agent-skills banner. A terminal runs npx skills add igorlino/agent-skills --list, which finds 4 skills and lists them: biometric-1password, readme-banner-authoring, rumdl and skill-assistant. Its last line says to use --skill with a name to install one.](docs/assets/banner.svg)
+
 Skills for coding agents such as Claude Code, Codex and Cursor.
-Each one teaches your agent to use a developer tool the way an experienced maintainer would: choose settings that fit your repository, check what automatic fixes change, and ask you before rewriting many files.
+Each one gives your agent the judgment that a tool's `--help` does not: what to look at first, which choice fits your repository, what to check afterwards, and when to ask you.
 
 ## Skills
 
@@ -16,15 +18,20 @@ Each one teaches your agent to use a developer tool the way an experienced maint
 | [justfile-authoring](https://github.com/igorlino/justz/tree/main/skills/justfile-authoring) | Write discoverable, documented justfiles | `igorlino/justz` |
 
 The justz skills live in the justz repository, so they are versioned with the tool.
-[CATALOG.md](CATALOG.md) describes each skill in detail.
+`camoufox-assistant` is marked `internal`, so the skills CLI does not list it; install it by its name.
+The Claude Code plugin includes it, with the other four.
+[CATALOG.md](CATALOG.md) describes each skill in detail, and [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
+The skills are also listed on [skills.sh](https://skills.sh/igorlino/agent-skills).
 
 ## Install
 
 With the [skills CLI](https://github.com/vercel-labs/skills) (Node.js 22.20 or later), for Claude Code, Codex, Cursor and the other agents it supports:
 
 ```bash
+npx skills add igorlino/agent-skills --list                      # show the skills, install nothing
 npx skills add igorlino/agent-skills --skill rumdl               # into this project
 npx skills add igorlino/agent-skills --skill rumdl -g            # for every project
+npx skills add igorlino/agent-skills --skill camoufox-assistant  # the hidden skill, by name
 npx skills add igorlino/justz --skill justfile-authoring         # a skill from another repository
 npx skills use igorlino/agent-skills@rumdl --agent claude-code   # try it once, without installing
 ```
@@ -49,12 +56,14 @@ There is nothing to run.
 Ask your agent in your own words, and it loads the skill when the request matches:
 
 - "Add Markdown linting with rumdl to this repository."
-- "This repo only checks links with rumdl; lint style too."
-- "Review our `.rumdl.toml`."
 - "rumdl passes locally but fails in CI."
+- "Add an animated banner to the top of the README."
+- "This recipe needs a token from 1Password."
+- "Should this workflow be a skill, and what do public skills already cover?"
+- "My fetch of this page returns 403."
 
+Take `rumdl` as an example.
 Without the skill, an agent tends to turn on every rule and apply every automatic fix.
-In one real run that meant 1,422 findings, headings rewritten in title case, and a test that failed after the reformat.
 With the skill, the agent:
 
 1. looks at your repository first: its existing checks, its tests, its generated files;
@@ -67,7 +76,8 @@ With the skill, the agent:
 - **Judgment, not a copy of the docs.**
   A skill links to the tool's docs and commands for facts, so it does not go stale with the next release.
 - **Verified on a named version.**
-  Every claim, and every pitfall, was reproduced on the version in `metadata.tested-with`.
+  A claim or a pitfall is reproduced on the version in `metadata.tested-with` before it is written down.
+  What could not be checked, such as a platform that was not at hand, is an open issue with the label [needs-verification](https://github.com/igorlino/agent-skills/issues?q=is%3Aissue+is%3Aopen+label%3Aneeds-verification).
 - **Tested by a fresh agent.**
   An agent with only the skill runs a scenario from [evals/](evals/) on a repository it has not seen, and reports where the skill was unclear; those gaps are fixed before release.
 - **Self-contained.**
@@ -87,6 +97,7 @@ With the skill, the agent:
 | A claim in a skill that is wrong for your tool version | Open an [issue](https://github.com/igorlino/agent-skills/issues) with the tool version, the command and what it printed |
 | A tool that needs a skill | Open an issue: say what agents get wrong with it today |
 | A change to make | Read [AGENTS.md](AGENTS.md); `just` lists the commands, and `just ci` must pass (needs `just`, [justz](https://github.com/igorlino/justz), rumdl, uv and shellcheck) |
+| A new skill, or a skill's name changed | Also run `just banner-check --run` (needs Node.js 22.20 or later): the banner lists the skills |
 
 ## License
 
