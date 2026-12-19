@@ -16,8 +16,9 @@ Each one gives your agent the judgment that a tool's `--help` does not: what to 
 | [camoufox-assistant](skills/camoufox-assistant/SKILL.md) | Get a page that blocks a plain fetch, through [Camoufox](https://camoufox.com) in a container that cannot reach your machine: find out why the fetch failed, wait for the real page, and stop when a person is needed | this repository, by name only |
 | [justz-cli](https://github.com/igorlino/justz/tree/main/skills/justz-cli) | Run and troubleshoot the [justz](https://github.com/igorlino/justz) CLI on top of `just` | `igorlino/justz` |
 | [justfile-authoring](https://github.com/igorlino/justz/tree/main/skills/justfile-authoring) | Write discoverable, documented justfiles | `igorlino/justz` |
+| [gik-cli](https://github.com/igorlino/gik/tree/main/skills/gik-cli) | Find one of your git repositories by name with [gik](https://github.com/igorlino/gik), list them, and open one in a git client | `igorlino/gik` |
 
-The justz skills live in the justz repository, so they are versioned with the tool.
+The justz and gik skills live in the repository of their tool, so they are versioned with it.
 `camoufox-assistant` is marked `internal`, so the skills CLI does not list it; install it by its name.
 The Claude Code plugin includes it, with the other four.
 [CATALOG.md](CATALOG.md) describes each skill in detail, and [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
@@ -40,8 +41,9 @@ In Claude Code, as a plugin:
 
 ```text
 /plugin marketplace add igorlino/agent-skills
-/plugin install agent-skills@agent-skills
-/plugin install justz@agent-skills        # the justz skills, from the same marketplace
+/plugin install agent-skills@igorlino
+/plugin install justz@igorlino            # the justz skills, from the same marketplace
+/plugin install gik@igorlino              # the gik skill, from the same marketplace
 ```
 
 | To | Run |
