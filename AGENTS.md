@@ -23,6 +23,7 @@ It needs `just`, `justz`, `rumdl`, `uv` and `shellcheck`.
 | Check and test the scripts | `just scripts-check` |
 | Check the README banner against its transcript | `just banner-check` (`--run` also generates it again and runs the command it shows; needs uv and Node.js 22.20 or later) |
 | Generate the README banner | `just banner` |
+| Install every marketplace plugin and check its skills | `just marketplace-check` (needs npm, git and the network; not part of `just ci`) |
 
 Run `just ci` before you say a change is done.
 After you add or change a recipe, update `config/commands.json`, then run `justz fmt` and `justz check`.

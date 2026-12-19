@@ -1,0 +1,6 @@
+# The skills each plugin from another repository must load: one "<plugin> <skill>" per line.
+# scripts/check/marketplace.sh compares this list with what Claude Code installs.
+# The agent-skills plugin is not listed: its skills are the folders under skills/.
+gik gik-cli
+justz justfile-authoring
+justz justz-cli

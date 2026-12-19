@@ -1,10 +1,10 @@
 {
-  "name": "agent-skills",
+  "name": "igorlino",
   "owner": {
     "name": "Igor Lino"
   },
   "metadata": {
-    "description": "Agent skills for developer tools: the judgment a tool's --help does not give. Includes the justz plugin from its own repository."
+    "description": "Agent skills for developer tools: the judgment a tool's --help does not give. Includes the gik and justz plugins, fetched from their own repositories."
   },
   "plugins": [
     {
@@ -13,11 +13,27 @@
       "description": "Skills that give a coding agent the judgment a tool's --help does not: rumdl, README banners, 1Password from an agent shell, pages that block a plain fetch, and the skills themselves"
     },
     {
+      "name": "gik",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/igorlino/gik.git",
+        "path": "skills/gik-cli"
+      },
+      "skills": [
+        "."
+      ],
+      "description": "A skill for the gik CLI: find one of your git repositories by name, list them as JSON, and open one in GitKraken, SourceGit or lazygit (hosted in igorlino/gik)"
+    },
+    {
       "name": "justz",
       "source": {
-        "source": "github",
-        "repo": "igorlino/justz"
+        "source": "git-subdir",
+        "url": "https://github.com/igorlino/justz.git",
+        "path": "skills"
       },
+      "skills": [
+        "."
+      ],
       "description": "Skills for running the justz CLI and for authoring discoverable justfiles (hosted in igorlino/justz)"
     }
   ]

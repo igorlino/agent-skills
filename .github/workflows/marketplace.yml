@@ -1,0 +1,36 @@
+name: marketplace
+
+# Install every plugin of the marketplace with a pinned Claude Code and check the
+# skills each one loads. The gik and justz plugins come from their own repositories,
+# which change without a pull request here: the weekly run notices when one of them
+# moves or renames a skill. macOS runs too, because a git-subdir install once changed
+# the user's working repository there (anthropics/claude-code#63680).
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * 1" # Mondays, 06:17 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: marketplace-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: bash scripts/check/marketplace.sh

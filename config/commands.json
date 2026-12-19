@@ -37,6 +37,14 @@
         "help": {
           "desc": "Full command reference, or the focused docs of one group or command (help [group] [term]); -b browses, -j emits JSON"
         },
+        "marketplace-check": {
+          "desc": "Install every plugin of the marketplace with a pinned Claude Code, and check the skills each one loads",
+          "detail": "Uses a temporary HOME, so your own Claude Code setup is not touched. The agent-skills plugin must load every folder under skills/; a plugin from another repository must load the skills in scripts/check/marketplace-skills.txt.\n\nIt runs from a scratch git repository that must be unchanged afterwards. Needs npm, git and the network, so just ci does not run it; CI runs it in its own workflow.",
+          "exits": {
+            "0": "every plugin installs and loads its skills",
+            "1": "a plugin fails, the working repository changed, or a tool is missing"
+          }
+        },
         "md-fix": {
           "desc": "Apply the rumdl fixes to the Markdown files (rewrites them)",
           "detail": "Rewrites files in place. Read the diff before you commit it: some fixes change words, see skills/rumdl/references/pitfalls.md. Findings without an automatic fix remain; run md-lint afterwards."

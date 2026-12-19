@@ -15,11 +15,13 @@ A skill is listed here only when it teaches something an agent cannot get from t
 
 Skills that ship with a tool live in that tool's repository, so they are versioned with it.
 Each repository describes its own skills; this table only points to them.
+The plugin marketplace fetches each one with a `git-subdir` source, so a plugin install downloads only the skill folder, not the tool's code.
 
 | Skill | For | Install |
 | --- | --- | --- |
 | [justz-cli](https://github.com/igorlino/justz/tree/main/skills/justz-cli) | Running and troubleshooting the `justz` CLI on top of `just` | `npx skills add igorlino/justz --skill justz-cli` |
 | [justfile-authoring](https://github.com/igorlino/justz/tree/main/skills/justfile-authoring) | Authoring discoverable, documented justfiles | `npx skills add igorlino/justz --skill justfile-authoring` |
+| [gik-cli](https://github.com/igorlino/gik/tree/main/skills/gik-cli) | Finding, listing and opening the user's git repositories with the `gik` CLI | `npx skills add igorlino/gik --skill gik-cli` |
 
 ## rumdl
 
