@@ -59,6 +59,11 @@ banner:
 banner-check *ARGS:
     @bash scripts/check/banner.sh "$@"
 
+[doc('Install every plugin of the marketplace with a pinned Claude Code, and check the skills each one loads')]
+[group('core')]
+marketplace-check:
+    bash scripts/check/marketplace.sh
+
 [doc('Everything CI runs: justfile docs, Markdown lint, skill, release, script and banner checks')]
 [group('core')]
 ci: check md-lint skills-check release-check scripts-check banner-check
