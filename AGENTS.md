@@ -41,7 +41,7 @@ After you add or change a recipe, update `config/commands.json`, then run `justz
 | `evals/<name>.md` | Scenarios to test a skill in a fresh session |
 | `scripts/check/` | The checks behind `just skills-check`, `just release-check` and `just scripts-check` |
 | `docs/rumdl-releases.md` | What each rumdl release changed for the `rumdl` skill, and how to check the next one with `scripts/rumdl-compare.sh` |
-| `renovate.json` | The Renovate config: it tracks only the tool versions that carry a `# renovate:` comment on the line above; `scripts/renovate-check.sh` runs it without changing anything |
+| `renovate.json` | The Renovate config: it tracks the tool versions that carry a `# renovate:` comment on the line above, and the commit of the rumdl action, which moves together with its `version:`; `scripts/renovate-check.sh` runs it without changing anything |
 | `.claude-plugin/` | The Claude Code plugin and marketplace manifests |
 | `docs/assets/banner/` | The README banner's spec and transcript; `just banner` generates `docs/assets/banner.svg` from them with the script of `readme-banner-authoring`, and nobody edits it by hand |
 
