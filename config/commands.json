@@ -80,7 +80,7 @@
         },
         "release-report": {
           "desc": "Print the release report for the pins that differ between two commits: just release-report origin/main HEAD",
-          "detail": "For each tool whose version changed: the breaking and security lines of the release notes in between, and the result of scripts/<tool>-compare.sh when there is one. CI posts the same report on a pull request that raises a pin.\n\nIt writes nothing to GitHub. Needs git, gh signed in, and the network. A comparison downloads and runs both releases of the tool.",
+          "detail": "For each tool whose version changed: the breaking and security lines of the release notes in between, changed license files, and the result of scripts/<tool>-compare.sh when there is one. CI posts the same report on a pull request that raises a pin.\n\nIt writes nothing to GitHub. Needs git, gh signed in, and the network. A comparison downloads and runs both releases of the tool.",
           "exits": {
             "0": "the report was printed",
             "2": "a git or GitHub error"
