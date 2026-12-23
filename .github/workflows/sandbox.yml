@@ -1,0 +1,44 @@
+name: sandbox
+
+# Runs the probe of the sandbox-assistant skill inside bubblewrap and inside a container,
+# so that what the skill says those two commands close is tested, not remembered.
+# Weekly too: the runner's bubblewrap, Docker and kernel change without a commit here.
+
+on:
+  pull_request:
+    paths:
+      - skills/sandbox-assistant/**
+      - scripts/check/sandbox.sh
+      - .github/workflows/sandbox.yml
+  push:
+    branches: [main]
+    paths:
+      - skills/sandbox-assistant/**
+      - scripts/check/sandbox.sh
+      - .github/workflows/sandbox.yml
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: sandbox-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install bubblewrap
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap
+      # Ubuntu 24.04 and later stop unprivileged programs from making a user namespace,
+      # which bubblewrap needs. The runner is thrown away after the job.
+      - name: Allow user namespaces on the runner
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - run: bash scripts/check/sandbox.sh --require bwrap --require docker

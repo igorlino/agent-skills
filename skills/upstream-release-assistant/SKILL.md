@@ -18,7 +18,7 @@ compatibility: >
 metadata:
   author: igorlino
   domain: dependencies
-  version: "0.1.0"
+  version: "0.1.1"
   tested-with: "Renovate 45.49.8, GitHub Actions, gh 2, Python 3, bubblewrap 0.11.1, Docker 29.10.2; releases of just 1.59.0 to 1.60.0, rumdl 0.3.5 to 0.4.3, uv 0.13.12 to 0.14.0 and yq 4.53.6 to 4.55.1"
   tags: "dependencies, upstream, releases, renovate, dependabot, breaking-changes, ci"
 ---
