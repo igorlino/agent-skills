@@ -106,7 +106,7 @@ else
     echo "     bubblewrap: $(bwrap --version)"
     judge bubblewrap bwrap_jail bash /tool/probe.sh
     # The jail's command must find awk, which Debian and Ubuntu link through /etc/alternatives.
-    if [ "$(bwrap_jail sh -c 'echo "a,4" | awk -F, "{print \$2}"' 2>&1)" = 4 ]; then
+    if [ "$(bwrap_jail sh -c 'echo "a,4" | awk -F, "{ print NF }"' 2>&1)" = 2 ]; then
         echo "ok   bubblewrap: awk runs inside"
     else
         echo "FAIL bubblewrap: awk does not run inside"
