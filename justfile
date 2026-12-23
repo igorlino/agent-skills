@@ -69,6 +69,11 @@ marketplace-check:
 rumdl-compare old new:
     bash scripts/rumdl-compare.sh "$1" "$2"
 
+[doc('Dry run of Renovate: validate renovate.json, and show what it finds and would propose for each marked tool version')]
+[group('core')]
+renovate-check:
+    bash scripts/renovate-check.sh
+
 [doc('Everything CI runs: justfile docs, Markdown lint, skill, release, script and banner checks')]
 [group('core')]
 ci: check md-lint skills-check release-check scripts-check banner-check
