@@ -13,6 +13,7 @@
 # Exit codes: 0 every plugin installs and loads its skills, 1 a check fails or a tool is missing.
 set -euo pipefail
 
+# renovate: datasource=npm depName=@anthropic-ai/claude-code
 CLAUDE_CODE_VERSION="2.1.352" # the Claude Code release the check installs with
 
 root="$(cd "$(dirname "$0")/../.." && pwd)"

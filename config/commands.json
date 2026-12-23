@@ -70,6 +70,24 @@
             }
           ]
         },
+        "renovate-check": {
+          "desc": "Dry run of Renovate: validate renovate.json, and show what it finds and would propose for each marked tool version",
+          "detail": "Installs a pinned Renovate with npm, without install scripts, into a new temporary directory, and runs it on this checkout with the local platform. It opens no branch and no pull request, and changes no file here.\n\nA tool version is marked by a '# renovate:' comment on the line above it. Renovate lists files with git, so stage a new file first. Needs npm, git, python3 and the network, so just ci does not run it.",
+          "exits": {
+            "0": "every marked version was found and looked up",
+            "1": "a marked version was not found or not looked up, or renovate.json is invalid",
+            "2": "a tool or the token is missing, or the install failed"
+          },
+          "env": [
+            {
+              "name": "RENOVATE_GITHUB_COM_TOKEN",
+              "desc": "A GitHub token for reading public releases; give it no repository access and no permissions. Required: Renovate reads no GitHub release without one"
+            }
+          ],
+          "tags": [
+            "network"
+          ]
+        },
         "rumdl-compare": {
           "desc": "Compare two rumdl releases on the claims of the rumdl skill: just rumdl-compare 0.3.5 0.4.3",
           "detail": "Downloads both releases from GitHub, checks them against their SHA256 files, and runs each claim of skills/rumdl with both. DIFF marks a case where the releases differ; BROKEN marks a claim the newer release no longer supports.\n\nIt deletes nothing: the binaries and the cases stay in a new directory under the temporary directory. Then follow docs/rumdl-releases.md.",
