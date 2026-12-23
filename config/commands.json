@@ -32,7 +32,7 @@
           "desc": "Check the documentation against the justfile and the registry order"
         },
         "ci": {
-          "desc": "Everything CI runs: justfile docs, Markdown lint, skill, release, script and banner checks"
+          "desc": "Everything CI runs: justfile docs, Markdown lint, skill, release, pin, script and banner checks"
         },
         "help": {
           "desc": "Full command reference, or the focused docs of one group or command (help [group] [term]); -b browses, -j emits JSON"
@@ -56,6 +56,14 @@
             "1": "a finding, or rumdl is missing"
           }
         },
+        "pins-check": {
+          "desc": "Check that every pinned tool version can be read, and that two pins of one tool agree",
+          "detail": "A pin is the version below a '# renovate:' comment, or the action of a tool that has one. A comment that lost its version would leave the tool unwatched.",
+          "exits": {
+            "0": "every pin was read, and they agree",
+            "1": "a comment has no readable version, or two pins of a tool differ"
+          }
+        },
         "release-check": {
           "desc": "Check that each skill version has a CHANGELOG.md entry, and that a changed skill has a new version",
           "detail": "Compares the working tree with a base commit: the env row below, or by default the merge base of origin/main; without either it checks only the changelog. Any file under skills/<name>/ counts as a change.",
@@ -68,6 +76,28 @@
               "name": "SKILLS_BASE",
               "desc": "The commit to compare with; CI sets it to the pull request base or the previous push"
             }
+          ]
+        },
+        "release-report": {
+          "desc": "Print the release report for the pins that differ between two commits: just release-report origin/main HEAD",
+          "detail": "For each tool whose version changed: the breaking and security lines of the release notes in between, and the result of scripts/<tool>-compare.sh when there is one. CI posts the same report on a pull request that raises a pin.\n\nIt writes nothing to GitHub. Needs git, gh signed in, and the network. A comparison downloads and runs both releases of the tool.",
+          "exits": {
+            "0": "the report was printed",
+            "2": "a git or GitHub error"
+          },
+          "args": [
+            {
+              "name": "base",
+              "desc": "The commit to compare with, such as origin/main"
+            },
+            {
+              "name": "head",
+              "desc": "The commit that raises a version, such as HEAD"
+            }
+          ],
+          "example": "just release-report origin/main HEAD",
+          "tags": [
+            "network"
           ]
         },
         "renovate-check": {
