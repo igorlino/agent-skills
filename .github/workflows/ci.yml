@@ -19,7 +19,7 @@ jobs:
       # renovate: datasource=github-releases depName=igorlino/justz
       JUSTZ_VERSION: v0.13.0
       # renovate: datasource=github-releases depName=astral-sh/uv
-      UV_VERSION: 0.13.12
+      UV_VERSION: 0.14.0
       # release-check compares each skill with this commit: the pull request's
       # base, or the commit before the push.
       SKILLS_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
