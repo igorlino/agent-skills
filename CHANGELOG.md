@@ -6,6 +6,25 @@ A heading names the skill and that version: `## <skill> v<version> - YYYY-MM-DD`
 
 Entries are sorted by date, newest first.
 
+## rumdl v1.1.0 - 2026-12-23
+
+Every claim of the skill was run on rumdl 0.3.5 and 0.4.3; the comparison is in [docs/rumdl-releases.md](docs/rumdl-releases.md).
+
+### Changed
+
+- The skill is tested with rumdl 0.4.3, and its examples pin that version.
+  Every pitfall it names behaves the same as on 0.3.5.
+- MD084 is recommended with `strict = true` for files an agent reads as instructions.
+  With its default options the rule does not report an invisible character between two visible ones, such as a zero-width space inside a word; the skill did not say so.
+- The MD076 pitfall says that the spacing most items of a list have wins; it named one direction only.
+
+### Added
+
+- Write the flavor in the config: from rumdl 0.4.0 a `mkdocs.yml` or `zensical.toml` selects the `mkdocs` flavor for the files under `docs/` when the config sets none, and `rumdl config` does not show it.
+- A release can add a rule that runs by default, as 0.4.3 did with MD101; the upgrade steps now start with a comparison of `rumdl rule` and `rumdl config --defaults`, and list what the upgrade from 0.3.5 to 0.4.3 brought.
+- Opt-in rules with a condition for each: MD070, which the table missed, and the new MD097, MD098, MD099, MD100 and MD102.
+- An `exclude` pattern that ends in a slash matches directories only, from rumdl 0.4.3.
+
 ## camoufox-assistant v0.1.1 - 2026-12-05
 
 ### Fixed

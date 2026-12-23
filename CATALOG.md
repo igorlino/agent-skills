@@ -62,7 +62,7 @@ This skill sends the agent to the installed binary (`rumdl explain`, `rumdl conf
 Editor and LSP setup.
 Writing the prose itself.
 
-**Tested with:** rumdl 0.3.5, and in a fresh agent session that extended a links-only rumdl setup to style linting on a repository it had not seen (scenario 5 in [evals/rumdl.md](evals/rumdl.md)).
+**Tested with:** rumdl 0.4.3 (every claim also runs on 0.3.5), and, with version 1.0.0 of the skill, in a fresh agent session that extended a links-only rumdl setup to style linting on a repository it had not seen (scenario 5 in [evals/rumdl.md](evals/rumdl.md)).
 
 ## readme-banner-authoring
 

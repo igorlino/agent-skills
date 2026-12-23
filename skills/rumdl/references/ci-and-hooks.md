@@ -41,9 +41,9 @@ Pin it to a commit, and pin the rumdl version, so a new release cannot fail an u
 When the task runner runs the check, install only:
 
 ```yaml
-- uses: rvben/rumdl@<commit sha> # v0.3.5
+- uses: rvben/rumdl@<commit sha> # v0.4.3
   with:
-    version: 0.3.5
+    version: 0.4.3
     install-only: true
 - run: just ci
 ```
@@ -51,18 +51,18 @@ When the task runner runs the check, install only:
 When CI runs rumdl on its own, let the action run the check and annotate the pull request:
 
 ```yaml
-- uses: rvben/rumdl@<commit sha> # v0.3.5
+- uses: rvben/rumdl@<commit sha> # v0.4.3
   with:
-    version: 0.3.5
+    version: 0.4.3
     report-type: annotations
 ```
 
-Find the commit of a release tag (an annotated tag, hence the `^{}`) with `git ls-remote https://github.com/rvben/rumdl 'refs/tags/v0.3.5^{}'`.
+Find the commit of a release tag (an annotated tag, hence the `^{}`) with `git ls-remote https://github.com/rvben/rumdl 'refs/tags/v0.4.3^{}'`.
 Read `usage/ci-cd.md` in the rumdl repository for every input of the action.
 
 ## Other CI systems
 
-Install rumdl with a package manager the runner already has (`pip install rumdl==0.3.5`, `cargo install rumdl --version 0.3.5`, `npm install -g rumdl@0.3.5`), then run `rumdl check .`.
+Install rumdl with a package manager the runner already has (`pip install rumdl==0.4.3`, `cargo install rumdl --version 0.4.3`, `npm install -g rumdl@0.4.3`), then run `rumdl check .`.
 `--output-format` selects a report format the CI system understands; `rumdl check --help` lists them for the installed version.
 
 Add `--deny-config-warnings` in CI: a typo in `.rumdl.toml` then fails the build (exit 2) instead of being ignored with a warning.
@@ -79,7 +79,7 @@ rumdl publishes hooks in `https://github.com/rvben/rumdl-pre-commit`:
 ```yaml
 repos:
   - repo: https://github.com/rvben/rumdl-pre-commit
-    rev: v0.3.5
+    rev: v0.4.3
     hooks:
       - id: rumdl        # lint only
 ```
@@ -92,7 +92,18 @@ Keep `rev` equal to the version CI pins.
 A new version can add rules, change defaults or fix an auto-fix.
 Upgrade in a pull request of its own:
 
-1. Bump the version in CI, pre-commit and any install docs together.
-2. Run `rumdl check .` and read every new finding.
-3. If `rumdl fmt` changes files, commit that pass alone and add it to `.git-blame-ignore-revs`.
-4. Re-check the pitfalls you rely on: a fixed bug may let you enable a rule you kept off.
+1. Read what the release adds before you bump: its notes, and the output of `rumdl rule` and `rumdl config --defaults` on the old and the new version, compared with `diff`.
+   A new rule can run by default, and a new opt-in rule may fit the policy.
+2. Bump the version in CI, pre-commit and any install docs together.
+3. Run `rumdl check .` and read every new finding.
+4. If `rumdl fmt` changes files, commit that pass alone and add it to `.git-blame-ignore-revs`.
+5. Re-check the pitfalls you rely on: a fixed bug may let you enable a rule you kept off.
+
+What an upgrade from 0.3.5 to 0.4.3 brought, as an example:
+
+| Change | Effect on a repository |
+| --- | --- |
+| MD101 runs by default (0.4.3) | A closing code fence indented unlike its opening fence is a new finding; `rumdl fmt` fixes it |
+| `mkdocs.yml` selects the `mkdocs` flavor (0.4.0) | With no `flavor` in the config, lists under `docs/` are checked for 4 spaces of indent, and `rumdl fmt` re-indents them |
+| An `exclude` pattern ending in a slash matches directories only (0.4.3) | A file that such a pattern excluded by name is linted again |
+| New opt-in rules: MD097 to MD100, and MD102 | Nothing until the config enables one |

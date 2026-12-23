@@ -19,3 +19,7 @@ code-blocks = false
 [MD060]
 # Compact tables: editing one cell does not re-pad the whole table.
 style = "compact"
+
+[MD084]
+# Report an invisible character anywhere: the default lets one pass between two visible characters.
+strict = true
