@@ -6,6 +6,23 @@ A heading names the skill and that version: `## <skill> v<version> - YYYY-MM-DD`
 
 Entries are sorted by date, newest first.
 
+## sandbox-assistant v0.1.1 - 2026-12-24
+
+### Added
+
+- "Keep a setup current": what to do when an agent or a sandbox tool gets a new release, with a pointer to `upstream-release-assistant`.
+
+## upstream-release-assistant v0.1.1 - 2026-12-24
+
+### Fixed
+
+- The bubblewrap command in `references/isolation.md` now shows `/etc/alternatives`.
+  Without it, `awk` was "not found" inside on Debian and Ubuntu.
+
+### Added
+
+- `references/isolation.md` names `sandbox-assistant` for the probe and for what the page leaves out.
+
 ## sandbox-assistant v0.1.0 - 2026-12-23
 
 The first version.

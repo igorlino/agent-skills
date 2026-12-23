@@ -1,6 +1,8 @@
 {
   "notes": {
     "@anthropic-ai/claude-code": "anthropics/claude-code",
-    "renovate": "renovatebot/renovate"
+    "renovate": "renovatebot/renovate",
+    "@openai/codex": "openai/codex",
+    "@github/copilot": "github/copilot-cli"
   }
 }

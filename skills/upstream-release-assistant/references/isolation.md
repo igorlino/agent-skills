@@ -52,13 +52,15 @@ work="$(mktemp -d)"          # holds bin/<tool> and a copy of the inputs in work
 timeout 60 bwrap --unshare-all --die-with-parent --new-session \
   --clearenv --setenv PATH /usr/bin:/bin --setenv HOME /work \
   --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
+  --ro-bind-try /etc/alternatives /etc/alternatives \
   --proc /proc --dev /dev --tmpfs /tmp \
   --ro-bind "$work/bin" /tool --bind "$work/work" /work --chdir /work \
   /tool/yq '.a' in.yaml
 ```
 
 - `--unshare-all` takes away the network and the view of other processes.
-- Only what a `--bind` names exists inside: no `/home`, no `/run` with its sockets, no `/etc`.
+- Only what a `--bind` names exists inside: no `/home`, no `/run` with its sockets, and of `/etc` only the links that Debian and Ubuntu use for commands such as `awk`.
+  Without them, a comparison script that calls `awk` gets "not found" inside, and prints a wrong result when it ignores the error.
 - The one writable place is the copy of the inputs, and the results are read from there afterwards.
 - `--new-session` stops the program from typing into the terminal that started it.
 
@@ -103,6 +105,9 @@ Expected: no home directory, three or four variables, "Read-only file system", a
 A setup that was never checked this way is an assumption.
 Make each probe fail for one reason only: a probe that could not start, or that was skipped, is not a pass, and "no answer" from the network must be told apart from "the sandbox did not start".
 Check again after each change of the command, because one more mount or variable is how the boundary gets wider.
+
+The `sandbox-assistant` skill, when it is installed, has a probe script for this check that looks at more: credential files, the socket of a container runtime, git hooks, and Windows programs under WSL.
+It also covers what this page leaves out: an agent's own sandbox, a microVM, and how to widen a jail as little as possible when a command is blocked.
 
 ## What it does not protect
 

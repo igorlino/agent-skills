@@ -17,7 +17,7 @@ compatibility: >
 metadata:
   author: igorlino
   domain: security
-  version: "0.1.0"
+  version: "0.1.1"
   tested-with: "Claude Code 2.1.352, Codex CLI 0.180.0, Antigravity CLI 1.6.2, GitHub Copilot CLI 1.0.129, bubblewrap 0.11.1, Docker 29.10.2, Docker Sandboxes 0.55.0, on Linux under WSL2"
   tags: "sandbox, isolation, security, agents, bubblewrap, docker, microvm, permissions"
 ---
@@ -91,6 +91,18 @@ Three ways a check passes falsely, each seen in real setups:
   A timeout, a DNS error or a 403 can come from the site; confirm the block in the log of whatever enforces it.
 
 Run the probe again after each update of the tool, and after each change to the sandbox's settings.
+
+## Keep a setup current
+
+A sandbox setup is a set of statements about tools that change: "this flag confines the file tools", "this host is blocked", "this mount is read-only".
+Treat each new release of an agent or a sandbox tool as a reason to run the probe again, not as a routine update.
+
+- Write down the version each statement was seen on, next to the statement.
+- Put the probe in CI for what CI can run, with a control that must fail.
+- Keep a dated list of what only a person can check: an agent that needs a sign-in, a microVM that needs virtualization.
+- Read the release notes for two kinds of change: a default that got looser, and a new way in or out, such as a new tool, a new mount option or a new network mode.
+
+The `upstream-release-assistant` skill, when it is installed, has the method for the rest: how to get told about a release, and how to test what a project states about a tool before the new version is merged.
 
 ## Permission prompts off
 

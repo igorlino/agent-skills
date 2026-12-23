@@ -141,6 +141,27 @@
             "network"
           ]
         },
+        "sandbox-check": {
+          "desc": "Run the probe of the sandbox-assistant skill inside bubblewrap and a container, and fail when one leaks",
+          "detail": "Runs skills/sandbox-assistant/scripts/sandbox-probe.sh in the two jails the skill gives commands for, in its strict mode and with no network expected. A control run in each jail must fail, so a probe that cannot fail is caught.\n\nA jail whose tool is missing is skipped with the reason. Needs bubblewrap, and Docker with the network for one image pull. Not part of just ci.",
+          "examples": [
+            {
+              "cmd": "just sandbox-check --require bwrap --require docker",
+              "desc": "Fail when one of the jails cannot run, as CI does"
+            }
+          ],
+          "args": [
+            {
+              "name": "--require",
+              "desc": "bwrap or docker: fail when that jail cannot run, in place of skipping it. Give it once for each, as CI does"
+            }
+          ],
+          "exits": {
+            "0": "every jail that ran holds",
+            "1": "a jail leaks, a control passed, or a required jail did not run",
+            "2": "wrong arguments"
+          }
+        },
         "scripts-check": {
           "desc": "ShellCheck and compile the scripts, and run the tests that ship inside skills",
           "detail": "Runs every skills/<name>/scripts/tests/*.sh and every scripts/check/tests/*.sh.",

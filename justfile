@@ -69,6 +69,11 @@ marketplace-check:
 rumdl-compare old new:
     bash scripts/rumdl-compare.sh "$1" "$2"
 
+[doc('Run the probe of the sandbox-assistant skill inside bubblewrap and a container, and fail when one leaks')]
+[group('core')]
+sandbox-check *ARGS:
+    @bash scripts/check/sandbox.sh "$@"
+
 [doc('Dry run of Renovate: validate renovate.json, and show what it finds and would propose for each marked tool version')]
 [group('core')]
 renovate-check:
