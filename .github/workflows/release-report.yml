@@ -1,12 +1,15 @@
 # Report what a new version of a pinned tool brings, on the pull request that raises it:
-# the breaking and security lines of its release notes, and the result of
-# scripts/<tool>-compare.sh. See scripts/release_report.py.
+# the breaking and security lines of its release notes, changed license files, and the
+# result of scripts/<tool>-compare.sh.
+# A copy of assets/release-report.yml in the upstream-release-assistant skill, with the path of
+# the scripts changed; scripts/check/tests/release-report-copy.sh keeps the two the same.
 #
 # Two jobs, so that downloaded programs never run next to a token that can write.
 name: release-report
 
 on:
   pull_request:
+    # Every file that may hold a pin: the same list as "files" in .github/upstream-releases.json.
     paths:
       - .github/workflows/**
       - scripts/**
@@ -38,12 +41,12 @@ jobs:
           persist-credentials: false
       - id: changed
         run: |
-          changed="$(python3 scripts/pins.py changed "$BASE" "$HEAD")"
+          changed="$(python3 skills/upstream-release-assistant/scripts/pins.py changed "$BASE" "$HEAD")"
           echo "${changed:-no pinned version changed}"
           if [ -n "$changed" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
       # Fails when a comparison fails or finds a broken claim, after it wrote the results.
       - if: steps.changed.outputs.changed == 'true'
-        run: python3 scripts/release_report.py compare "$BASE" "$HEAD" compare-results
+        run: python3 skills/upstream-release-assistant/scripts/release_report.py compare "$BASE" "$HEAD" compare-results
       - if: always() && steps.changed.outputs.changed == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -74,7 +77,7 @@ jobs:
         with:
           name: compare-results
           path: ${{ runner.temp }}/compare-results
-      - run: python3 scripts/release_report.py report "$BASE" "$HEAD" "$RUNNER_TEMP/compare-results" --pr "$PR" --repo "$GITHUB_REPOSITORY"
+      - run: python3 skills/upstream-release-assistant/scripts/release_report.py report "$BASE" "$HEAD" "$RUNNER_TEMP/compare-results" --pr "$PR" --repo "$GITHUB_REPOSITORY"
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}

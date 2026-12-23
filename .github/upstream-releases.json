@@ -1,0 +1,6 @@
+{
+  "notes": {
+    "@anthropic-ai/claude-code": "anthropics/claude-code",
+    "renovate": "renovatebot/renovate"
+  }
+}

@@ -6,6 +6,28 @@ A heading names the skill and that version: `## <skill> v<version> - YYYY-MM-DD`
 
 Entries are sorted by date, newest first.
 
+## upstream-release-assistant v0.1.0 - 2026-12-23
+
+The first version.
+It grew from two real upgrades, just 1.59.0 to 1.60.0 and rumdl 0.3.5 to 0.4.3, and from the setup this repository uses.
+
+### Added
+
+- Two paths: set up how new upstream releases are noticed and checked, and judge one release.
+  The setup asks the owner who may write to the repository before it adds an updater.
+- For a tool the project documents: tests of every documented example, and a scheduled run against the newest release.
+- How to run a release that is not trusted yet, with commands checked on bubblewrap 0.11.1 and Docker 29.10.2.
+- Troubleshooting tables for Renovate, the checks of an update and GitHub Actions.
+- An optional kit, for a report on each update pull request and a comparison of two releases.
+  It holds `pins.py` and `release_report.py`, moved here from this repository's `scripts/`, with the report workflow, a comparison script and a release log as templates.
+  The report now also names changed license files, and the lines that point to an issue of the tool.
+- `renovate-check.sh`, a dry run of Renovate for any repository.
+  It now reads the config as a repository's config; before, a setting that Renovate refuses there passed.
+  It shows `NOT LOOKED UP` for a version GitHub did not answer for, and removes its install at the end.
+- Templates of a Renovate config and of a workflow for self-hosted Renovate (linted, not run).
+
+Nine trials against an agent without the skill shaped it: the kit became optional, because it found nothing that tests of the documented examples did not.
+
 ## rumdl v1.1.0 - 2026-12-23
 
 Every claim of the skill was run on rumdl 0.3.5 and 0.4.3; the comparison is in [docs/rumdl-releases.md](docs/rumdl-releases.md).

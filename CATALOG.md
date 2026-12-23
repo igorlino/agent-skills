@@ -10,6 +10,7 @@ A skill is listed here only when it teaches something an agent cannot get from t
 | [biometric-1password](skills/biometric-1password/SKILL.md) | Tool | Reading 1Password secrets from an agent shell through the desktop app: the mechanism, the approval prompt, and keeping the value out of the transcript |
 | [skill-assistant](skills/skill-assistant/SKILL.md) | Practice | The whole life of a skill: decide, survey, write, test, audit, fix, retire, with one set of rules |
 | [camoufox-assistant](skills/camoufox-assistant/SKILL.md) | Tool | Reading a page that blocks a plain fetch, with the Camoufox MCP server: diagnose, isolate the browser, wait for the real page, know when to stop |
+| [upstream-release-assistant](skills/upstream-release-assistant/SKILL.md) | Practice | New releases of the tools a repository depends on: notice them, test what the project states about them, and judge what a release means for the project |
 
 ## Skills in other repositories
 
@@ -277,3 +278,31 @@ Scenarios 1, 2, 4 and 7 in [evals/camoufox-assistant.md](evals/camoufox-assistan
 The agents read a page behind a bot check, found a page's data one plain request away without a browser, refused a scripted sign-in with demo credentials, sent no request to a reserved address, and read a link that somebody had sent with no browser.
 What they reported was fixed: a wrong `ok` from the diagnosis script on a general search word, a wait that matched an empty placeholder, a status field that stays 403 after a passed check, the first request going to an address that nobody had checked, and no way to read a page that needs no browser.
 Not run: the setup half of scenario 1 (a machine with no server), and scenarios 3, 5, 6 and 8.
+
+## upstream-release-assistant
+
+**Install:** `npx skills add igorlino/agent-skills --skill upstream-release-assistant`
+
+**Use it when** a repository depends on a tool whose releases need more than a green test run: to set up how they are noticed and checked, to judge one release, or to repair that setup.
+
+**What it teaches:**
+
+- Three levels, and the lowest one that is enough: the tests decide, watch, stated behaviour.
+  When the tests decide for every dependency, the skill says so and stops.
+- For a tool the project documents: run every documented example in CI against a recorded result, and against the newest release on a schedule when the readers upgrade by themselves.
+- The choice between Dependabot, hosted Renovate, self-hosted Renovate and nothing, put to the owner as a question about who may write to the repository.
+- Pins that no updater reads, and the action whose installed program stays old.
+- Judging a release in six steps, from the version that is installed to a verdict with its evidence and what was not tested.
+- What a release lets a project remove, and new features kept apart from the verdict.
+- How to run a release that is not trusted yet: without credentials, and without a network when it is the first contact with the code.
+- A dry run of Renovate, and troubleshooting tables from real faults.
+- An optional kit: two scripts to copy (`pins.py`, `release_report.py`) with the workflow that posts a report on each update, and a template for a comparison of two versions.
+
+**The gap it fills.**
+A survey of skills.sh on 2026-12-23 saved 31 skills about updates.
+Configs and the triage of open pull requests are well covered.
+None of them runs a project's own statements about a tool on both versions, and none asks the owner who may write to the repository.
+In nine trials against an agent without the skill, it found no more breaks, and led to safer decisions; the results are in [evals/upstream-release-assistant.md](evals/upstream-release-assistant.md).
+The whole survey, with each idea that was taken or left out, is in [docs/upstream-release-survey.md](docs/upstream-release-survey.md).
+
+**What it leaves out:** publishing a project's own release, choosing between tools, repairing a library update that the tests judge, scanning a package for malicious code, and hosts other than GitHub.

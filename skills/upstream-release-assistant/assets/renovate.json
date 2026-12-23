@@ -1,0 +1,29 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "enabledManagers": ["custom.regex", "github-actions"],
+  "minimumReleaseAge": "3 days",
+  "dependencyDashboard": { "enabled": true },
+  "packageRules": [
+    {
+      "description": "Of the actions, track only the ones whose version input is marked. The input itself is read by the comment, not by this manager",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["!OWNER/ACTION"],
+      "enabled": false
+    },
+    {
+      "description": "One pull request for the action commit and its version input",
+      "matchPackageNames": ["OWNER/ACTION", "OWNER/TOOL"],
+      "groupName": "TOOL"
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "A tool version on the line below a '# renovate:' comment",
+      "managerFilePatterns": ["/^\\.github/workflows/.+\\.ya?ml$/", "/^scripts/.+\\.sh$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>[a-z-]+) depName=(?<depName>\\S+)(?: extractVersion=(?<extractVersion>\\S+))?\\n[^\\n]*?[:=]\\s*[\"']?(?<currentValue>v?\\d[^\"'\\s]*)"
+      ]
+    }
+  ]
+}
