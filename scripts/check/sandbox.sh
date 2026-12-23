@@ -14,7 +14,7 @@ set -uo pipefail
 
 # The image the probe runs in: it has python3, which the probe's network checks need.
 # renovate: datasource=docker depName=python
-PROBE_IMAGE_VERSION="3.14.11"
+PROBE_IMAGE_VERSION="3.15.3"
 
 # The versions the skill's by-hand facts were last checked on. CI cannot run these tools:
 # a pull request that raises one of them is the notice to run the steps in
