@@ -6,6 +6,18 @@ A heading names the skill and that version: `## <skill> v<version> - YYYY-MM-DD`
 
 Entries are sorted by date, newest first.
 
+## sandbox-assistant v0.1.0 - 2026-12-23
+
+The first version.
+It grew from the sandbox setup of two private repositories, from a survey of 32 public skills, and from a probe run inside the sandboxes it describes.
+
+### Added
+
+- Four tiers of isolation with the choice between them, and seven rules that hold for every mechanism.
+- `sandbox-probe.sh`, to run inside a sandbox: credential files, secret-looking variables, a writable home, git hooks, the container socket, Windows programs under WSL, and the network, with expectations that cannot pass falsely.
+- What the own sandboxes of Claude Code 2.1.352, Codex CLI 0.180.0 and Antigravity CLI 1.6.2 closed and left open on Linux.
+- References for one command in a jail (bubblewrap 0.11.1, Docker 29.10.2, Seatbelt from practice), for microVMs, for unblocking a command, and for WSL, Windows and macOS.
+
 ## upstream-release-assistant v0.1.0 - 2026-12-23
 
 The first version.

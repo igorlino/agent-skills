@@ -1,10 +1,11 @@
 $ npx skills add igorlino/agent-skills --list
 
-◇  Found 5 skills
+◇  Found 6 skills
 ◇  Available Skills
 │    biometric-1password
 │    readme-banner-authoring
 │    rumdl
+│    sandbox-assistant
 │    skill-assistant
 │    upstream-release-assistant
 └  Use --skill <name> to install specific skills
