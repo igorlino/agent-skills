@@ -74,6 +74,21 @@ rumdl-compare old new:
 renovate-check:
     bash scripts/renovate-check.sh
 
-[doc('Everything CI runs: justfile docs, Markdown lint, skill, release, script and banner checks')]
+[doc('Check that every pinned tool version can be read, and that two pins of one tool agree')]
 [group('core')]
-ci: check md-lint skills-check release-check scripts-check banner-check
+pins-check:
+    python3 scripts/pins.py check
+
+[doc('Print the release report for the pins that differ between two commits: just release-report origin/main HEAD')]
+[group('core')]
+release-report base head:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    work="$(mktemp -d "${TMPDIR:-/tmp}/release-report.XXXXXX")"
+    # A broken claim is a result to report, so go on after it.
+    python3 scripts/release_report.py compare "$1" "$2" "$work" >&2 || true
+    python3 scripts/release_report.py report "$1" "$2" "$work"
+
+[doc('Everything CI runs: justfile docs, Markdown lint, skill, release, pin, script and banner checks')]
+[group('core')]
+ci: check md-lint skills-check release-check pins-check scripts-check banner-check

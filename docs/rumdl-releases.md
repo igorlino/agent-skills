@@ -5,6 +5,9 @@ Read it before you raise the rumdl version this repository pins, and add an entr
 
 ## How to check a release
 
+Renovate opens a pull request for a new release, and the `release-report` workflow comments on it with the flags from the release notes and the output of the comparison in step 2.
+Act at once on a release flagged `security`, `breaking` or `broken`; take the others together.
+
 1. **Read the release notes** of every version between the tested one and the new one, on the [releases page](https://github.com/rvben/rumdl/releases).
    Note each new rule, each rule that changes its default, each new option of a rule the skill names, and each fix to an auto-fix the skill warns about.
 
