@@ -24,7 +24,7 @@ CHECKED_CODEX="0.180.0"
 # renovate: datasource=npm depName=@github/copilot
 CHECKED_COPILOT="1.0.129"
 # renovate: datasource=github-releases depName=docker/sbx-releases
-CHECKED_SBX="v0.55.0"
+CHECKED_SBX="v0.57.0"
 
 require_bwrap=0
 require_docker=0
