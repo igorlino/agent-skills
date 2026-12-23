@@ -11,6 +11,7 @@ A skill is listed here only when it teaches something an agent cannot get from t
 | [skill-assistant](skills/skill-assistant/SKILL.md) | Practice | The whole life of a skill: decide, survey, write, test, audit, fix, retire, with one set of rules |
 | [camoufox-assistant](skills/camoufox-assistant/SKILL.md) | Tool | Reading a page that blocks a plain fetch, with the Camoufox MCP server: diagnose, isolate the browser, wait for the real page, know when to stop |
 | [upstream-release-assistant](skills/upstream-release-assistant/SKILL.md) | Practice | New releases of the tools a repository depends on: notice them, test what the project states about them, and judge what a release means for the project |
+| [sandbox-assistant](skills/sandbox-assistant/SKILL.md) | Practice | Running a coding agent or an untrusted program isolated: how much isolation a task needs, what each mechanism leaves open, and proof from inside |
 
 ## Skills in other repositories
 
@@ -306,3 +307,26 @@ In nine trials against an agent without the skill, it found no more breaks, and 
 The whole survey, with each idea that was taken or left out, is in [docs/upstream-release-survey.md](docs/upstream-release-survey.md).
 
 **What it leaves out:** publishing a project's own release, choosing between tools, repairing a library update that the tests judge, scanning a package for malicious code, and hosts other than GitHub.
+
+## sandbox-assistant
+
+**Install:** `npx skills add igorlino/agent-skills --skill sandbox-assistant`
+
+**Use it when** a coding agent or a program that is not trusted has to run isolated on a developer's machine: to choose the mechanism, to decide whether permission prompts can be off, to unblock a command without opening everything, or to check that a setup still isolates.
+
+**What it teaches:**
+
+- Four tiers, and the lowest one that removes what the task must not have: permission prompts, the agent's own sandbox, one command in a jail, a microVM.
+- Seven rules that hold for every mechanism, such as: the sandbox must not write what the host later runs, and a failure inside is evidence and not permission.
+- What the own sandboxes of Claude Code, Codex and Antigravity closed and left open when a probe ran inside them: none hid every credential file, and all passed the environment on.
+- A probe script to run inside any sandbox, built so that a dead network, a skipped check or a missing tool cannot count as a pass.
+- Practice with microVMs that the manuals leave out: state that is fixed at creation, parts that run on the host, names from a hash of the path.
+- What differs under WSL: Windows programs and the Windows drives.
+
+**The gap it fills.**
+A survey of skills.sh on 2026-12-23 saved 32 skills about sandboxing.
+Single products are well covered, Docker Sandboxes by Docker's own skills.
+None compares the mechanisms on a developer's machine, none shows where an agent's read-only or write-deny rule does not hold, and only one treats false passes of a probe.
+The whole survey is in [docs/sandbox-survey.md](docs/sandbox-survey.md).
+
+**What it leaves out:** the commands of a sandbox product, hosted sandbox services, servers and clusters.

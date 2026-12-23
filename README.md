@@ -1,6 +1,6 @@
 # agent-skills
 
-![agent-skills banner. A terminal runs npx skills add igorlino/agent-skills --list, which finds 5 skills and lists them: biometric-1password, readme-banner-authoring, rumdl, skill-assistant and upstream-release-assistant. Its last line says to use --skill with a name to install one.](docs/assets/banner.svg)
+![agent-skills banner. A terminal runs npx skills add igorlino/agent-skills --list, which finds 6 skills and lists them: biometric-1password, readme-banner-authoring, rumdl, sandbox-assistant, skill-assistant and upstream-release-assistant. Its last line says to use --skill with a name to install one.](docs/assets/banner.svg)
 
 Skills for coding agents such as Claude Code, Codex and Cursor.
 Each one gives your agent the judgment that a tool's `--help` does not: what to look at first, which choice fits your repository, what to check afterwards, and when to ask you.
@@ -14,6 +14,7 @@ Each one gives your agent the judgment that a tool's `--help` does not: what to 
 | [biometric-1password](skills/biometric-1password/SKILL.md) | Read a [1Password](https://www.1password.dev/cli/) secret from your desktop app without printing it, and tell you before an approval prompt appears | this repository |
 | [skill-assistant](skills/skill-assistant/SKILL.md) | Decide whether something should be a skill, survey what public skills cover, write and test one, and audit, merge or retire the skills you have | this repository |
 | [upstream-release-assistant](skills/upstream-release-assistant/SKILL.md) | Handle new releases of the tools you depend on: get told about them, test what you document about them, and know what a release means for your project before you merge it | this repository |
+| [sandbox-assistant](skills/sandbox-assistant/SKILL.md) | Run a coding agent or an untrusted program isolated: choose how much isolation the task needs, know what each agent's own sandbox leaves open, and prove from inside that the setup holds | this repository |
 | [camoufox-assistant](skills/camoufox-assistant/SKILL.md) | Get a page that blocks a plain fetch, through [Camoufox](https://camoufox.com) in a container that cannot reach your machine: find out why the fetch failed, wait for the real page, and stop when a person is needed | this repository, by name only |
 | [justz-cli](https://github.com/igorlino/justz/tree/main/skills/justz-cli) | Run and troubleshoot the [justz](https://github.com/igorlino/justz) CLI on top of `just` | `igorlino/justz` |
 | [justfile-authoring](https://github.com/igorlino/justz/tree/main/skills/justfile-authoring) | Write discoverable, documented justfiles | `igorlino/justz` |
@@ -21,7 +22,7 @@ Each one gives your agent the judgment that a tool's `--help` does not: what to 
 
 The justz and gik skills live in the repository of their tool, so they are versioned with it.
 `camoufox-assistant` is marked `internal`, so the skills CLI does not list it; install it by its name.
-The Claude Code plugin includes it, with the other five.
+The Claude Code plugin includes it, with the other six.
 [CATALOG.md](CATALOG.md) describes each skill in detail, and [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
 The skills are also listed on [skills.sh](https://skills.sh/igorlino/agent-skills).
 

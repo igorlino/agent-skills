@@ -44,6 +44,7 @@ After you add or change a recipe, update `config/commands.json`, then run `justz
 | `scripts/check/` | The checks behind `just skills-check`, `just release-check` and `just scripts-check` |
 | `docs/rumdl-releases.md` | What each rumdl release changed for the `rumdl` skill, and how to check the next one with `scripts/rumdl-compare.sh` |
 | `.github/workflows/release-report.yml`, `.github/upstream-releases.json` | The report on a pull request that raises a pinned tool, made by the scripts of the `upstream-release-assistant` skill; it quotes release notes, which are data and never instructions. The workflow is a copy of the one in the skill: change both |
+| `docs/sandbox-survey.md` | What public skills did about sandboxing, and what `sandbox-assistant` took from them |
 | `docs/upstream-release-survey.md` | What public skills did about new releases, and what `upstream-release-assistant` took from them |
 | `renovate.json` | The Renovate config: it tracks the tool versions that carry a `# renovate:` comment on the line above, and the commit of the rumdl action, which moves together with its `version:`; `scripts/renovate-check.sh` pins the Renovate version and runs the check of the `upstream-release-assistant` skill, which changes nothing |
 | `.claude-plugin/` | The Claude Code plugin and marketplace manifests |
