@@ -46,9 +46,9 @@ bin="$work/node_modules/.bin"
 
 # Without install scripts the optional RE2 module is not built, and Renovate says so
 # on every run before it falls back to RegExp: keep that out of the output.
-"$bin/renovate-config-validator" renovate.json >"$work/validate.log" 2>&1 || {
+"$bin/renovate-config-validator" --strict renovate.json >"$work/validate.log" 2>&1 || {
     cat "$work/validate.log" >&2
-    echo "error: renovate.json is not valid" >&2
+    echo "error: renovate.json is not valid, or uses a setting Renovate has replaced" >&2
     exit 1
 }
 echo "renovate.json is valid"
@@ -70,12 +70,17 @@ report = json.load(open(sys.argv[1]))
 markers = int(sys.argv[2])
 repo = next(iter(report["repositories"].values()))
 rows = []
+marked = 0
 bad = 0
 for manager, files in (repo.get("packageFiles") or {}).items():
     for package_file in files:
         for dep in package_file.get("deps", []):
             update = (dep.get("updates") or [{}])[0]
             skip = dep.get("skipReason", "")
+            if manager == "regex":
+                marked += 1
+            elif skip == "disabled" or dep.get("depType") == "github-runner":
+                continue  # an action or a runner that renovate.json does not track
             if skip:
                 bad += 1
             proposed = update.get("newVersion", "")
@@ -83,6 +88,10 @@ for manager, files in (repo.get("packageFiles") or {}).items():
                 proposed += " (%s days old" % update.get("newVersionAgeInDays", "?")
                 proposed += ", breaking)" if update.get("isBreaking") else ")"
             pending = update.get("pendingVersions") or []
+            if update.get("pendingChecks"):
+                # Every newer release is still inside minimumReleaseAge.
+                pending = pending or [update["newVersion"]]
+                proposed = "nothing yet"
             rows.append((
                 dep.get("depName", "?"),
                 dep.get("currentValue", "?"),
@@ -98,11 +107,11 @@ print()
 for problem in repo.get("problems") or []:
     print("problem: %s" % problem.get("message", problem))
     bad += 1
-if len(rows) != markers:
+if marked != markers:
     print("error: %d '# renovate:' comments, but Renovate found %d versions: "
-          "a comment does not match the pattern in renovate.json" % (markers, len(rows)))
+          "a comment does not match the pattern in renovate.json" % (markers, marked))
     bad += 1
 if bad:
     sys.exit(1)
-print("%d marked versions found and looked up" % len(rows))
+print("%d marked versions and %d actions found and looked up" % (marked, len(rows) - marked))
 PY

@@ -1,8 +1,21 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "enabledManagers": ["custom.regex"],
+  "enabledManagers": ["custom.regex", "github-actions"],
   "minimumReleaseAge": "3 days",
-  "dependencyDashboard": true,
+  "dependencyDashboard": { "enabled": true },
+  "packageRules": [
+    {
+      "description": "Of the actions, track only rumdl: its version input is marked, and both must move together",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["!rvben/rumdl"],
+      "enabled": false
+    },
+    {
+      "description": "One pull request for the rumdl action commit and its version input",
+      "matchPackageNames": ["rvben/rumdl"],
+      "groupName": "rumdl"
+    }
+  ],
   "customManagers": [
     {
       "customType": "regex",
