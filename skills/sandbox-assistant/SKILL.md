@@ -17,8 +17,8 @@ compatibility: >
 metadata:
   author: igorlino
   domain: security
-  version: "0.1.1"
-  tested-with: "Claude Code 2.1.352, Codex CLI 0.180.0, Antigravity CLI 1.6.2, GitHub Copilot CLI 1.0.129, bubblewrap 0.11.1, Docker 29.10.2, Docker Sandboxes 0.55.0, on Linux under WSL2"
+  version: "0.1.2"
+  tested-with: "Claude Code 2.1.352, Codex CLI 0.180.0, Antigravity CLI 1.6.2, GitHub Copilot CLI 1.0.129, bubblewrap 0.11.1, Docker 29.10.2, Docker Sandboxes 0.57.0, on Linux under WSL2"
   tags: "sandbox, isolation, security, agents, bubblewrap, docker, microvm, permissions"
 ---
 
