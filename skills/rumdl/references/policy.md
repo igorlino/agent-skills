@@ -28,6 +28,11 @@ Pick it by where the files are read.
 
 A repository often has two renderers, for example GitHub for the README and MkDocs for `docs/`.
 Set the main one in `[global] flavor` and the other in `[per-file-flavor]`.
+
+Write the flavor in the config even when it is the one rumdl would pick.
+From rumdl 0.4.0, a `mkdocs.yml` or a `zensical.toml` selects the `mkdocs` flavor for the files under `docs/` when the config sets none, so adding or removing that file changes the findings.
+`rumdl config` still prints `flavor = "standard"` in that case.
+A flavor set in the config wins.
 The list of flavors, and the rules each one changes, is in rumdl's `docs/flavors.md`: check it for the installed version.
 
 ## Opt-in rules
@@ -35,19 +40,20 @@ The list of flavors, and the rules each one changes, is in rumdl's `docs/flavors
 These rules are off by default because they enforce a choice that not every project makes.
 Turn one on with `extend-enable` only when its condition holds.
 Do not use `enable` for this: it replaces the default set, so every rule you do not list stops running.
-The list below is for rumdl 0.3.5; run `rumdl rule` and read `rules.md#opt-in-rules` for the installed version.
+The list below is for rumdl 0.4.3; run `rumdl rule` and read `rules.md#opt-in-rules` for the installed version.
 
 | Rule | What it enforces | Enable when |
 | --- | --- | --- |
 | MD060 | Table formatting | The docs have many tables. Measure the styles: `any` (the default) enforces nothing, `compact` re-pads only the edited cell, `aligned` re-pads the whole table on every edit, `tight` removes the spaces |
 | MD063 | Heading capitalization | The house style names a heading case, and you will review every fix by hand (the auto-fix damages numbered headings: see `references/pitfalls.md`) |
+| MD070 | A code block that holds fence markers needs a longer outer fence | The docs show Markdown inside code blocks, as a skill or a style guide does. Its fix changes the fences, so read it |
 | MD072 | Sorted frontmatter keys | Frontmatter has no meaningful order |
 | MD073 | Table of contents is current | The files use rumdl's TOC markers |
 | MD074 | MkDocs nav lists every page | The flavor is `mkdocs` |
 | MD080 | Heading anchors do not collide | The renderer does not add `-1` suffixes to duplicate anchors. GitHub does, and Keep a Changelog repeats `### Added` on purpose |
 | MD082 | No empty sections | Stubs are not intentional. Set `allow-parent-headings = true` for a heading followed directly by its subheadings, such as Keep a Changelog releases or numbered parent sections |
 | MD083 | No mojibake | You have seen encoding damage |
-| MD084 | No invisible characters | The files are instructions for agents (skills, `AGENTS.md`): hidden characters can smuggle text past a reviewer. Expect false positives in right-to-left text |
+| MD084 | No invisible characters | The files are instructions for agents (skills, `AGENTS.md`): hidden characters can smuggle text past a reviewer. Set `strict = true` for those files: the default reports only suspicious positions (see `references/pitfalls.md`). Expect false positives in right-to-left text |
 | MD085 | Paragraph continuation indent | Nobody indents continuation lines on purpose |
 | MD087 | Unused disable comments | The files have inline disable comments |
 | MD088 | ASCII or typographic quotes and dashes | The house style picks one |
@@ -57,6 +63,11 @@ The list below is for rumdl 0.3.5; run `rumdl rule` and read `rules.md#opt-in-ru
 | MD093 | No code or emphasis in headings | Headings never name a command or a file. Leave it off for CLI and API docs |
 | MD095 | No confusable characters in link targets | Links point to external sites a reader may trust: this catches look-alike domains |
 | MD096 | Sorted table rows | A table has a named sort column |
+| MD097 | No inline code or emphasis in table headers | The house style wants plain column labels |
+| MD098 | A disable comment names its rules | The files have inline disable comments: a comment that names no rule also hides the rules a later release adds |
+| MD099 | Literal Unicode characters, not character references | Nobody writes `&copy;` on purpose. Its fix replaces the reference with the character |
+| MD100 | No backslash before a dot, slash or hyphen inside a word | Nobody keeps such an escape on purpose |
+| MD102 | Links do not cross a boundary | Some docs must not link to others, such as user docs to internal specs. It does nothing until `boundaries` is configured |
 
 Use `--enable all` only to survey: it shows every rule that could fire, with its default options, which are often the wrong ones for the repository.
 
@@ -92,6 +103,7 @@ Count with `rumdl check --statistics`.
 
 rumdl respects `.gitignore` by default (`respect-gitignore = true`).
 An `exclude` pattern applies to files found in a directory and to files passed by name, unless the command adds `--no-exclude`.
+A pattern that ends in a slash, such as `generated/`, matches directories only (rumdl 0.4.3 or newer; before that it also matched a file of that name).
 Excluding a file turns off every rule for it, link rules included.
 
 | Kind of file | Decision |

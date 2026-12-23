@@ -70,6 +70,29 @@
             }
           ]
         },
+        "rumdl-compare": {
+          "desc": "Compare two rumdl releases on the claims of the rumdl skill: just rumdl-compare 0.3.5 0.4.3",
+          "detail": "Downloads both releases from GitHub, checks them against their SHA256 files, and runs each claim of skills/rumdl with both. DIFF marks a case where the releases differ; BROKEN marks a claim the newer release no longer supports.\n\nIt deletes nothing: the binaries and the cases stay in a new directory under the temporary directory. Then follow docs/rumdl-releases.md.",
+          "exits": {
+            "0": "every claim holds on the newer release",
+            "1": "a claim is broken",
+            "2": "wrong arguments, a missing tool or a failed download"
+          },
+          "args": [
+            {
+              "name": "old",
+              "desc": "The release the skill was tested with, such as 0.3.5"
+            },
+            {
+              "name": "new",
+              "desc": "The release to check, such as 0.4.3"
+            }
+          ],
+          "example": "just rumdl-compare 0.3.5 0.4.3",
+          "tags": [
+            "network"
+          ]
+        },
         "scripts-check": {
           "desc": "ShellCheck and compile the scripts, and run the tests that ship inside skills",
           "detail": "Runs every skills/<name>/scripts/tests/*.sh and every scripts/check/tests/*.sh.",

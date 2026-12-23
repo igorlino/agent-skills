@@ -6,12 +6,12 @@ description: >
   markdownlint, wiring rumdl into CI or a task runner, or reviewing what `rumdl fmt` changed. Do not
   use for writing a document's prose, or for a repository that standardizes on another Markdown
   tool unless the task is moving to rumdl.
-compatibility: Requires the rumdl CLI (tested with 0.3.5) and git.
+compatibility: Requires the rumdl CLI (tested with 0.4.3) and git.
 metadata:
   author: igorlino
   domain: markdown-linting
-  version: "1.0.1"
-  tested-with: "rumdl 0.3.5"
+  version: "1.1.0"
+  tested-with: "rumdl 0.4.3"
   tags: "markdown, lint, rumdl, documentation, ci"
 ---
 

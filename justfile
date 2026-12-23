@@ -64,6 +64,11 @@ banner-check *ARGS:
 marketplace-check:
     bash scripts/check/marketplace.sh
 
+[doc('Compare two rumdl releases on the claims of the rumdl skill: just rumdl-compare 0.3.5 0.4.3')]
+[group('core')]
+rumdl-compare old new:
+    bash scripts/rumdl-compare.sh "$1" "$2"
+
 [doc('Everything CI runs: justfile docs, Markdown lint, skill, release, script and banner checks')]
 [group('core')]
 ci: check md-lint skills-check release-check scripts-check banner-check

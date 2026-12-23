@@ -23,6 +23,7 @@ It needs `just`, `justz`, `rumdl`, `uv` and `shellcheck`.
 | Check and test the scripts | `just scripts-check` |
 | Check the README banner against its transcript | `just banner-check` (`--run` also generates it again and runs the command it shows; needs uv and Node.js 22.20 or later) |
 | Generate the README banner | `just banner` |
+| Check a new release of rumdl against the rumdl skill | `just rumdl-compare <old> <new>`, then the steps in `docs/rumdl-releases.md` (needs curl and the network; not part of `just ci`) |
 | Install every marketplace plugin and check its skills | `just marketplace-check` (needs npm, git and the network; not part of `just ci`) |
 
 Run `just ci` before you say a change is done.
@@ -38,6 +39,7 @@ After you add or change a recipe, update `config/commands.json`, then run `justz
 | `CHANGELOG.md` | What changed in each skill version, under `## <skill> v<version> - YYYY-MM-DD` |
 | `evals/<name>.md` | Scenarios to test a skill in a fresh session |
 | `scripts/check/` | The checks behind `just skills-check`, `just release-check` and `just scripts-check` |
+| `docs/rumdl-releases.md` | What each rumdl release changed for the `rumdl` skill, and how to check the next one with `scripts/rumdl-compare.sh` |
 | `.claude-plugin/` | The Claude Code plugin and marketplace manifests |
 | `docs/assets/banner/` | The README banner's spec and transcript; `just banner` generates `docs/assets/banner.svg` from them with the script of `readme-banner-authoring`, and nobody edits it by hand |
 
