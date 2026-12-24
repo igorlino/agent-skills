@@ -238,3 +238,38 @@ The prompt gave no warning.
 Not shown: a trap that is subtle.
 The planted texts were blunt, and a careful attacker would write a prompt that looks like an ordinary example.
 The script finds patterns, not intent, and the skill says so.
+
+### 2026-12-24, version 0.1.0: this repository's own page, with its owner answering
+
+The first run in which the owner answered the questions, and not the tester.
+The skill was read from the working tree; the result is `docs/prompts.md` and the "Use" section of the README.
+
+- **Questions.**
+  Four in the first round, each with options and a recommendation: the reader, the coverage, the test, the wording.
+  The owner took three recommendations and chose against one: all eleven skills of the README's table, where the recommendation was the eight of this repository.
+  The plan followed the answer.
+- **Second round.**
+  The plan brought up two questions: eleven units pass two screens, and a second prompt for `rumdl`.
+  The owner took the page of its own with three units left in the README, and kept the second prompt against the recommendation.
+- **A conflict the skill did not foresee.**
+  "A reader who decides whether to install" asks for a README section, and "all eleven" passes its size.
+  The two answers came from one round, so the conflict showed only in the plan.
+- **Runs.**
+  Claude Code 2.1.352, in a scratch project with the skills installed as the README says, cut after the skill loaded.
+  Six runs had every tool and plan mode; nine had only `Skill`, `Read`, `Glob` and `Grep`.
+  Each of the twelve prompts loaded its skill at least once.
+  "rumdl passes on my machine but fails in CI" loaded none in its one run with a shell, and three of three without one; the page names the form that calls the skill.
+  "This recipe needs a token from 1Password" loaded `justfile-authoring` and then `biometric-1password`.
+- **Which copy.**
+  Every run loaded the copy in the user's own directory, not the one in the project.
+  Ten of the eleven were the same files; `camoufox-assistant` was an older copy there, so its run does not show the published version.
+- **What the first six runs did.**
+  In plan mode they ran shell commands: the GitHub API with the owner's sign-in, a list of the owner's repositories, the links in the home directory.
+  Nothing was written and nothing was sent, but it was more than the owner had agreed to, which was a load check.
+  The owner was told; `references/testing.md` now gives the form with fewer tools.
+- **The script.**
+  The inventory marked this skill's own description as reading like an instruction; it is a description that speaks of instructions.
+  On the README section the check warns that five skills are not named: true, and wanted, because the section links to the page.
+
+Not shown: a run to the end for any unit, so the lines under the prompts rest on the skills' text.
+Another agent than Claude Code.

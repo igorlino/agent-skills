@@ -6,6 +6,14 @@ A heading names the skill and that version: `## <skill> v<version> - YYYY-MM-DD`
 
 Entries are sorted by date, newest first.
 
+## prompt-cookbook-assistant v0.1.1 - 2026-12-24
+
+### Fixed
+
+- `references/testing.md` read as if plan mode made a run harmless.
+  A session in plan mode ran shell commands with the person's rights, the network included; the page now gives the options that leave a load check only the tools to load a skill and read.
+- It also says that a skill installed for the user and in the project loads from the user's copy, and that a session with fewer tools is not the reader's session.
+
 ## upstream-release-assistant v0.1.2 - 2026-12-24
 
 ### Fixed

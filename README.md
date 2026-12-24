@@ -60,14 +60,25 @@ In Claude Code, as a plugin:
 There is nothing to run.
 Ask your agent in your own words, and it loads the skill when the request matches:
 
-- "Add Markdown linting with rumdl to this repository."
-- "rumdl passes locally but fails in CI."
-- "Add an animated banner to the top of the README."
-- "This recipe needs a token from 1Password."
-- "Should this workflow be a skill, and what do public skills already cover?"
-- "My fetch of this page returns 403."
-- "Renovate wants to raise this tool.
-  Is it safe to merge?"
+```text
+rumdl passes on my machine but fails in CI. Find out why.
+```
+
+Starts `rumdl`; the agent compares the two setups and reports the cause.
+
+```text
+Should this workflow be a skill, and what do public skills already cover? The workflow: <what you do, in a sentence>
+```
+
+Starts `skill-assistant`; the answer is a verdict with its reasons.
+
+```text
+Add an animated banner to the top of the README.
+```
+
+Starts `readme-banner-authoring`; the agent proposes what the banner shows before it writes.
+
+[docs/prompts.md](docs/prompts.md) has a request for every skill in the table.
 
 Take `rumdl` as an example.
 Without the skill, an agent tends to turn on every rule and apply every automatic fix.

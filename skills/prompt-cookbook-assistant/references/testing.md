@@ -34,6 +34,8 @@ In the run behind this page the agent first listed the directory and then loaded
   Test what a reader has after following the install steps, not the working tree.
   When the two differ, a prompt for a new skill passes on your machine and fails for every reader.
   Write down which copy the session had.
+  A skill installed both for the user and in the project is one name with two copies: in Claude Code 2.1.352 the session loaded the user's copy.
+  Read the directory that the loaded skill names, and compare the two copies when they could differ.
 - **Typed as shown.**
   Replace what is marked, and add nothing else.
 - **In a repository that fits the prompt.**
@@ -68,6 +70,14 @@ claude -p "<the prompt>" --output-format stream-json --verbose \
   The run then ends with `error_max_turns` and exit code 1; that is not a failed test.
 - `--permission-mode plan` kept the session from editing the directory.
   It still wrote a plan file into the user's own Claude Code directory.
+- Plan mode does not make a run a load check.
+  In the runs for this repository's own page, sessions in plan mode ran shell commands with the person's rights: one called the GitHub API, one listed the person's repositories and the links in their home directory.
+  `--max-turns 3` did not stop them, because one turn can hold several commands.
+- For a load check, give the session only what it needs to load a skill and read: add `--tools "Skill,Read,Glob,Grep" --strict-mcp-config`.
+  The session then has no shell, no web tool and no MCP server.
+  A prompt that would reach a secret store or a live system gets this form always.
+- A session with fewer tools is not the reader's session: in one of four runs a prompt loaded no skill with a shell at hand, and loaded it three times of three without one.
+  Say in the record which form each run had.
 - `--plugin-dir <repository>` loads the skills of a working tree that is a Claude Code plugin.
   The skill's name then carries the plugin's name in front, as in `<plugin>:<skill>`.
   Use it for a skill that is not released yet, and say in the record that the working tree was tested.
