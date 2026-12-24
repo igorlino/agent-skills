@@ -6,6 +6,27 @@ A heading names the skill and that version: `## <skill> v<version> - YYYY-MM-DD`
 
 Entries are sorted by date, newest first.
 
+## prompt-cookbook-assistant v0.2.0 - 2026-12-24
+
+### Added
+
+- A section in `references/kinds.md` on a page that can be scanned: a table of the units at the top of a menu, groups named by what the prompts change, what must not be missed set apart, limits in a table, and what to leave out (folds, an emoji on every heading).
+  The first page written with the skill had the right content and was plain to read: twelve units of the same sentences.
+- A twelfth question in `references/evaluate.md`: can a reader find a unit without reading the page, with a skim test as evidence.
+  Step 8 of `SKILL.md` asks for the skim test and for a look at the page where it is shown.
+- `prompt-page-check.py` has a hint `no-index`, for eight or more prompt blocks with no table above the first, and its last line says that it does not see how the page looks.
+
+### Changed
+
+- A unit carries a tag line above its block, with the entry point and what the prompt changes; the lines under the block say what comes back.
+  The older form, with all three in sentences under the block, still counts as complete.
+- `prompt-page-check.py` reads the paragraph that touches a prompt block from above, so a name in the tag line counts as next to the prompt.
+  A table or a list above a block does not count.
+
+### Fixed
+
+- `prompt-page-check.py` took the tag line of the next unit for what comes back from the block before it, so a unit with no line of outcome passed in a page whose units have no headings.
+
 ## rumdl v1.2.0 - 2026-12-24
 
 ### Added

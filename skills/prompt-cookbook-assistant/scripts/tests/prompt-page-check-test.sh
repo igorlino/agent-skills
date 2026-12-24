@@ -172,6 +172,107 @@ EOF
 out="$(python3 "${check}" check "${repo}/docs/word.md" 2>&1)"
 has "lint-helper-two does not name lint-helper" "${out}" "names none of the 4 entry point(s)"
 
+echo "check: a name in the line above the block stands next to the prompt, a table or a list above it does not"
+cat > "${repo}/docs/tag.md" <<'EOF'
+# P
+
+### Lint the files
+
+`lint-helper` · changes nothing
+
+```text
+Check the Markdown files in this folder for me.
+```
+
+It reports.
+EOF
+out="$(python3 "${check}" check "${repo}/docs/tag.md" 2>&1)"
+has "the line above the block counts" "${out}" "named in the page: 1 of 4 name(s) counted; next to a prompt: 1"
+cat > "${repo}/docs/tag-table.md" <<'EOF'
+# P
+
+| Skill | For |
+| --- | --- |
+| `lint-helper` | Linting |
+
+```text
+Check the Markdown files in this folder for me.
+```
+
+It reports.
+EOF
+out="$(python3 "${check}" check "${repo}/docs/tag-table.md" 2>&1)"
+has "a table above the block does not count" "${out}" "named in the page: 1 of 4 name(s) counted; next to a prompt: 0"
+cat > "${repo}/docs/tag-list.md" <<'EOF'
+# P
+
+- `lint-helper`
+
+```text
+Check the Markdown files in this folder for me.
+```
+
+It reports.
+EOF
+out="$(python3 "${check}" check "${repo}/docs/tag-list.md" 2>&1)"
+has "a list above the block does not count" "${out}" "named in the page: 1 of 4 name(s) counted; next to a prompt: 0"
+
+echo "check: the tag line of the next unit is not what comes back from this one"
+cat > "${repo}/docs/tag-next.md" <<'EOF'
+# P
+
+**Lint the files** · `lint-helper` · changes nothing
+
+```text
+Check the Markdown files in this folder for me.
+```
+
+**Lint them again** · `lint-helper` · changes nothing
+
+```text
+Check the Markdown files in this folder once more.
+```
+
+It reports.
+EOF
+out="$(python3 "${check}" check "${repo}/docs/tag-next.md" 2>&1)"
+has "the first block has no outcome" "${out}" "1 of 2 prompt block(s) have no sentence below them"
+cat > "${repo}/docs/sentence-next.md" <<'EOF'
+# P
+
+```text
+Check the Markdown files in this folder for me.
+```
+
+Starts `lint-helper`; it reports.
+
+```text
+Check the Markdown files in this folder once more.
+```
+
+It reports.
+EOF
+out="$(python3 "${check}" check "${repo}/docs/sentence-next.md" 2>&1)"
+hasnt "a sentence between two blocks is an outcome" "${out}" "no-outcome"
+
+echo "check: many units and no table at the top"
+{
+    printf '# P\n\n'
+    for i in 1 2 3 4 5 6 7 8; do
+        printf '### Goal %s\n\n%stext\nCheck the Markdown files in folder %s for me.\n%s\n\nIt reports.\n\n' "$i" '```' "$i" '```'
+    done
+} > "${work}/menu.md"
+out="$(python3 "${check}" check "${work}/menu.md" --root "${repo}" 2>&1)"
+has "eight blocks and no table" "${out}" "no-index"
+{
+    printf '# P\n\n| Goal | Skill |\n| --- | --- |\n| Goal 1 | lint-helper |\n\n'
+    tail -n +3 "${work}/menu.md"
+} > "${work}/menu-index.md"
+out="$(python3 "${check}" check "${work}/menu-index.md" --root "${repo}" 2>&1)"
+hasnt "a table above the first block" "${out}" "no-index"
+out="$(python3 "${check}" check "${repo}/docs/tag.md" 2>&1)"
+hasnt "one block needs no index" "${out}" "no-index"
+
 echo "check: a page with no prompt, and a fence inside a longer fence"
 cat > "${repo}/docs/catalog.md" <<'EOF'
 # Skills
