@@ -144,7 +144,7 @@ Tell it:
 - where the skill is, and that it is the only guidance: no other knowledge of the tool, no other file of the repository, and above all not the scenarios;
 - the request, in the user's words;
 - what it may not do in the test (install, publish, delete);
-- what to do where the skill says to ask the person, since nobody will answer: write down the question and stop, or go on as if they agreed, and say which;
+- what to do where the skill says to ask the person, since nobody will answer: write down the question and stop, or go on as if they agreed, and say which; a skill that has questions also gets one run in which somebody does answer ([boundaries.md](boundaries.md#testing-it));
 - to report four things, in this order:
   1. the answer it would give;
   2. every step, with each command and what came back, failures included;

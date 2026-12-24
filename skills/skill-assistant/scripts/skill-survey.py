@@ -5,7 +5,7 @@
     skill-survey.py fetch --out DIR                < list.tsv
     skill-survey.py count --topics FILE DIR [--ours SKILL_DIR] [--show LABEL [--show-max N]]
 
-find    runs `npx skills find` for each query and prints installs, repository
+find    runs `npx skills@VERSION find` (it downloads that version) for each query and prints installs, repository
         and skill name, tab-separated, most installed first.
 fetch   reads such lines, clones each repository once (depth 1) and copies the
         text files of each skill to DIR/<owner>__<repo>__<skill>/.
@@ -34,6 +34,23 @@ import tempfile
 from pathlib import Path
 
 ANSI_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+SKILLS_CLI_VERSION = "1.10.1"  # the version `find` was checked with; npx downloads this one, not the newest
+# Control characters and invisible ones: text of a skill must not steer a terminal or hide from its reader.
+UNSEEN_RE = re.compile("[\x00-\x08\x0b-\x1f\x7f\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff\U000E0000-\U000E007F]")
+
+
+class Clean:
+    """A stream that leaves out what a person cannot see."""
+
+    def __init__(self, stream):
+        self.stream = stream
+
+    def write(self, text):
+        return self.stream.write(UNSEEN_RE.sub("", text))
+
+    def __getattr__(self, name):
+        return getattr(self.stream, name)
+
 HIT_RE = re.compile(r"^\s*([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)@(\S+)\s+([0-9][0-9.,]*)\s*([KkMm]?)\s+installs?")
 TEXT_SUFFIXES = {".md", ".txt", ".py", ".sh", ".bash", ".js", ".mjs", ".ts", ".json", ".yaml", ".yml", ".toml", ".just"}
 MAX_FILE = 400_000
@@ -65,7 +82,7 @@ def cmd_find(args):
     for query in args.queries:
         try:
             done = subprocess.run(
-                [npx, "-y", "skills", "find", query],
+                [npx, "-y", "skills@" + args.cli_version, "find", query],
                 stdin=subprocess.DEVNULL,
                 capture_output=True,
                 text=True,
@@ -308,11 +325,14 @@ def cmd_count(args):
 
 
 def main():
+    sys.stdout, sys.stderr = Clean(sys.stdout), Clean(sys.stderr)
     parser = argparse.ArgumentParser(description="Find public skills, save a corpus, count topics.")
     sub = parser.add_subparsers(dest="command", required=True)
     find = sub.add_parser("find", help="search with `npx skills find`")
     find.add_argument("queries", nargs="+")
     find.add_argument("--timeout", type=int, default=90)
+    find.add_argument("--cli-version", default=SKILLS_CLI_VERSION,
+                      help="version of the skills CLI that npx downloads and runs (default %(default)s)")
     find.set_defaults(run=cmd_find)
     fetch = sub.add_parser("fetch", help="save the skills listed on stdin")
     fetch.add_argument("--out", required=True)

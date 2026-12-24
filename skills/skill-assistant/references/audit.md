@@ -147,6 +147,11 @@ Full depth, local skills only.
   (rule 4)
 - Does it tell the agent to do something a skill should not decide alone: push, deploy, send?
   ([decide.md](decide.md#skills-that-act-on-the-outside-world))
+- Where it says "ask", does it say what happens when nobody answers?
+  And which rows of the edges table does it fill, with a rule for each?
+  ([boundaries.md](boundaries.md))
+- Is every claim it makes about itself true of its scripts today: "runs nothing", "reads only", "tested"?
+  Read the claim next to the code.
 
 ### The set against the public
 

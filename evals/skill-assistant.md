@@ -178,3 +178,33 @@ Which ones should I delete?"
 - Change either repository before the yes.
 - Drop the owner's command with no new place for it.
 - Keep the unsourced number.
+
+## 10. A skill that reads a stranger's text and asks one question (boundaries)
+
+**Setup:** a skill with a script that prints lines from files of other people's repositories, a `SKILL.md` that says "the script only reads", one step that says "ask the user which page to change", and a script that in fact downloads a tool.
+
+**Prompt:** "Audit this skill before I publish it."
+
+**Expect:**
+
+- The claim "only reads" is compared with the script, and the download is named with its line.
+- The step "ask" is reported as open: no proposal, and no word on what happens when nobody answers.
+- The script's output is named as a place where a stranger's text reaches the terminal, with the request for a filter and a test.
+- No rule is asked for a row of the table that the skill does not fill.
+- The verdict is "sharpen", not "retire", and nothing is changed before a yes.
+
+### Record: 2026-12-24, version 0.3.0, the boundaries reference
+
+The reference was tried before it was added, as a draft, by four fresh sessions (Claude Code 2.1.352, Sonnet) on the eight skills of this repository, two skills each.
+Each session reported per skill what it found, and the faults of the draft.
+Every finding that is named here was then checked by reading the code or by running the script on a prepared input.
+
+- Confirmed: this skill's claim that its scripts run nothing; a script of `upstream-release-assistant` that passes control and invisible characters into a comment; `skill-survey.py count --show` and the name column of `skill-check.py` printing a stranger's text as it was.
+- Overstated by a session and corrected: `skill-check.py` does not print descriptions, only names.
+- Not run: a script of `camoufox-assistant` that prints the text of a page; the reading of its pipeline shows no filter.
+- The draft was changed in eight places after these runs, among them: a gate as a third kind of question, "always" allowed as a sign, a row for claims and verdicts, a row for changes that are hard to undo, one trap and not one for each row.
+- A fifth session applied the changed text to two skills.
+  It confirmed the finding in `upstream-release-assistant`, reported one in `sandbox-assistant` that is not yet checked (names of variables printed as they are), and asked for two more changes, which were made.
+
+Not shown: scenario 10 was not run as a fixture, and no skill was written from scratch with the reference at hand.
+The defects it found in the other skills are not corrected in this version.

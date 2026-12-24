@@ -15,7 +15,7 @@ compatibility: The two scripts need Python 3.8 or newer; the survey also needs g
 metadata:
   author: igorlino
   domain: agent-skills
-  version: "0.2.1"
+  version: "0.3.0"
   tested-with: "skills CLI 1.10.1, Claude Code 2.1.331, agentskills.io specification as of 2026-12-04, skills.sh audits as shown on 2026-12-05"
 ---
 
@@ -69,7 +69,7 @@ A skill that moves to another home walks stages 1 to 5 again for its new readers
 | --- | --- | --- | --- |
 | 1 | Decide | Skill, script, or a part of an existing skill? | [decide.md](references/decide.md) |
 | 2 | Survey | What do public skills already cover, and is the name free? | [survey.md](references/survey.md) |
-| 3 | Write | What goes in the description, the body, the references? | [writing.md](references/writing.md) |
+| 3 | Write | What goes in the description, the body, the references? What does it ask, and what crosses its edges? | [writing.md](references/writing.md), [boundaries.md](references/boundaries.md) |
 | 4 | Test | Does it trigger, and is the result better than without it? | [testing.md](references/testing.md) |
 | 5 | Check | Is the package valid? | `scripts/skill-check.py`, below |
 | 6 | Audit | Which skills of this set are broken, redundant, edited or unused? | [audit.md](references/audit.md) |
@@ -100,8 +100,9 @@ Stage 1 gives the first three for a skill that does not exist yet.
 
 ## The scripts
 
-Both read files and print text.
-Neither changes, installs or runs anything.
+`skill-check.py` reads files and prints text; it changes and runs nothing.
+`skill-survey.py` reaches out: `find` runs the skills CLI through `npx`, which downloads it at the version the script names, and `fetch` clones repositories with their hooks off into a directory you name.
+Neither runs anything from a skill it reads.
 The paths below are relative to this skill's own directory; from a project, put the path of the installed skill in front.
 
 ```bash
@@ -141,6 +142,7 @@ It does not say that the skill triggers or helps: that is stage 4.
 | [references/decide.md](references/decide.md) | Someone wants a new skill, or you doubt an existing one should be a skill |
 | [references/survey.md](references/survey.md) | Before writing or publishing a skill, choosing a name, or replacing a self-made skill with a public one |
 | [references/writing.md](references/writing.md) | Writing or revising a description, a body, references, scripts or a version |
+| [references/boundaries.md](references/boundaries.md) | Writing or auditing what a skill asks the person, and what it reads, runs, emits, keeps and claims |
 | [references/testing.md](references/testing.md) | Proving that a skill triggers and helps, or writing its eval scenarios |
 | [references/audit.md](references/audit.md) | Checking one skill or a set: inventory, origin, findings, report |
 | [references/remediation.md](references/remediation.md) | Acting on a finding: sharpen, merge, split, demote, update, retire |

@@ -188,6 +188,34 @@ printf 'no tab here\n' > "${work}/bad-topics.tsv"
 set +e; python3 "${survey}" count --topics "${work}/bad-topics.tsv" "${work}/corpus" >/dev/null 2>&1; rc=$?; set -e
 is "bad topics file exits 2" "${rc}" 2
 
+echo "text that a person cannot see"
+mkdir -p "${work}/unseen/evil" "${work}/unseen-corpus/a__b__c"
+python3 - "${work}/unseen/evil/SKILL.md" "${work}/unseen-corpus/a__b__c/SKILL.md" <<'PYEOF_INNER'
+import sys
+tag = "".join(chr(0xE0000 + ord(c)) for c in "hidden")
+open(sys.argv[1], "w", encoding="utf-8").write(
+    "---\nname: \"ev\x1b[31mil\"\ndescription: Use when testing. " + tag + "\n---\n# Evil\n")
+open(sys.argv[2], "w", encoding="utf-8").write("sandbox \x1b[31mred " + tag + "\n")
+PYEOF_INNER
+unseen() { python3 -c 'import sys; t = sys.stdin.read(); print(any(ord(c) == 27 or ord(c) >= 0xE0000 for c in t))'; }
+set +e
+is "skill-check prints no escape sequence from a name" "$(python3 "${check}" "${work}/unseen" 2>&1 | unseen)" "False"
+is "skill-check --json prints none either" "$(python3 "${check}" --json "${work}/unseen" 2>&1 | unseen)" "False"
+printf 'sand\tsandbox\n' > "${work}/unseen-topics.tsv"
+out="$(python3 "${survey}" count --topics "${work}/unseen-topics.tsv" "${work}/unseen-corpus" --show sand 2>&1)"
+has "count --show still prints the line" "${out}" "sandbox"
+is "count --show prints no escape sequence and no invisible character" "$(unseen <<<"${out}")" "False"
+cat > "${work}/bin/npx" <<'EOF'
+#!/usr/bin/env bash
+printf '%s\n' "$*" > "${NPX_ARGS_FILE}"
+EOF
+chmod +x "${work}/bin/npx"
+NPX_ARGS_FILE="${work}/npx-args" PATH="${work}/bin:${PATH}" python3 "${survey}" find "anything" >/dev/null 2>&1
+has "find asks npx for a named version of the CLI" "$(cat "${work}/npx-args" 2>/dev/null)" "skills@1."
+NPX_ARGS_FILE="${work}/npx-args" PATH="${work}/bin:${PATH}" python3 "${survey}" find --cli-version 9.9.9 "anything" >/dev/null 2>&1
+has "--cli-version changes it" "$(cat "${work}/npx-args" 2>/dev/null)" "skills@9.9.9"
+set -e
+
 echo
 echo "${pass} passed, ${fail} failed"
 [[ "${fail}" -eq 0 ]]
