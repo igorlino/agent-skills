@@ -111,6 +111,7 @@ A rebase merge gives the commits new hashes: write the hash commit 2 has on the 
 
 GitHub reads the file on its own.
 Locally, run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once.
+It is a setting of that clone; `git config --unset blame.ignoreRevsFile` removes it.
 
 ## Report
 

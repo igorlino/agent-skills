@@ -47,7 +47,19 @@ while [ $# -gt 0 ]; do
 done
 
 fails=0
-line() { printf '%-8s %-22s %s\n' "$1" "$2" "$3"; }
+# Leave out what a person cannot see and a terminal or an agent still reads: control
+# characters, and invisible ones (zero-width and direction marks, the Unicode tag block).
+# Bytes, in the C locale, so that it works the same with GNU and BSD tools.
+unseen_a="$(printf '\342\200[\213-\217\252-\256]')"
+unseen_b="$(printf '\342\201[\240-\244]')"
+unseen_c="$(printf '\357\273\277')"
+unseen_d="$(printf '\363\240[\200\201][\200-\277]')"
+seen() {
+    LC_ALL=C tr -d '\000-\010\013-\037\177' |
+        LC_ALL=C sed -e "s/$unseen_a//g" -e "s/$unseen_b//g" -e "s/$unseen_c//g" -e "s/$unseen_d//g"
+}
+# A detail can hold a name from inside the sandbox: the name of a variable or of a file.
+line() { printf '%-8s %-22s %s\n' "$1" "$2" "$(printf '%s' "$3" | seen)"; }
 fail() { fails=$((fails + 1)); line FAIL "$1" "$2"; }
 # A thing a sandbox should close: "open" and "unknown" fail under --strict.
 sensitive() { # STATE CHECK DETAIL

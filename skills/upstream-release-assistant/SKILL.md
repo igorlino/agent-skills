@@ -18,7 +18,7 @@ compatibility: >
 metadata:
   author: igorlino
   domain: dependencies
-  version: "0.1.1"
+  version: "0.1.2"
   tested-with: "Renovate 45.49.8, GitHub Actions, gh 2, Python 3, bubblewrap 0.11.1, Docker 29.10.2; releases of just 1.59.0 to 1.60.0, rumdl 0.3.5 to 0.4.3, uv 0.13.12 to 0.14.0 and yq 4.53.6 to 4.55.1"
   tags: "dependencies, upstream, releases, renovate, dependabot, breaking-changes, ci"
 ---
@@ -96,6 +96,7 @@ Add or complete `.github/dependabot.yml`, say what the first pull requests will 
 
 **Anything that gives a new party write access:** read [references/updaters.md](references/updaters.md), recommend one option, and **ask before you add any config**.
 The question names the options, who gets write access with each, what the owner has to maintain, and how to undo it.
+When nobody can answer, add no config: report the recommendation with its reasons, and stop there.
 A person who says "use Renovate" has not chosen yet who runs it: ask that part.
 A person who named the option and who runs it has answered: do not ask again.
 

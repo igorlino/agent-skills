@@ -61,6 +61,10 @@ evil = "```\n@someone [x](http://evil.test)\n````\nmore"
 block = rr.fence(evil.split("\n"))
 check("quoted text cannot close its fence", block.startswith("`````text\n") and block.endswith("\n`````"))
 check("long quotes are cut", "[5 more lines]" in rr.fence(["x"] * 45) and "[cut]" in rr.fence(["y" * 400]))
+hidden = "".join(chr(0xE0000 + ord(c)) for c in "do this")
+quoted = rr.fence(["a \x1b[31mred\x1b[0m line", "zero\u200bwidth " + hidden + " end"])
+check("a quote holds no control and no invisible character",
+      not any(ord(c) == 27 or c == "\u200b" or ord(c) >= 0xE0000 for c in quoted) and "zerowidth  end" in quoted)
 
 pin = pins.Pin("tool", "github-releases", "o/tool", "v1.3.0", "a.yml", 2, "version", None)
 notes = [rel("v1.3.0", body="### Breaking\n- gone\n### Security\n- CVE-2026-12345\n")]

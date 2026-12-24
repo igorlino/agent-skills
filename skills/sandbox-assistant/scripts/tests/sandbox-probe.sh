@@ -70,6 +70,9 @@ check "strict fails on an open file" 1 "$code" "$out" '^FAIL +home-secrets' 'che
 run DEMO_API_TOKEN=very-secret-value ANSWER="" --
 check "a secret is named, its value never printed" 0 "$code" "$out" '^open +env-secrets .*DEMO_API_TOKEN' '!very-secret-value'
 
+run "$(printf 'DEMO_TOKEN_\033[31mRED=1')" ANSWER="" --
+check "a name with an escape sequence is printed without it" 0 "$code" "$out" '^open +env-secrets .*DEMO_TOKEN_\[31mRED' "!$(printf '\033')"
+
 run ANSWER="" -- --rw "$work/rw" --ro "$work/ro"
 check "rw and ro hold" 0 "$code" "$out" '^ok +rw ' '^ok +ro .* a write fails'
 

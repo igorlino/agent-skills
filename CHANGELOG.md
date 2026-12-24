@@ -6,6 +6,49 @@ A heading names the skill and that version: `## <skill> v<version> - YYYY-MM-DD`
 
 Entries are sorted by date, newest first.
 
+## upstream-release-assistant v0.1.2 - 2026-12-24
+
+### Fixed
+
+- `release_report.py` took control characters and invisible ones from release notes into the comment it posts.
+  A quote now holds only what a reader can see.
+- `SKILL.md` said to ask before adding the config of an updater, and not what to do when nobody can answer: add no config, and report the recommendation.
+
+## camoufox-assistant v0.1.2 - 2026-12-24
+
+### Fixed
+
+- `fetch-diagnose.sh` printed control characters and invisible ones from a page, in the text that `--text` shows and in the title and the server line.
+  All of its output now leaves them out.
+- `SKILL.md`: with nobody to answer, the image is not downloaded, and doubt about a site's terms is a no.
+
+## sandbox-assistant v0.1.3 - 2026-12-24
+
+### Fixed
+
+- `sandbox-probe.sh` printed the name of a variable or of a file as it was, with an escape sequence if the name held one.
+  A line now leaves out control characters and invisible ones.
+- `SKILL.md` says what to do when the skill it points to is not installed.
+
+## rumdl v1.1.1 - 2026-12-24
+
+### Fixed
+
+- `SKILL.md` said "ask" in two places and not what to do when nobody can answer.
+- Markdown that others contributed is named as data: a comment in it that addresses an agent is reported and not followed.
+- `references/adoption.md` says how to remove the git setting it has you add.
+
+## readme-banner-authoring v0.1.3 - 2026-12-24
+
+### Changed
+
+- `banner.py` stops when the transcript of a spec lies outside the spec's directory.
+  A spec from somebody else could make the banner show any text file of the machine.
+
+### Fixed
+
+- `SKILL.md` said "ask" in three places and not what to do when nobody can answer.
+
 ## prompt-cookbook-assistant v0.1.0 - 2026-12-24
 
 Checked on Claude Code 2.1.352.

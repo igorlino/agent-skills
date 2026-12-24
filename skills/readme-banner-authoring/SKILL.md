@@ -12,7 +12,7 @@ compatibility: >
 metadata:
   author: igorlino
   domain: documentation
-  version: "0.1.2"
+  version: "0.1.3"
   tested-with: "fontTools 4.69.1, Playwright 1.65.3 (Chromium 159.0.8154.6, Firefox 159.0), WebKit 26.5 (Playwright 1.62.1 image), DejaVu Sans Mono 2.37, @vscode/vsce 4.1.1, readme_renderer 46.0, GitHub.com and crates.io on 2026-12-04, image links on 2026-12-05"
   tags: "readme, banner, svg, animation, accessibility, github"
 ---
@@ -26,6 +26,7 @@ The judgment is what to show, what each place the README appears can render, and
 ## Requirements
 
 - Permission to add files to the repository and to change the README's first lines: ask first if the task did not say so.
+  When nobody can answer, write the banner's files and leave the README as it is.
 - `uv` (or Python with fontTools) for `scripts/banner.py`, and Playwright with Chromium and Firefox for `scripts/verify.py`.
   Run both with `uv run --no-project`, so uv does not install or lock the project you are working in.
 - A monospace TrueType font: DejaVu Sans Mono by default, found in `FONT_DIR` or `/usr/share/fonts/truetype/dejavu`; on macOS, install it or name another font in the spec.
@@ -40,6 +41,7 @@ The judgment is what to show, what each place the README appears can render, and
 2. **Choose the proof.**
    Pick the one command whose output makes the pitch: the README's first sentence, shown working.
    Read the README's opening and the project's docs to find it; ask when two commands compete.
+   When nobody can answer, take the one the README shows first, and say so.
 
 3. **Capture real output** on a fixture project in the repository, not on the maintainer's machine, with color off and a fixed width (`NO_COLOR=1 COLUMNS=80`).
    Prefer a command that needs no network and gives the same output every run: an offline or dry-run flag, a local fixture.
@@ -76,6 +78,7 @@ The judgment is what to show, what each place the README appears can render, and
    Decide where a click on the banner goes.
    A plain image is not "no link" on GitHub: a click opens the image file.
    When the project has a website or a documentation site, ask whether the banner should link to it, and use an absolute URL: [references/rendering.md](references/rendering.md#where-a-click-goes).
+   When nobody can answer, add no link and name the question in what you report.
    A linked banner needs alt text that also names the target.
 
 8. **Guard against drift**: add a check to the project's CI that
