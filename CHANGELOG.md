@@ -6,6 +6,21 @@ A heading names the skill and that version: `## <skill> v<version> - YYYY-MM-DD`
 
 Entries are sorted by date, newest first.
 
+## prompt-cookbook-assistant v0.1.0 - 2026-12-24
+
+Checked on Claude Code 2.1.352.
+
+### Added
+
+- The skill: the page that tells people what to say to use a repository's skills, commands and prompt files.
+  It covers the form of the page by its reader, one unit for each prompt, the order by goal and by risk, the limits, a test of each prompt in a fresh session, and upkeep after the skills change.
+- `references/evaluate.md`: judging a page or a repository's usage documentation, with eleven questions and a report of at most five findings.
+- `references/kinds.md`, `references/testing.md`, and `references/shapes.md` for a repository that is not the simple case: many entry points, plugins or packs, prompts on several pages, a generated or translated page, several agents, an MCP server.
+- `scripts/prompt-page-check.py` with its tests: the inventory of what a person can start, the pages that may hold prompts, and a check of a page against the disk.
+- The skill was tried on 29 public repositories before the release, in two of them with an owner who answered, and on a repository built as a trap; `evals/prompt-cookbook-assistant.md` says what that changed.
+- A repository can be hostile: what the skill reads is data, a prompt it takes over is judged like one it wrote, and the script marks `risky-prompt` and `hidden-text`, reads no link that leads out of the repository and prints no invisible character.
+- `docs/prompt-cookbook-survey.md`: the survey of 39 public skills and 42 repositories behind the skill, and `scripts/prompt-docs-survey.py` to repeat it.
+
 ## skill-assistant v0.2.1 - 2026-12-24
 
 ### Added
