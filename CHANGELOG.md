@@ -6,6 +6,20 @@ A heading names the skill and that version: `## <skill> v<version> - YYYY-MM-DD`
 
 Entries are sorted by date, newest first.
 
+## sandbox-assistant v0.1.2 - 2026-12-24
+
+Checked on Docker Sandboxes 0.57.0.
+
+### Changed
+
+- `references/microvm.md`: the probe gave the same lines on 0.57.0 as on 0.55.0, and the git hooks of a mounted directory are still writable; a hook written inside was on the host afterwards.
+- The note about `sbx create` failing without a reason is now dated to 0.55.0.
+
+### Added
+
+- Two refusals of 0.57.0: a mount that overlaps the tool's own configuration and credentials, and a directory on a Windows drive under WSL without a terminal.
+- After an update, the daemon keeps the old version until a restart that needs a terminal.
+
 ## sandbox-assistant v0.1.1 - 2026-12-24
 
 ### Added

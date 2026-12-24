@@ -25,6 +25,8 @@ A Linux sandbox under WSL has two doors that plain Linux does not have.
 - **Virtualization.**
   A microVM needs `/dev/kvm`, which needs nested virtualization switched on for WSL, and access for the user.
   An access list on the device lasts until WSL restarts, and a new group membership needs a new login.
+- Docker Sandboxes 0.57.0 refused a directory under `/mnt/c` when no terminal could confirm it, and warns that file access across that boundary is slow and can fail.
+  Keep the work directory in the Linux file system.
 - A sandbox tool that is a Windows program, called through WSL, starts Windows processes: a Linux command given to it runs on the Windows side unless the tool is told otherwise.
 
 ## Windows

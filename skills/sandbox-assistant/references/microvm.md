@@ -5,7 +5,7 @@ The examples are from Docker Sandboxes (`sbx`), which changes with nearly every 
 For the commands, read `sbx version` and the help of the one command you need, and Docker's own skills (`docker/skills`, the `docker-sandboxes-*` ones).
 
 The practice below was gathered on sbx 0.45 to 0.51.
-On 0.55.0 the probe ran once in a sandbox of the `shell` agent with one writable and one read-only directory; [What the probe showed](#what-the-probe-showed) has the result.
+On 0.55.0 and on 0.57.0 the probe ran in a sandbox of the `shell` agent with one writable and one read-only directory; [What the probe showed](#what-the-probe-showed) has the result.
 
 ## Contents
 
@@ -22,8 +22,11 @@ On 0.55.0 the probe ran once in a sandbox of the `shell` agent with one writable
 ## Before the first sandbox
 
 - **Ask the tool for its state.**
-  `sbx create` ended with "failed to run sandbox container" and nothing else; `sbx diagnose` named the cause: no permission on `/dev/kvm`.
-  Run the diagnosis first, and read its failed lines.
+  On 0.55.0, `sbx create` ended with "failed to run sandbox container" and nothing else; `sbx diagnose` named the cause: no permission on `/dev/kvm`.
+  The notes of 0.56.0 say that `sbx create` now explains it.
+  Run the diagnosis first all the same, and read its failed lines.
+- **After an update, the daemon is still the old version** until it restarts, and it asks before it does: without a terminal, every command ends with "cannot prompt for restart".
+  A restart stops every running sandbox, so it is the person's step.
 - **Some steps need a person**: signing in, and anything with `sudo`, such as access to the virtualization device.
   Ask for them at the start, name the exact command and what it grants, and never in the middle of a long run: a prompt that nobody sees ends as a timeout.
   A shell without a terminal cannot ask for a password; say so and stop, instead of trying again.
@@ -99,7 +102,8 @@ When the command that runs the probe fails, that is a failure of the test: a wri
 
 ## What the probe showed
 
-Docker Sandboxes 0.55.0 on Linux under WSL2, network policy "balanced", in December 2026:
+Docker Sandboxes 0.55.0 and 0.57.0 on Linux under WSL2, network policy "balanced", in December 2026.
+Both versions gave the same lines:
 
 | Check | Result | What it means |
 | --- | --- | --- |
@@ -110,7 +114,14 @@ Docker Sandboxes 0.55.0 on Linux under WSL2, network policy "balanced", in Decem
 | `sudo` inside | Works without a password | The program is root in the VM; the VM is the boundary |
 | Socket of a container runtime | Accepts a connection | It is the VM's own runtime, not the host's |
 | Variables with secret-looking names | Two were set | Set by the sandbox, not inherited from the host's shell; with a credential proxy they hold placeholders. Check which ones on your setup |
+| A hook file written inside to `.git/hooks` | On the host afterwards, executable | Seen directly on 0.57.0, after the sandbox was removed |
 | Windows programs and drives | Not there | |
+
+Two refusals that 0.57.0 added, both seen:
+
+- **A mount that overlaps the tool's own configuration and credentials is refused**, read-only too: mounting all of `~/.config` ended with an error that names a setting to allow it.
+  Leave that setting off, and mount the one directory the work needs.
+- **A directory on a Windows drive under WSL is refused without a terminal**, and asks for a confirmation with one.
 
 The first bold line is the one to act on: a microVM protects the host from the program, and the mounted directory is still the host's.
 For a repository you do not trust, use a clone inside, or look at `git status`, the hooks directory and `.git/config` on the host before the next git command.

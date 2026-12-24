@@ -22,7 +22,7 @@ CI cannot run these: each needs a sign-in, a desktop, or virtualization.
 | Codex CLI | 0.180.0 | 2026-12-23 | `references/agent-clis.md` |
 | Antigravity CLI | 1.6.2 | 2026-12-23 | `references/agent-clis.md` |
 | GitHub Copilot CLI | 1.0.129, help text only: its sandbox did not start | 2026-12-23 | `references/agent-clis.md` |
-| Docker Sandboxes | 0.55.0 | 2026-12-24 | `references/microvm.md` |
+| Docker Sandboxes | 0.57.0 | 2026-12-24 | `references/microvm.md` |
 | Seatbelt on macOS | Not run for the skill | | `references/one-command.md`, `references/platforms.md` |
 
 `scripts/check/sandbox.sh` holds the last-checked versions of Codex, Copilot and Docker Sandboxes under `# renovate:` comments.
@@ -49,6 +49,25 @@ Antigravity has no source Renovate reads: look at its version when you check the
 5. **Raise the version** in `scripts/check/sandbox.sh` and in the table above, and add an entry below.
 
 A probe run costs little: the Codex sandbox runs a command without a model, and the others need one short non-interactive run each.
+
+## Docker Sandboxes 0.57.0, from 0.55.0
+
+Checked on 2026-12-24, on Linux under WSL2, with network policy "balanced".
+Three releases lie between them: 0.55.2, 0.56.0 and 0.57.0.
+Renovate's pull request gave the notice, and its release report flagged `breaking`.
+
+- **The probe gave the same lines as on 0.55.0.**
+  `.git/hooks` and `.git/config` of the mounted directory are still writable; a hook file written inside was on the host, executable, after the sandbox was removed.
+- **Breaking, from the notes:** the `SBX_NO_TELEMETRY` variable is retired for a saved setting, and mounts that overlap the credentials directory are refused.
+  The first does not touch the skill.
+  The second was tested: mounting all of `~/.config` read-only was refused, with an error that names a setting to allow it.
+- **A directory under `/mnt/c` without a terminal was refused** (new in 0.56.0), which the skill now says in `references/platforms.md`.
+- **After the update the daemon was still 0.55.0** and every command ended with "cannot prompt for restart: stdin is not a terminal" until `sbx daemon restart` ran.
+- **From the notes, not tested:**
+  - `sbx create` explains a closed `/dev/kvm` (0.56.0); the skill's note about the bare failure is now dated to 0.55.0.
+  - Network rules reject unsupported wildcards when saved (0.57.0); testing it would change the machine's policy.
+  - A new setting, `secret.allowPlaintextHTTP`, lets host credentials go into plain HTTP requests; its default keeps HTTPS only.
+  - The credential proxy keeps registry refresh tokens out of sandboxes.
 
 ## Docker Sandboxes 0.55.0
 
