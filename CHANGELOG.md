@@ -6,6 +6,14 @@ A heading names the skill and that version: `## <skill> v<version> - YYYY-MM-DD`
 
 Entries are sorted by date, newest first.
 
+## skill-assistant v0.2.1 - 2026-12-24
+
+### Added
+
+- `references/testing.md`, "What the test session can reach": a fresh session has the tester's machine, so choose the room by whose skill is tested and what it runs, give a refusal scenario a harmless way to fail, and record where the test ran.
+  It names `sandbox-assistant` for the how.
+- `references/survey.md`: try a candidate skill in such a room before deciding to install it.
+
 ## sandbox-assistant v0.1.2 - 2026-12-24
 
 Checked on Docker Sandboxes 0.57.0.
