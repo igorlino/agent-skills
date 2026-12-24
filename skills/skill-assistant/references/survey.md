@@ -69,6 +69,7 @@ Sort the results by product before you count anything, and survey the one you me
    The command can answer "no matching skill" for a name that the search printed; read the saved copy of that skill then.
 
 4. Decide: install it, write yours, or write yours for the part it leaves out.
+   To try a candidate before you decide, give it a room where its scripts and its instructions can do no harm: [testing.md](testing.md#what-the-test-session-can-reach).
 
 With no network, or no `npx`, say that the survey was skipped and why.
 Do not answer from memory which skills exist.

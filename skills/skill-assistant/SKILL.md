@@ -15,7 +15,7 @@ compatibility: The two scripts need Python 3.8 or newer; the survey also needs g
 metadata:
   author: igorlino
   domain: agent-skills
-  version: "0.2.0"
+  version: "0.2.1"
   tested-with: "skills CLI 1.10.1, Claude Code 2.1.331, agentskills.io specification as of 2026-12-04, skills.sh audits as shown on 2026-12-05"
 ---
 

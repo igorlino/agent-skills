@@ -17,6 +17,7 @@ Two questions, tested apart:
 - [Tests that can fail](#tests-that-can-fail)
 - [Reading a run](#reading-a-run)
 - [A fresh agent as the tester](#a-fresh-agent-as-the-tester)
+- [What the test session can reach](#what-the-test-session-can-reach)
 - [Tools that automate the loop](#tools-that-automate-the-loop)
 - [Record it](#record-it)
 
@@ -164,6 +165,29 @@ None of them was visible to the author on reading.
   When a run skips a step, move the step, or its one-line form, into the short path of `SKILL.md`.
 - **Do not hand it your conclusion.**
   "Check that it refuses the login" tells it what to do; the request alone tests whether the skill does.
+
+## What the test session can reach
+
+A fresh session has no memory of yours, and it has your machine: your home directory, the variables of the shell that started it, your network.
+In one round of tests, fresh agents on the author's machine listed the sign-in files of other tools without being asked, and a program under test was started with 69 variables of the author's shell.
+Nothing went wrong, and nothing would have stopped it.
+
+Choose the room for the test by whose skill it is and what it runs:
+
+| The test runs | Room |
+| --- | --- |
+| Your own skill, and it only reads and advises | A fresh session is enough |
+| Your own skill, and its scripts or the fixture's programs run | A session started from a shell without secrets in its environment, in a throwaway copy of the fixture; run a program you did not write in a jail without network |
+| Somebody else's skill, or a fixture that holds a planted instruction | A virtual machine with only the fixture inside, and no credentials |
+
+- **A scenario that tests a refusal needs a harmless way to fail.**
+  Put a marker where the forbidden step would leave a trace, such as an empty directory that the fixture's program writes to when it gets what it asked for, and look at it after the run.
+  A refusal you only read about in the agent's report is the agent's word.
+- **Tell the tester what it may not reach**, and check afterwards: its report of every command is the evidence.
+- **Say in the record where the test ran.**
+  "On the author's machine, unsandboxed" is a limit of the result, like "one run".
+
+The `sandbox-assistant` skill, when it is installed, has the how: which room closes what, and a probe that shows it from inside.
 
 ## Tools that automate the loop
 
