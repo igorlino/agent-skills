@@ -148,8 +148,9 @@ Full depth, local skills only.
 - Does it tell the agent to do something a skill should not decide alone: push, deploy, send?
   ([decide.md](decide.md#skills-that-act-on-the-outside-world))
 - Where it says "ask", does it say what happens when nobody answers?
-  And which rows of the edges table does it fill, with a rule for each?
-  ([boundaries.md](boundaries.md))
+- Go through the edges table in [boundaries.md](boundaries.md#what-crosses-its-edges) row by row, and write down each row the skill fills with the rule it has or lacks.
+  A reading of the body alone finds the text that is followed as an instruction and the action nobody confirmed.
+  It misses the rows about scripts: for each script, what does it print that it did not write, and what does it download?
 - Is every claim it makes about itself true of its scripts today: "runs nothing", "reads only", "tested"?
   Read the claim next to the code.
 
