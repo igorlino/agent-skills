@@ -5,80 +5,9 @@
 Skills for coding agents such as Claude Code, Codex and Cursor.
 Each one gives your agent the judgment that a tool's `--help` does not: what to look at first, which choice fits your repository, what to check afterwards, and when to ask you.
 
-## Skills
+[Skills](#skills) · [Install](#install) · [Use](#use) · [How the skills are made](#how-the-skills-are-made) · [Catalog](CATALOG.md) · [Changelog](CHANGELOG.md)
 
-| Skill | What your agent can do with it | Install from |
-| --- | --- | --- |
-| [rumdl](skills/rumdl/SKILL.md) | Set up, extend or review Markdown linting with [rumdl](https://github.com/rvben/rumdl) | this repository |
-| [readme-banner-authoring](skills/readme-banner-authoring/SKILL.md) | Make the banner at the top of a README: an SVG with a terminal demo of real output, motion that stops, alt text | this repository |
-| [biometric-1password](skills/biometric-1password/SKILL.md) | Read a [1Password](https://www.1password.dev/cli/) secret from your desktop app without printing it, and tell you before an approval prompt appears | this repository |
-| [skill-assistant](skills/skill-assistant/SKILL.md) | Decide whether something should be a skill, survey what public skills cover, write and test one, and audit, merge or retire the skills you have | this repository |
-| [upstream-release-assistant](skills/upstream-release-assistant/SKILL.md) | Handle new releases of the tools you depend on: get told about them, test what you document about them, and know what a release means for your project before you merge it | this repository |
-| [sandbox-assistant](skills/sandbox-assistant/SKILL.md) | Run a coding agent or an untrusted program isolated: choose how much isolation the task needs, know what each agent's own sandbox leaves open, and prove from inside that the setup holds | this repository |
-| [prompt-cookbook-assistant](skills/prompt-cookbook-assistant/SKILL.md) | Write, review and keep true the page that tells people what to say to use a repository's skills: one prompt for each goal, in a block to copy, tested in a fresh session | this repository |
-| [camoufox-assistant](skills/camoufox-assistant/SKILL.md) | Get a page that blocks a plain fetch, through [Camoufox](https://camoufox.com) in a container that cannot reach your machine: find out why the fetch failed, wait for the real page, and stop when a person is needed | this repository, by name only |
-| [justz-cli](https://github.com/igorlino/justz/tree/main/skills/justz-cli) | Run and troubleshoot the [justz](https://github.com/igorlino/justz) CLI on top of `just` | `igorlino/justz` |
-| [justfile-authoring](https://github.com/igorlino/justz/tree/main/skills/justfile-authoring) | Write discoverable, documented justfiles | `igorlino/justz` |
-| [gik-cli](https://github.com/igorlino/gik/tree/main/skills/gik-cli) | Find one of your git repositories by name with [gik](https://github.com/igorlino/gik), list them, and open one in a git client | `igorlino/gik` |
-
-The justz and gik skills live in the repository of their tool, so they are versioned with it.
-`camoufox-assistant` is marked `internal`, so the skills CLI does not list it; install it by its name.
-The Claude Code plugin includes it, with the other seven.
-[CATALOG.md](CATALOG.md) describes each skill in detail, and [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
-The skills are also listed on [skills.sh](https://skills.sh/igorlino/agent-skills).
-
-## Install
-
-With the [skills CLI](https://github.com/vercel-labs/skills) (Node.js 22.20 or later), for Claude Code, Codex, Cursor and the other agents it supports:
-
-```bash
-npx skills add igorlino/agent-skills --list                      # show the skills, install nothing
-npx skills add igorlino/agent-skills --skill rumdl               # into this project
-npx skills add igorlino/agent-skills --skill rumdl -g            # for every project
-npx skills add igorlino/agent-skills --skill camoufox-assistant  # the hidden skill, by name
-npx skills add igorlino/justz --skill justfile-authoring         # a skill from another repository
-npx skills use igorlino/agent-skills@rumdl --agent claude-code   # try it once, without installing
-```
-
-In Claude Code, as a plugin:
-
-```text
-/plugin marketplace add igorlino/agent-skills
-/plugin install agent-skills@igorlino
-/plugin install justz@igorlino            # the justz skills, from the same marketplace
-/plugin install gik@igorlino              # the gik skill, from the same marketplace
-```
-
-| To | Run |
-| --- | --- |
-| See whether an installed skill has a newer version | `npx skills check` |
-| Update it | `npx skills update rumdl` |
-| Remove it | `npx skills remove rumdl` |
-
-## Use
-
-There is nothing to run.
-Ask your agent in your own words, and it loads the skill when the request matches:
-
-```text
-rumdl passes on my machine but fails in CI. Find out why.
-```
-
-Starts `rumdl`; the agent compares the two setups and reports the cause.
-
-```text
-Should this workflow be a skill, and what do public skills already cover? The workflow: <what you do, in a sentence>
-```
-
-Starts `skill-assistant`; the answer is a verdict with its reasons.
-
-```text
-Add an animated banner to the top of the README.
-```
-
-Starts `readme-banner-authoring`; the agent proposes what the banner shows before it writes.
-
-[docs/prompts.md](docs/prompts.md) has a request for every skill in the table.
+## What a skill changes
 
 Take `rumdl` as an example.
 Without the skill, an agent tends to turn on every rule and apply every automatic fix.
@@ -88,6 +17,107 @@ With the skill, the agent:
 2. compares a few configurations on a copy, and asks you about the ones that rewrite many files;
 3. fixes by hand what the automatic fix would get wrong;
 4. commits the automatic reformat on its own, so you can review it at a glance.
+
+## Skills
+
+### In this repository
+
+| Area | Skill | What your agent can do with it |
+| --- | --- | --- |
+| Markdown | [rumdl](skills/rumdl/SKILL.md) | Set up, extend or review Markdown linting with [rumdl](https://github.com/rvben/rumdl) |
+| Documentation | [readme-banner-authoring](skills/readme-banner-authoring/SKILL.md) | Make the banner at the top of a README, with a terminal demo of real output |
+| Secrets | [biometric-1password](skills/biometric-1password/SKILL.md) | Read a [1Password](https://www.1password.dev/cli/) secret from your desktop app without printing it |
+| Skills | [skill-assistant](skills/skill-assistant/SKILL.md) | Decide whether something should be a skill, write and test one, and audit the skills you have |
+| Dependencies | [upstream-release-assistant](skills/upstream-release-assistant/SKILL.md) | Know what a new release of a tool you depend on means for your project before you merge it |
+| Security | [sandbox-assistant](skills/sandbox-assistant/SKILL.md) | Run a coding agent or an untrusted program isolated, and prove from inside that the setup holds |
+| Documentation | [prompt-cookbook-assistant](skills/prompt-cookbook-assistant/SKILL.md) | Write, review and keep true the page that tells people what to say to use a repository's skills |
+| Web | [camoufox-assistant](skills/camoufox-assistant/SKILL.md) | Get a page that blocks a plain fetch, through [Camoufox](https://camoufox.com) in a container that cannot reach your machine |
+
+`camoufox-assistant` is marked `internal`, so the skills CLI does not list it; install it by its name.
+The Claude Code plugin includes it, with the other seven.
+
+### In the repository of their tool
+
+These skills are versioned with the tool they teach.
+
+| Area | Skill | What your agent can do with it | Install from |
+| --- | --- | --- | --- |
+| Task runner | [justz-cli](https://github.com/igorlino/justz/tree/main/skills/justz-cli) | Run and troubleshoot the [justz](https://github.com/igorlino/justz) CLI on top of `just` | `igorlino/justz` |
+| Task runner | [justfile-authoring](https://github.com/igorlino/justz/tree/main/skills/justfile-authoring) | Write discoverable, documented justfiles | `igorlino/justz` |
+| Git | [gik-cli](https://github.com/igorlino/gik/tree/main/skills/gik-cli) | Find one of your git repositories by name with [gik](https://github.com/igorlino/gik), list them, and open one in a git client | `igorlino/gik` |
+
+[CATALOG.md](CATALOG.md) describes each skill in detail: what it teaches, the gap it fills, what it leaves out.
+[CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
+The skills are also listed on [skills.sh](https://skills.sh/igorlino/agent-skills).
+
+## Install
+
+### With the skills CLI
+
+The [skills CLI](https://github.com/vercel-labs/skills) needs Node.js 22.20 or later, and installs for Claude Code, Codex, Cursor and the other agents it supports.
+
+**See the skills**, and install nothing:
+
+```bash
+npx skills add igorlino/agent-skills --list
+```
+
+**Install one**, into this project:
+
+```bash
+npx skills add igorlino/agent-skills --skill rumdl
+```
+
+| To | Run |
+| --- | --- |
+| Install a skill for every project | `npx skills add igorlino/agent-skills --skill rumdl -g` |
+| Install the hidden skill, by name | `npx skills add igorlino/agent-skills --skill camoufox-assistant` |
+| Install a skill from another repository | `npx skills add igorlino/justz --skill justfile-authoring` |
+| Try a skill once, without installing | `npx skills use igorlino/agent-skills@rumdl --agent claude-code` |
+| See whether an installed skill has a newer version | `npx skills check` |
+| Update it | `npx skills update rumdl` |
+| Remove it | `npx skills remove rumdl` |
+
+### As a Claude Code plugin
+
+```text
+/plugin marketplace add igorlino/agent-skills
+/plugin install agent-skills@igorlino
+/plugin install justz@igorlino            # the justz skills, from the same marketplace
+/plugin install gik@igorlino              # the gik skill, from the same marketplace
+```
+
+## Use
+
+There is nothing to run.
+Ask your agent in your own words, and it loads the skill when the request matches.
+Three requests to copy:
+
+**Find out why Markdown lint fails only in CI** · `rumdl` · changes nothing
+
+```text
+rumdl passes on my machine but fails in CI. Find out why.
+```
+
+The agent compares the two setups and reports the cause.
+
+**Decide whether something should be a skill** · `skill-assistant` · changes nothing
+
+```text
+Should this workflow be a skill, and what do public skills already cover? The workflow: <what you do, in a sentence>
+```
+
+The answer is a verdict with its reasons.
+
+**Add a banner to the README** · `readme-banner-authoring` · writes files
+
+```text
+Add an animated banner to the top of the README.
+```
+
+The agent proposes what the banner shows before it writes.
+
+**[docs/prompts.md](docs/prompts.md) has a request for every skill listed above.**
 
 ## How the skills are made
 

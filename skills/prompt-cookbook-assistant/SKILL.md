@@ -19,7 +19,7 @@ compatibility: >
 metadata:
   author: igorlino
   domain: documentation
-  version: "0.1.1"
+  version: "0.2.0"
   tested-with: "Claude Code 2.1.352, Python 3.14.4 and 3.15.3, on Linux under WSL2"
   tags: "prompts, documentation, skills, cookbook, usage, onboarding, evaluation"
 ---
@@ -166,21 +166,26 @@ Its basis is inferred until step 7 has run it, and the plan says so.
 ````markdown
 ### Find out why Markdown lint fails only in CI
 
+`rumdl` · changes nothing
+
 ```text
 rumdl passes on my machine but fails in CI. Find out why.
 ```
 
-Starts `rumdl`.
 The agent compares the two setups and reports the difference.
-It changes nothing.
 ````
 
 - **The heading is the reader's goal** in the reader's words, not the name of the skill.
 - **The prompt is the shortest text that started the entry point in a test**, plus the reader's own facts.
 - **A fact to replace is marked in one way on the whole page**, such as `<branch name>`, and the page says once what the mark means.
   Capitals alone are the easiest mark to send unchanged.
-- **The lines under the block say which entry point starts, what comes back, and what it changes.**
+- **The line above the block is a tag: the entry point, and what the prompt changes**, in the same few words on the whole page, such as "changes nothing", "asks first", "writes files".
+  A reader who scans the page finds both without reading a sentence.
   Naming the entry point also lets the script compare the page with the disk.
+- **The lines under the block say what comes back.**
+  A unit that says the entry point and the change in sentences under the block is complete too; the tag is the form that is faster to scan.
+- **A unit is not a wall of the same sentences.**
+  What a reader must not miss, such as a prompt that sometimes fails to start its skill, stands apart from the line of outcome: [references/kinds.md](references/kinds.md#a-page-that-can-be-scanned) says how.
 - Add a line on what to replace only when the prompt has a mark.
 
 Show the plain request first: it is the same in every agent.
@@ -243,6 +248,12 @@ Two options keep the count honest: `--scope <directory>`, which may be given sev
 Agents are listed and not counted, because most are called by the agent; `--with-agents` counts them.
 
 Then run the checks the repository has for its documents, if it has any: look in its task runner and its CI.
+
+The script reads the source, and a reader sees the page.
+A page can pass with no hint and still be plain: every unit the same heading, block and sentences.
+Do the skim test: read only the headings, the table at the top and the tag lines, and see whether you can find one unit and know what it changes.
+Then look at the page where it is shown, or ask the owner to; when nobody looked, the report says so.
+The hint `no-index` is the one sign the script has for this: a page of many prompts with no table above the first.
 
 ## A page for people, or a router for the agent
 

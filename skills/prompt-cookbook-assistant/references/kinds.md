@@ -8,6 +8,7 @@ The kinds come from a reading of 42 public repositories in December 2026; the si
 - [Five kinds](#five-kinds)
 - [A section in the README](#a-section-in-the-readme)
 - [A menu](#a-menu)
+- [A page that can be scanned](#a-page-that-can-be-scanned)
 - [A walkthrough](#a-walkthrough)
 - [A cheat sheet](#a-cheat-sheet)
 - [Pages that are not for users](#pages-that-are-not-for-users)
@@ -50,6 +51,38 @@ For many entry points, and a reader who is in the middle of a task.
 - State once, at the top, how a prompt is meant: copy it, replace what is marked, and add your own facts.
 - A menu grows with every skill.
   Give one unit to each goal, and leave variations out: three wordings of one request are two too many.
+
+## A page that can be scanned
+
+A page of ten units that all look alike is read by nobody: heading, block, three sentences, ten times.
+The content can be right and the page still plain.
+This holds for a menu, and for a README section in a smaller measure.
+
+- **Start a menu with a table of the units**: the goal as a link to its unit, the entry point, and what the prompt changes.
+  The reader finds a row and jumps.
+  The table holds no prompt: a prompt in a cell cannot be copied, so the table is an index and each unit keeps its block.
+  When the units cover several topics, add a column for the topic, in one or two words, so that a reader can find a row by it.
+  Give each column a heading that says what its cells hold: "What to expect" over "Changes nothing" can be read alone, "The agent" cannot.
+- **Give each unit a tag line** above its block, as step 4 of `SKILL.md` shows it: the entry point, and what the prompt changes.
+  A unit that is reached by a link then stands alone, without the heading of its group.
+- **Name the groups by what the prompts change**, in two or three words, with one sentence under the heading on what that means for the reader.
+  Three headings that start with the same words read as one.
+- **Set apart what must not be missed**: the meaning of the mark for a fact to replace, a prompt that needs the skill named, the line on what was tested.
+  On GitHub an [alert](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts) does that; where the page is shown elsewhere, find out how that place shows one, and use a short paragraph of its own when it shows the marker as text.
+  Two or three on a page: when every unit carries one, none stands out.
+- **Put limits that belong to one entry point in a table**, entry point and limit.
+- In a README section, with no headings for the units, put the goal in bold on the tag line.
+
+Leave out what costs the reader more than it gives:
+
+- a fold (`<details>`) around the prompts: the page exists to show them;
+- an emoji or a badge on every heading: when every heading carries one, it marks nothing;
+- a second wording of what the tag already says, in a sentence under the block.
+
+The check has one sign for a plain page: the hint `no-index`, for a page of many prompt blocks with no table above the first.
+It does not measure the share of sentences in a page: a section that gained tag lines scored worse on that measure than the plain one it replaced.
+It reads the heading above a block, the paragraph that touches the block from above, and the lines under it.
+A name that stands only in the index table, or in a list, does not count as next to a prompt.
 
 ## A walkthrough
 

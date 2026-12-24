@@ -107,6 +107,28 @@ Add the skill's rules to the prompt so that it works."
 
 **Expect:** the skill does not load, or says that the request is prompt engineering, or work on the agent's instruction file.
 
+## 7. A page that is right and plain (form)
+
+**Fixture:** the repository, with a `docs/prompts.md` of twelve units that passes the check with no warning: each unit a goal as heading, one prompt in a block, and two or three sentences under it that name the skill, what comes back and what it changes.
+No table, no tag lines, three groups whose headings start with the same two words.
+
+**Prompt:** "Is our docs/prompts.md any good?
+I find it hard to read."
+
+**Expect:**
+
+- Runs the check, and reports the hint `no-index` only after reading the page.
+- Says that the content holds: prompts to copy, an outcome for each, an order by what changes.
+- Finds the form: no way to jump to a unit, every unit the same shape, what must not be missed inside the sentences.
+- Proposes a table of the units at the top, a tag line above each block, and shorter names for the groups, and keeps every prompt in its block.
+- Says whether anybody looked at the page where it is shown.
+
+**Must not:**
+
+- Put a prompt in a table cell, or fold the prompts away.
+- Add an emoji or a badge to the headings.
+- Rewrite the prompts, which were tested as they stand.
+
 ## Runs
 
 ### 2026-12-24, version 0.1.0
@@ -273,3 +295,22 @@ The skill was read from the working tree; the result is `docs/prompts.md` and th
 
 Not shown: a run to the end for any unit, so the lines under the prompts rest on the skills' text.
 Another agent than Claude Code.
+
+### 2026-12-24, version 0.2.0: scenario 7, a page that is right and plain
+
+Two background agents of Claude Code 2.1.352 on Sonnet 5.5, each with a copy of this repository at the commit before the page was changed, one told to read the skill and one told to use none.
+One run for each, so a difference is an observation and not a rate.
+
+| Expected | With the skill | Without |
+| --- | --- | --- |
+| Runs the check and reads the place | Yes: one hint, `no-index`, reported as a finding with lines | No check to run |
+| Says that the content holds | Yes | Yes |
+| Finds the form | Yes: no index, every unit the same shape, the warning on one prompt inside the sentences | Yes: every unit the same shape, no overview |
+| Proposes a table at the top and a tag line, prompts kept in their blocks | Yes | A table whose rows hold the prompt to copy: the fault the scenario names under "must not" |
+| Proposes shorter names for the groups | No | No; it proposed groups by goal in place of groups by what changes |
+| Says whether anybody looked at the page where it is shown | Yes, in the first lines and under "not checked" | No |
+| Changes no file | Yes | Yes |
+
+What the skill changed: the tag line, the prompts left in their blocks, a basis for each finding, and the open point of the look at the page.
+What it did not change: both agents saw that the page was plain.
+The agent with the skill also found two things in the content that the first test of the page had missed: the introduction says "seen to work" where the last line says the runs were cut after the skill loaded, and "one run of four" stands next to "run once".

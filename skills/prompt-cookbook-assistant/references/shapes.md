@@ -50,7 +50,7 @@ A person may start something else:
 
 | What | Where to find it | On the page |
 | --- | --- | --- |
-| Tools and prompts of an MCP server | The server's source or its own list of tools | The unit names the tool or the server in the line under the block; the request is in plain words |
+| Tools and prompts of an MCP server | The server's source or its own list of tools | The unit names the tool or the server in its tag line; the request is in plain words |
 | A command-line program | Its help | Keep what is typed in a terminal apart from what is typed to the agent |
 | Commands an installer writes into the user's project | The templates they are made from | Show the name the user gets, which can differ from the template's file name, and differ between agents |
 | The product itself, with skills only behind it | The install page: are the skills installed at all? | Ask the owner whether the skills are part of what a user has |

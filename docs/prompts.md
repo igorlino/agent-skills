@@ -1,132 +1,176 @@
 # What to say
 
 One request for each skill, to copy into your agent.
-The skills load by themselves when a request matches, so your own words work too; these are requests that were seen to work.
-Text in angle brackets, such as `<tool>`, stands for a fact of yours: replace it, brackets included.
-
+The skills load by themselves when a request matches, so your own words work too; each request here started its skill in a test.
 The [README](../README.md#install) says how to install the skills.
 
-## Requests that change nothing
+> [!NOTE]
+> Text in angle brackets, such as `<tool>`, stands for a fact of yours: replace it, brackets included.
+
+The last column says what happens when you send the request: the agent changes nothing, plans or asks before it acts, or writes files.
+
+| Area | You want to | Skill | What to expect |
+| --- | --- | --- | --- |
+| Markdown | [Find out why Markdown lint fails only in CI](#find-out-why-markdown-lint-fails-only-in-ci) | `rumdl` | [Changes nothing](#changes-nothing) |
+| Skills | [Decide whether something should be a skill](#decide-whether-something-should-be-a-skill) | `skill-assistant` | [Changes nothing](#changes-nothing) |
+| Dependencies | [Know whether a tool upgrade is safe to merge](#know-whether-a-tool-upgrade-is-safe-to-merge) | `upstream-release-assistant` | [Changes nothing](#changes-nothing) |
+| Git | [Find one of your repositories by name](#find-one-of-your-repositories-by-name) | `gik-cli` | [Changes nothing](#changes-nothing) |
+| Task runner | [See what commands a project has](#see-what-commands-a-project-has) | `justz-cli` | [Changes nothing](#changes-nothing) |
+| Web | [Get a page that blocks a plain fetch](#get-a-page-that-blocks-a-plain-fetch) | `camoufox-assistant` | [Plans or asks first](#plans-or-asks-first) |
+| Security | [Run something you do not trust](#run-something-you-do-not-trust) | `sandbox-assistant` | [Plans or asks first](#plans-or-asks-first) |
+| Documentation | [Tell people what to say to use your skills](#tell-people-what-to-say-to-use-your-skills) | `prompt-cookbook-assistant` | [Plans or asks first](#plans-or-asks-first) |
+| Markdown | [Add Markdown linting](#add-markdown-linting) | `rumdl` | [Writes files](#writes-files) |
+| Documentation | [Add a banner to the README](#add-a-banner-to-the-readme) | `readme-banner-authoring` | [Writes files](#writes-files) |
+| Task runner | [Make a justfile people can discover](#make-a-justfile-people-can-discover) | `justfile-authoring` | [Writes files](#writes-files) |
+| Secrets | [Use a 1Password secret in a recipe](#use-a-1password-secret-in-a-recipe) | `biometric-1password` | [Writes files](#writes-files) |
+
+## Changes nothing
+
+Safe to try first: the agent reads and answers.
 
 ### Find out why Markdown lint fails only in CI
+
+`rumdl` · changes nothing
 
 ```text
 rumdl passes on my machine but fails in CI. Find out why.
 ```
 
-Starts `rumdl`.
 The agent compares the two setups and reports the cause.
-In one run of four the agent answered without the skill; add "Use the rumdl skill." if that happens.
+
+> [!TIP]
+> In one run of four the agent answered without the skill.
+> Add "Use the rumdl skill." if that happens.
 
 ### Decide whether something should be a skill
+
+`skill-assistant` · changes nothing
 
 ```text
 Should this workflow be a skill, and what do public skills already cover? The workflow: <what you do, in a sentence>
 ```
 
-Starts `skill-assistant`.
 The answer is a verdict with its reasons: a skill, a script, or a part of a skill that exists.
 
 ### Know whether a tool upgrade is safe to merge
+
+`upstream-release-assistant` · changes nothing
 
 ```text
 Renovate wants to raise <tool> to <version>. Is it safe to merge?
 ```
 
-Starts `upstream-release-assistant`.
 The agent reads the release notes of the versions in between and checks what your repository relies on.
 
 ### Find one of your repositories by name
+
+`gik-cli`, from [igorlino/gik](https://github.com/igorlino/gik) · changes nothing
 
 ```text
 Where is my <name> repository?
 ```
 
-Starts `gik-cli`, from [igorlino/gik](https://github.com/igorlino/gik).
 The agent asks `gik` for the path.
 
 ### See what commands a project has
+
+`justz-cli`, from [igorlino/justz](https://github.com/igorlino/justz) · changes nothing
 
 ```text
 Show me this project's commands with justz.
 ```
 
-Starts `justz-cli`, from [igorlino/justz](https://github.com/igorlino/justz).
 The agent lists the commands and runs none of them.
 
-## Requests where the agent plans or asks first
+## Plans or asks first
+
+The agent finds out or asks before it acts.
 
 ### Get a page that blocks a plain fetch
+
+`camoufox-assistant` · plans or asks first
 
 ```text
 My fetch of <URL> returns 403. Get me the page.
 ```
 
-Starts `camoufox-assistant`.
 The agent first finds out why the fetch failed, and uses the browser only when that is the cause.
 
 ### Run something you do not trust
+
+`sandbox-assistant` · plans or asks first
 
 ```text
 I want to run a script I downloaded without it reaching my files or my network. How?
 ```
 
-Starts `sandbox-assistant`.
 The answer names one way to isolate the script on your machine, with the command, and says what it leaves open.
 
 ### Tell people what to say to use your skills
+
+`prompt-cookbook-assistant` · plans or asks first
 
 ```text
 Write the section of the README that shows what to say to use these skills.
 ```
 
-Starts `prompt-cookbook-assistant`.
 The agent lists the skills it finds, asks you a few questions, and shows a plan before it writes.
 
-## Requests that write files
+## Writes files
+
+Run these in a repository under version control, so that you can read the change.
 
 ### Add Markdown linting
+
+`rumdl` · writes files
 
 ```text
 Add Markdown linting with rumdl to this repository.
 ```
 
-Starts `rumdl`.
 The agent tries configurations on a copy and asks before a choice that rewrites many files.
 
 ### Add a banner to the README
+
+`readme-banner-authoring` · writes files
 
 ```text
 Add an animated banner to the top of the README.
 ```
 
-Starts `readme-banner-authoring`.
 The agent proposes what the banner shows, from a command of your project and its real output.
 
 ### Make a justfile people can discover
+
+`justfile-authoring`, from [igorlino/justz](https://github.com/igorlino/justz) · writes files
 
 ```text
 Set up a justfile for this repository.
 ```
 
-Starts `justfile-authoring`, from [igorlino/justz](https://github.com/igorlino/justz).
 The agent assesses the repository and asks one batch of questions before it writes.
 
 ### Use a 1Password secret in a recipe
+
+`biometric-1password`, and `justfile-authoring` as well when it is installed · writes files
 
 ```text
 This recipe needs a token from 1Password.
 ```
 
-Starts `biometric-1password`, and `justfile-authoring` as well when it is installed.
 The agent tells you before an approval prompt appears, and never prints the secret.
 
 ## Limits
 
-- No skill here pushes, deploys or merges for you.
-- `biometric-1password` works only on a desktop where the 1Password app runs; it is not for CI.
-- `camoufox-assistant` does not sign in to a site or send your data to one.
-- When a result looks wrong, say what you expected and ask which skill the agent used.
-  A claim in a skill that is wrong for your version of a tool is worth an [issue](https://github.com/igorlino/agent-skills/issues).
+| Skill | Limit |
+| --- | --- |
+| Every skill here | Does not push, deploy or merge for you |
+| `biometric-1password` | Works only on a desktop where the 1Password app runs; it is not for CI |
+| `camoufox-assistant` | Does not sign in to a site or send your data to one |
 
-Each request was run once on Claude Code 2.1.352 on 2026-12-24, as a load check: the run was cut after the skill started, so the lines on what the agent does come from the skill's own text.
+When a result looks wrong, say what you expected and ask which skill the agent used.
+A claim in a skill that is wrong for your version of a tool is worth an [issue](https://github.com/igorlino/agent-skills/issues).
+
+> [!NOTE]
+> The twelve requests were run fifteen times in all on Claude Code 2.1.352 on 2026-12-24, and each started its skill at least once.
+> These were load checks: a run was cut after the skill started, so the lines on what the agent does come from the skill's own text.

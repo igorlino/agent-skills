@@ -81,6 +81,7 @@ FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})(.*)$")
 LONG_PROMPT = 60      # words in one prompt block
 LONG_PARAGRAPH = 80   # words in one paragraph
 LONG_PAGE = 2500      # words in the page or section
+INDEX_FROM = 8        # prompt blocks from which a page wants a table of its units at the top
 KINDS = (("skill", "skill(s)"), ("command", "command(s)"), ("prompt-file", "prompt file(s)"), ("agent", "agent(s)"))
 
 
@@ -328,6 +329,7 @@ def measure(text, first_line=1):
     fences, in_f, lang, buf, mark, f_start = [], False, "", [], "", 0
     paras, para, p_start = [], [], 0
     headings, tables, structured, inline, quotes, prev_table, prev_quote = [], 0, 0, [], [], False, False
+    first_table = 0
     outside = []
 
     def flush():
@@ -372,6 +374,7 @@ def measure(text, first_line=1):
             continue
         if s.startswith("|"):
             tables += 0 if prev_table else 1
+            first_table = first_table or no
             prev_table = True
             structured += len(s.split())
             continue
@@ -393,23 +396,42 @@ def measure(text, first_line=1):
         if f["kind"] in ("prompt", "slash"):
             f["words"] = len(f["body"].split())
             prompts.append(f)
-    # What stands around each prompt block: the heading above it, and the text below it up to
-    # the next heading or block. A block with no sentence below it has no line of outcome.
+    # What stands around each prompt block: the heading above it, the paragraph that touches it
+    # from above, and the text below it up to the next heading or block. A table or a list is
+    # not such a paragraph: it lists names. A block with no sentence below it has no line of outcome.
     bare, several, near, quoted = [], [], [], []
     for f in prompts:
-        after = []
+        after, last, gap, at_block = [], [], False, False
         for ln in lines[f["end"] - first_line + 1:]:
             s = ln.strip()
             if re.match(r"^(#{1,6}\s|---+$)", s) or FENCE_RE.match(ln):
+                at_block = bool(FENCE_RE.match(ln))
                 break
-            if s and not is_label(s):
+            if not s:
+                gap = True
+            elif not is_label(s):
+                last = [] if gap else last
+                gap = False
                 after.append(s)
+                last.append(s)
             if len(after) >= 8:
                 break
-        if not after:
+        # The paragraph that touches the next block and is no sentence is that block's tag line,
+        # not what comes back from this one.
+        tag = at_block and last and not last[0].startswith(("|", ">")) \
+            and not re.sub(r"[*_`)\]]+$", "", last[-1]).endswith((".", "!", "?"))
+        if len(after) == (len(last) if tag else 0):
             bare.append(f["line"])
         above = [t for no, _, t in headings if no < f["line"]]
-        near.append("\n".join([above[-1] if above else "", f["body"]] + after))
+        before = []
+        for ln in reversed(lines[:f["line"] - first_line]):
+            s = ln.strip()
+            if not s and not before:
+                continue
+            if not s or s.startswith("|") or re.match(r"^(#{1,6}\s|---+$|[-*+]\s|\d+[.)]\s)", s) or FENCE_RE.match(ln) or len(before) >= 3:
+                break
+            before.append(s)
+        near.append("\n".join([above[-1] if above else ""] + before[::-1] + [f["body"]] + after))
         quoted_lines = sum(1 for ln in f["body"].splitlines() if re.match(r"^\s*[\"“].{8,}[\"”]\s*$", ln))
         if quoted_lines:
             quoted.append(f["line"])
@@ -436,6 +458,7 @@ def measure(text, first_line=1):
         "headings": len(headings),
         "h2": [re.sub(r"[`*_]", "", t)[:46] for _, lv, t in headings if lv == 2][:16],
         "tables": tables,
+        "first_table": first_table,
         "fences": kinds,
         "prompt_blocks": [{"line": f["line"], "kind": f["kind"], "words": f["words"],
                            "text": " ".join(f["body"].split())[:170]} for f in prompts],
@@ -606,6 +629,9 @@ def check(page, root, heading, scopes=None, leave_out=(), with_agents=False):
     if m["blocks_without_outcome"]:
         hint.append(("no-outcome", f"{len(m['blocks_without_outcome'])} of {len(blocks)} prompt block(s) have no sentence below them, "
                                    f"so nothing says what comes back: lines {lines_of(m['blocks_without_outcome'])}"))
+    if len(blocks) >= INDEX_FROM and not 0 < m["first_table"] < blocks[0]["line"]:
+        hint.append(("no-index", f"{len(blocks)} prompt blocks and no table above the first one: if the page is a menu, "
+                                 "a reader has to scroll through all of it to find one unit"))
     long_p = [b["line"] for b in blocks if b["words"] > LONG_PROMPT]
     if long_p:
         hint.append(("long-prompt", f"prompt block(s) over {LONG_PROMPT} words; see whether one repeats rules the skill already holds, "
@@ -655,8 +681,8 @@ def print_check(r):
             print(f"{level:<8} {code:<19} {msg}")
     print(f"\n{len(r['warnings'])} warning(s), {len(r['hints'])} hint(s)")
     print("A warning is a fact that usually needs a change. A hint is a place to read and judge, not a finding.")
-    print("Not checked: whether a prompt starts its skill, and whatever a person can start that is not a file "
-          "(MCP tools, a command-line program, generated commands).")
+    print("Not checked: whether a prompt starts its skill, how the page looks where it is shown, and whatever a person "
+          "can start that is not a file (MCP tools, a command-line program, generated commands).")
 
 
 def cmd_inventory(root, scopes, as_json):

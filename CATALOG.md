@@ -342,12 +342,13 @@ The whole survey is in [docs/sandbox-survey.md](docs/sandbox-survey.md).
 **What it teaches:**
 
 - The form follows the reader: a section in the README for few skills, a menu for many, a walkthrough when the work has an order, a cheat sheet for daily commands.
-- One unit, repeated: a goal as heading, one prompt in a block to copy, and lines that say which skill starts, what comes back and what it changes.
+- One unit, repeated: a goal as heading, a tag line with the skill that starts and what the prompt changes, one prompt in a block to copy, and a line on what comes back.
+- A page that can be scanned: a table of the units at the top, groups named by what the prompts change, and what must not be missed set apart.
 - What belongs in a prompt: the reader's facts, not the rules the skill already holds.
 - The order: a first prompt that changes nothing, then by goal, and inside a goal by what a prompt may change.
 - A prompt is tested in a fresh session or it is a guess, and the page names the agent, the version and the date.
 - When a plain prompt does not start its skill: repair the prompt or report the skill, and do not pad the prompt with rules.
-- How to judge a page, your own or somebody else's: eleven questions with evidence, a report of at most five findings, no number.
+- How to judge a page, your own or somebody else's: twelve questions with evidence, a report of at most five findings, no number.
 - What to ask the owner, and when: the questions no file answers, each with the sign in the repository that makes it worth asking, an answer proposed with it, in rounds.
 - What each claim rests on: tested, read or inferred, in place of a number for confidence.
 - A repository that is a trap: a prompt on a page is run by the people who trust the page, so one that fetches a text to follow, asks for a secret or switches a safeguard off is reported and not carried over.
