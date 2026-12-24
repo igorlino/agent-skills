@@ -21,7 +21,7 @@ metadata:
   author: igorlino
   domain: web
   internal: "true"
-  version: "0.1.1"
+  version: "0.1.2"
   tested-with: "camoufox-mcp-server 2.7.3 (browser 152.0.4-beta.28), Docker Desktop 29.9.3 on WSL2, Docker 29.10.1 on macOS 27.2.1 (Apple M5), Docker Sandboxes sbx 0.55.0, curl 8"
 ---
 
@@ -180,7 +180,7 @@ Details and the session steps are in [references/browsing.md](references/browsin
 
 | Command | Does |
 | --- | --- |
-| `pull` | Downloads the pinned server image (about 950 MB) and builds a small firewall image. Ask first |
+| `pull` | Downloads the pinned server image (about 950 MB) and builds a small firewall image. Ask first; with nobody to answer, do not download |
 | `check` | Proves it: a private address is blocked, the metadata address is blocked, the internet works |
 | `mcp-config` | Prints the MCP server entry to add to the agent |
 | `run` | The MCP command itself; the agent starts it, not you |
@@ -201,6 +201,7 @@ Why each part is there, and the stronger levels (the agent itself in a Dev Conta
 - It does not teach `camoufox-cli`, the `camofox-browser` server (a different product with a similar name) or the Python and TypeScript libraries.
 - It does not judge whether a site's terms allow automated access.
   Ask the person when that is in doubt; a site that says no in its terms is a reason to stop.
+  When nobody can answer, doubt is a no.
 
 ## References
 

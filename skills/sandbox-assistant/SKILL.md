@@ -17,7 +17,7 @@ compatibility: >
 metadata:
   author: igorlino
   domain: security
-  version: "0.1.2"
+  version: "0.1.3"
   tested-with: "Claude Code 2.1.352, Codex CLI 0.180.0, Antigravity CLI 1.6.2, GitHub Copilot CLI 1.0.129, bubblewrap 0.11.1, Docker 29.10.2, Docker Sandboxes 0.57.0, on Linux under WSL2"
   tags: "sandbox, isolation, security, agents, bubblewrap, docker, microvm, permissions"
 ---
@@ -103,6 +103,7 @@ Treat each new release of an agent or a sandbox tool as a reason to run the prob
 - Read the release notes for two kinds of change: a default that got looser, and a new way in or out, such as a new tool, a new mount option or a new network mode.
 
 The `upstream-release-assistant` skill, when it is installed, has the method for the rest: how to get told about a release, and how to test what a project states about a tool before the new version is merged.
+When it is not installed, that method is not part of this skill: say so, and stop at the sandbox.
 
 ## Permission prompts off
 

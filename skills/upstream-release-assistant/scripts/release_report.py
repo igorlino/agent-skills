@@ -136,8 +136,13 @@ def workarounds(dep, commit):
     return [":".join(line.split(":", 3)[1:3]) for line in lines]
 
 
+# Control characters and invisible ones: a quote must show a reader all that an agent reads in it.
+UNSEEN_RE = re.compile("[\x00-\x08\x0b-\x1f\x7f\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff\U000E0000-\U000E007F]")
+
+
 def fence(lines, most=40, width=300):
-    """A code block no line can close."""
+    """A code block no line can close, without characters that cannot be seen."""
+    lines = [UNSEEN_RE.sub("", line) for line in lines]
     shown = [line if len(line) <= width else line[:width] + " [cut]" for line in lines[:most]]
     if len(lines) > most:
         shown.append("[%d more lines]" % (len(lines) - most))

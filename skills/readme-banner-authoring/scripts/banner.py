@@ -20,7 +20,7 @@ The spec is JSON (see assets/spec.example.json):
     tagline     one short line under the title, under 40 characters
     label       the accessible name: say what the terminal shows
     window      the terminal's title bar text
-    transcript  a text file, relative to the spec: real output, abridged
+    transcript  a text file in the spec's directory or below it: real output, abridged
                 (optional with "motion": false, for a banner with no terminal).
                 A line starting "$ " is a command and is typed; a blank line is
                 a short gap; a line of box-drawing dashes is drawn as a rule.
@@ -112,7 +112,11 @@ def main(spec_path, out_path):
     styles = [(re.compile(s["match"]), C[s["color"]]) for s in spec.get("styles", [])]
     lines, digest = [], ""
     if spec.get("transcript"):
-        tpath = os.path.join(os.path.dirname(os.path.abspath(spec_path)), spec["transcript"])
+        base = os.path.dirname(os.path.abspath(spec_path))
+        tpath = os.path.abspath(os.path.join(base, spec["transcript"]))
+        # A spec from somebody else must not make the banner show a file from elsewhere on the machine.
+        if os.path.commonpath([base, tpath]) != base:
+            die("the transcript must lie in the directory of the spec, or below it")
         raw = open(tpath, "rb").read()
         digest = hashlib.sha256(raw).hexdigest()
         lines = raw.decode("utf-8").rstrip("\n").split("\n")

@@ -114,6 +114,11 @@ case "${FAKE_CASE:-}" in
             echo '<p>New here? Create an account in two minutes and follow every order from the day you place it to the day it arrives.</p></body></html>'
         } >"$body"
         printf '200 ' ;;
+    unseen)
+        printf 'HTTP/2 200\r\nserver: ng\033[31minx\r\n\r\n' >"$head"
+        # An escape sequence, a zero-width space, and "hi" in the Unicode tag block.
+        printf '<html><head><title>Sh\033[31mop</title></head><body><p>A page with enough words to be read as content by a person, and a price of 39 EUR. zero\342\200\213width \363\240\201\250\363\240\201\251 end of text.</p></body></html>\n' >"$body"
+        printf '200 ' ;;
     tiny)
         printf 'HTTP/2 200\r\n\r\n' >"$head"
         echo '<html><head><title>Hello</title></head><body><h1>Hello</h1><p>A short page.</p></body></html>' >"$body"
@@ -482,6 +487,11 @@ check "72. without --text no page text is printed, and ok names --text" "$r" "$o
 out="$(dx loginform https://shop.example/login)"
 has "$out" "body: a password field" && has "$out" "signing in is the person's act" || r=1
 check "73. a sign-in form is named, with whose act it is" "$r" "$out"
+
+out="$(dx unseen --text https://shop.example/item)"
+has "$out" "zerowidth" && has "$out" "39 EUR" && has "$out" "title: Sh[31mop" || r=1
+if LC_ALL=C grep -q "$(printf '\033')\|$(printf '\342\200\213')\|$(printf '\363\240')" <<<"$out"; then r=1; fi
+check "74. no control and no invisible character of a page is printed" "$r" "$out"
 
 echo
 echo "$pass passed, $fail failed"
