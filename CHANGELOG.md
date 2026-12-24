@@ -6,6 +6,18 @@ A heading names the skill and that version: `## <skill> v<version> - YYYY-MM-DD`
 
 Entries are sorted by date, newest first.
 
+## rumdl v1.2.0 - 2026-12-24
+
+### Added
+
+- A section in `references/pitfalls.md` on a repository that is not yours: before rumdl 0.4.4 the repository being checked could make rumdl delete and overwrite files outside it ([GHSA-295v-wm9h-qg3w](https://github.com/rvben/rumdl/security/advisories/GHSA-295v-wm9h-qg3w)).
+  The skill asks for 0.4.4 or newer, and says what to pass to an older one.
+
+### Changed
+
+- Tested with rumdl 0.4.4.
+  The versions in `references/ci-and-hooks.md` are 0.4.4, and its upgrade table says what the release changes for a project that keeps its cache outside itself.
+
 ## prompt-cookbook-assistant v0.1.1 - 2026-12-24
 
 ### Fixed

@@ -40,7 +40,7 @@ The list of flavors, and the rules each one changes, is in rumdl's `docs/flavors
 These rules are off by default because they enforce a choice that not every project makes.
 Turn one on with `extend-enable` only when its condition holds.
 Do not use `enable` for this: it replaces the default set, so every rule you do not list stops running.
-The list below is for rumdl 0.4.3; run `rumdl rule` and read `rules.md#opt-in-rules` for the installed version.
+The list below is for rumdl 0.4.4; run `rumdl rule` and read `rules.md#opt-in-rules` for the installed version.
 
 | Rule | What it enforces | Enable when |
 | --- | --- | --- |

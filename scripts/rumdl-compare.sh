@@ -252,6 +252,8 @@ probe "An exclude pattern that ends in a slash matches no file (0.4.3)" 'MD024' 
 setup='mkdir -p gen && printf "# T\n\n## Same\n\n## Same\n" >gen/a.md'
 probe "An exclude pattern that ends in a slash matches a directory" '1 by exclude patterns' \
     $'[global]\nexclude = ["gen/"]' $'# T\n' check $nc gen/a.md
+probe "A cache-dir of the project that lies outside it is not used (0.4.4)" 'cache-dir. is outside the project' \
+    $'[global]\ncache-dir = "../outside"' $'# T\n' check doc.md
 probe "rumdl check --statistics counts per rule" '^MD024 +1 ' \
     "" $'# T\n\n## Same\n\n## Same\n' check $nc --statistics doc.md
 probe "rumdl import --dry-run prints a config" '^line-length = 100$' "" '{ "MD013": { "line_length": 100 } }' \

@@ -41,9 +41,9 @@ Pin it to a commit, and pin the rumdl version, so a new release cannot fail an u
 When the task runner runs the check, install only:
 
 ```yaml
-- uses: rvben/rumdl@<commit sha> # v0.4.3
+- uses: rvben/rumdl@<commit sha> # v0.4.4
   with:
-    version: 0.4.3
+    version: 0.4.4
     install-only: true
 - run: just ci
 ```
@@ -51,9 +51,9 @@ When the task runner runs the check, install only:
 When CI runs rumdl on its own, let the action run the check and annotate the pull request:
 
 ```yaml
-- uses: rvben/rumdl@<commit sha> # v0.4.3
+- uses: rvben/rumdl@<commit sha> # v0.4.4
   with:
-    version: 0.4.3
+    version: 0.4.4
     report-type: annotations
 ```
 
@@ -62,7 +62,7 @@ Read `usage/ci-cd.md` in the rumdl repository for every input of the action.
 
 ## Other CI systems
 
-Install rumdl with a package manager the runner already has (`pip install rumdl==0.4.3`, `cargo install rumdl --version 0.4.3`, `npm install -g rumdl@0.4.3`), then run `rumdl check .`.
+Install rumdl with a package manager the runner already has (`pip install rumdl==0.4.4`, `cargo install rumdl --version 0.4.4`, `npm install -g rumdl@0.4.3`), then run `rumdl check .`.
 `--output-format` selects a report format the CI system understands; `rumdl check --help` lists them for the installed version.
 
 Add `--deny-config-warnings` in CI: a typo in `.rumdl.toml` then fails the build (exit 2) instead of being ignored with a warning.
@@ -79,7 +79,7 @@ rumdl publishes hooks in `https://github.com/rvben/rumdl-pre-commit`:
 ```yaml
 repos:
   - repo: https://github.com/rvben/rumdl-pre-commit
-    rev: v0.4.3
+    rev: v0.4.4
     hooks:
       - id: rumdl        # lint only
 ```
@@ -107,3 +107,9 @@ What an upgrade from 0.3.5 to 0.4.3 brought, as an example:
 | `mkdocs.yml` selects the `mkdocs` flavor (0.4.0) | With no `flavor` in the config, lists under `docs/` are checked for 4 spaces of indent, and `rumdl fmt` re-indents them |
 | An `exclude` pattern ending in a slash matches directories only (0.4.3) | A file that such a pattern excluded by name is linted again |
 | New opt-in rules: MD097 to MD100, and MD102 | Nothing until the config enables one |
+
+And from 0.4.3 to 0.4.4, a security release:
+
+| Change | Effect on a repository |
+| --- | --- |
+| A `cache-dir` of the project that lies outside it is not used (0.4.4) | A config warning on every run; with `--deny-config-warnings`, `rumdl check` exits 2. Name the place with `--cache-dir` or `RUMDL_CACHE_DIR` |

@@ -1,11 +1,12 @@
 # rumdl: pitfalls
 
 Auto-fixes that change meaning or the rendered page, and results that surprise.
-Each one was reproduced on rumdl 0.3.5, and again on 0.4.3.
+Each one was reproduced on rumdl 0.3.5, and again on 0.4.3 and 0.4.4.
 Re-check on a newer version before you rely on it: a fixed bug is good news, and the advice to read the diff still holds.
 
 ## Contents
 
+- [A repository that is not yours](#a-repository-that-is-not-yours)
 - [MD063 heading case](#md063-heading-case)
 - [MD038 spaces in code spans](#md038-spaces-in-code-spans)
 - [MD084 misses a character inside a word](#md084-misses-a-character-inside-a-word)
@@ -15,6 +16,21 @@ Re-check on a newer version before you rely on it: a fixed bug is good news, and
 - [`--enable all` uses default options](#--enable-all-uses-default-options)
 - [`rumdl fmt` exits 0](#rumdl-fmt-exits-0)
 - [Your run is not CI's run](#your-run-is-not-cis-run)
+
+## A repository that is not yours
+
+Before 0.4.4, the repository that rumdl checks could choose where rumdl keeps its cache, and rumdl deleted and overwrote files there ([GHSA-295v-wm9h-qg3w](https://github.com/rvben/rumdl/security/advisories/GHSA-295v-wm9h-qg3w)).
+Reproduced on 0.4.3: with `cache-dir = "../other"` in the project's config, one `rumdl check .` removed a directory named `2025-tax` from `../other`.
+The advisory names a second way, symlinks stored in the repository, which needs no config; that one was not reproduced here.
+
+| Installed | Do |
+| --- | --- |
+| 0.4.4 or newer | Nothing more. A `cache-dir` of the project that lies outside it gives a config warning and is not used |
+| Older, and it can be upgraded | Upgrade before you run rumdl on a clone, a fork or a contribution of somebody else |
+| Older, and it cannot | Pass `--no-cache` to every `check` and `fmt` there, in hooks and CI too, and do not run `rumdl clean`. `--isolated` is not enough, the advisory says, because the symlinks need no config |
+
+A project that keeps its cache outside itself on purpose now gets that warning, and `rumdl check --deny-config-warnings` then exits 2.
+Name the place with `--cache-dir` or `RUMDL_CACHE_DIR`, which rumdl still accepts.
 
 ## MD063 heading case
 
@@ -100,7 +116,7 @@ Read the leftovers after a fix on a scratch copy.
 ## `--enable all` uses default options
 
 `--enable all` turns on every opt-in rule with its default options, which are rarely the ones you would choose.
-Examples on 0.4.3: MD013 at 80 columns including headings, and MD063 in title case.
+Examples on 0.4.4: MD013 at 80 columns including headings, and MD063 in title case.
 Expect hundreds of findings that disappear once the policy is chosen.
 Use it to see what could fire, never as the config.
 
