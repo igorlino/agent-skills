@@ -6,12 +6,12 @@ description: >
   markdownlint, wiring rumdl into CI or a task runner, or reviewing what `rumdl fmt` changed. Do not
   use for writing a document's prose, or for a repository that standardizes on another Markdown
   tool unless the task is moving to rumdl.
-compatibility: Requires the rumdl CLI (tested with 0.4.3) and git.
+compatibility: Requires the rumdl CLI (tested with 0.4.4) and git.
 metadata:
   author: igorlino
   domain: markdown-linting
-  version: "1.1.1"
-  tested-with: "rumdl 0.4.3"
+  version: "1.2.0"
+  tested-with: "rumdl 0.4.4"
   tags: "markdown, lint, rumdl, documentation, ci"
 ---
 
@@ -25,6 +25,7 @@ rumdl's own docs and CLI are the facts layer: read them, do not recall them.
 ## Requirements
 
 - rumdl on the `PATH`; the install methods are in rumdl's `docs/getting-started/installation.md`.
+  Use 0.4.4 or newer: an older rumdl can delete files outside a repository that it checks, as [references/pitfalls.md](references/pitfalls.md#a-repository-that-is-not-yours) says.
 - git, for the scratch copy, the commits and the word diff.
 - Permission to edit the repository's Markdown, config, CI and task runner: ask first if the task did not say so.
   When nobody can answer, change nothing in the repository and report the config you would add.

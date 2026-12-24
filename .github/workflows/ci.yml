@@ -28,10 +28,10 @@ jobs:
         with:
           fetch-depth: 0 # release-check needs the base commit
       - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
-      - uses: rvben/rumdl@205caedb219a954402c061503bf9402bf0d90d8b # v0.4.3
+      - uses: rvben/rumdl@fd5cb6dbca46cf91637c55567dbda6bfcdc20b06 # v0.4.4
         with:
           # renovate: datasource=github-releases depName=rvben/rumdl extractVersion=^v(?<version>.+)$
-          version: 0.4.3
+          version: 0.4.4
           install-only: true
       - name: Install justz
         run: |

@@ -34,6 +34,44 @@ Act at once on a release flagged `security`, `breaking` or `broken`; take the ot
 The comparison runs on one system.
 It does not cover the language server, the editor extensions, or any flavor but `standard`, `gfm` and the MkDocs detection.
 
+## 0.4.4, from 0.4.3
+
+Checked on 2026-12-24, on Linux x86_64, with the release binaries of 0.4.3 and 0.4.4.
+A security release: [GHSA-295v-wm9h-qg3w](https://github.com/rvben/rumdl/security/advisories/GHSA-295v-wm9h-qg3w), rated high, for 0.0.164 to 0.4.3.
+
+`just rumdl-compare 0.4.3 0.4.4`: 60 cases, 2 differ, 0 claims broken.
+
+### What still holds
+
+Every pitfall of the skill is the same on both versions.
+The release notes list three fixes to MD063; the two cases the skill warns about, numbered headings and product names, are not among them and still fail.
+`rumdl rule` and `rumdl config --defaults` print the same on both: no new rule, no new option.
+
+### What changed
+
+| Change | Since | What the skill does |
+| --- | --- | --- |
+| The repository that rumdl checks could place the cache outside itself, by a `cache-dir` in its config or by symlinks, and rumdl deleted and overwrote files there | Fixed in 0.4.4 | Asks for 0.4.4 or newer in its requirements, and has a new section in `pitfalls.md` on a repository that is not yours: upgrade, or `--no-cache` and no `rumdl clean` |
+| A `cache-dir` of the project that lies outside it gives a config warning and is not used; with `--deny-config-warnings`, `rumdl check` exits 2 | 0.4.4 | Says so in that section and in the upgrade table of `ci-and-hooks.md`, with the way out: `--cache-dir` or `RUMDL_CACHE_DIR` |
+| `rumdl explain` no longer prints a category line and a closing sentence | 0.4.4 | Nothing: the skill relies on the rule's name and its page, which are still printed |
+| Fixes to auto-fixes the skill does not name: MD054, MD060, MD020, and MD013 with CJK text, parentheticals and shortcodes | 0.4.4 | Nothing |
+
+### Reproduced
+
+With `cache-dir = "../victim"` in a project's `.rumdl.toml`, one `rumdl check .` of 0.4.3 removed the directory `2025-tax` from `../victim` and wrote its cache files there; a directory named `notes` stayed.
+The same run of 0.4.4 printed the warning and touched nothing.
+The second way of the advisory, symlinks stored in the repository, was not reproduced.
+
+### This repository
+
+The pin in `.github/workflows/ci.yml` is 0.4.4, raised with this entry and not after the three days that `renovate.json` waits: the release is a security fix.
+`rumdl check .` of 0.4.4 finds nothing in the 71 files.
+`scripts/rumdl-compare.sh` has one new case, for the warning.
+
+### Not done
+
+The symlink path of the advisory, `rumdl clean`, and any system but Linux x86_64.
+
 ## 0.4.3, from 0.3.5
 
 Checked on 2026-12-23, on Linux x86_64, with the release binaries of 0.3.5 and 0.4.3.
