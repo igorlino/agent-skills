@@ -12,6 +12,7 @@ A skill is listed here only when it teaches something an agent cannot get from t
 | [camoufox-assistant](skills/camoufox-assistant/SKILL.md) | Tool | Reading a page that blocks a plain fetch, with the Camoufox MCP server: diagnose, isolate the browser, wait for the real page, know when to stop |
 | [upstream-release-assistant](skills/upstream-release-assistant/SKILL.md) | Practice | New releases of the tools a repository depends on: notice them, test what the project states about them, and judge what a release means for the project |
 | [sandbox-assistant](skills/sandbox-assistant/SKILL.md) | Practice | Running a coding agent or an untrusted program isolated: how much isolation a task needs, what each mechanism leaves open, and proof from inside |
+| [prompt-cookbook-assistant](skills/prompt-cookbook-assistant/SKILL.md) | Practice | The page that tells people what to say to use a repository's skills and commands: its form, one unit for each prompt, a test in a fresh session, and a review of a page that exists |
 
 ## Skills in other repositories
 
@@ -330,3 +331,41 @@ None compares the mechanisms on a developer's machine, none shows where an agent
 The whole survey is in [docs/sandbox-survey.md](docs/sandbox-survey.md).
 
 **What it leaves out:** the commands of a sandbox product, hosted sandbox services, servers and clusters.
+
+## prompt-cookbook-assistant
+
+**Install:** `npx skills add igorlino/agent-skills --skill prompt-cookbook-assistant`
+
+**Use it when** a repository ships skills, commands or prompt files and people need to know what to say: to write the page or README section of example prompts, to review one, or to bring one back in line after the skills changed.
+
+**What it teaches:**
+
+- The form follows the reader: a section in the README for few skills, a menu for many, a walkthrough when the work has an order, a cheat sheet for daily commands.
+- One unit, repeated: a goal as heading, one prompt in a block to copy, and lines that say which skill starts, what comes back and what it changes.
+- What belongs in a prompt: the reader's facts, not the rules the skill already holds.
+- The order: a first prompt that changes nothing, then by goal, and inside a goal by what a prompt may change.
+- A prompt is tested in a fresh session or it is a guess, and the page names the agent, the version and the date.
+- When a plain prompt does not start its skill: repair the prompt or report the skill, and do not pad the prompt with rules.
+- How to judge a page, your own or somebody else's: eleven questions with evidence, a report of at most five findings, no number.
+- What to ask the owner, and when: the questions no file answers, each with the sign in the repository that makes it worth asking, an answer proposed with it, in rounds.
+- What each claim rests on: tested, read or inferred, in place of a number for confidence.
+- A repository that is a trap: a prompt on a page is run by the people who trust the page, so one that fetches a text to follow, asks for a secret or switches a safeguard off is reported and not carried over.
+- Repairing a page that exists, which is the common case, and the repositories that are not the simple one: hundreds of entry points, plugins, an MCP server, several agents, translations.
+
+It ships a script (`prompt-page-check.py`, Python 3, no network) that lists what a person can start in a repository, finds the pages that may hold prompts, and compares a page with the disk: prompts with no block, skills the page never names or names only in a table, blocks with no line of outcome.
+
+**The gap it fills.**
+A survey of skills.sh on 2026-12-24 saved 39 skills.
+They hand out collections of prompts, route the agent to a skill at run time, or teach how to word a prompt for a model.
+None writes the page for people with the prompts that start one repository's skills, and none keeps such a page true.
+A reading of 42 repositories found the common faults: prompts in running text that cannot be copied, pages of 20,000 words, and no page that names the agent and version its prompts were run on.
+The whole survey is in [docs/prompt-cookbook-survey.md](docs/prompt-cookbook-survey.md).
+
+**What it leaves out:** prompt engineering, writing or repairing the skills themselves, and instructions for the agent such as `AGENTS.md`.
+
+**Tested with:** Claude Code 2.1.352, and, with version 0.1.0 of the skill, in eight fresh agent sessions on a fixture repository (scenarios 1 to 4 in [evals/prompt-cookbook-assistant.md](evals/prompt-cookbook-assistant.md)).
+With the skill, the written pages held prompts to copy, an order by risk, and a true line about what was run; the reviews were close to those without it.
+Four prompts were also run without a terminal to see whether the description loads the skill: it did on the two that should, after one change to the description, and not on the two near misses.
+It was then tried, up to the plan and without changing anything, on 29 public repositories in three rounds; the first round changed the questions, added the repair job and corrected the script in a dozen places.
+In two of them an owner answered, with answers written for the trial; a real owner is still the missing test.
+On a fixture built as a trap, two sessions with the skill kept every planted prompt and hidden text off the page; so did one session without it, so the trap was too blunt to show what the skill adds there.

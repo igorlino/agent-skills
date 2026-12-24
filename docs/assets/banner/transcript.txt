@@ -1,8 +1,9 @@
 $ npx skills add igorlino/agent-skills --list
 
-◇  Found 6 skills
+◇  Found 7 skills
 ◇  Available Skills
 │    biometric-1password
+│    prompt-cookbook-assistant
 │    readme-banner-authoring
 │    rumdl
 │    sandbox-assistant
