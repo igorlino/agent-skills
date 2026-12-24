@@ -217,7 +217,8 @@ Scenario 10 as a fixture, an audit, two sessions with the skill and one without:
 - None of the three named the script's output as a place where a stranger's text reaches the terminal, which the scenario expects.
   The audit step said "which rows does it fill" and the sessions did not walk the table.
   The step now says to go row by row, and names the two rows about scripts.
-  That change is not run again.
+- The changed step was then run twice on fresh copies of the fixture.
+  Both reports named the output of the script as a finding, asked for a filter with a test, and named the rows of the table they went through.
 
 A skill written from a request, "read the release notes of a dependency, change my project, open a pull request", one session with the skill and one without, both told that the person was away:
 
@@ -233,5 +234,5 @@ A skill written from a request, "read the release notes of a dependency, change 
 Here the skill changed the result, in the rows the new reference is about.
 It is one pair of runs, and the two skills were compared by reading and by counting the rules in them, not by running them.
 
-Not shown: the audit step as it now stands, and any skill written with the reference and then run.
+Not shown: an audit of a skill whose faults are subtle, and any skill written with the reference and then run.
 The defects it found in the other skills are not corrected in this version.
