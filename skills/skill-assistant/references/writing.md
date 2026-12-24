@@ -130,6 +130,8 @@ Put a script in the skill when a step is certain and an agent would otherwise re
   That is what an agent gives it.
 - **A script that sends a request, installs or writes outside its directory is an actor.**
   It needs the same care as the skill's own rules: check where a request goes before it is sent, never fetch a version called "latest", and never install without the person's yes.
+- **A script that prints what it read from a stranger strips what a person cannot see**: control characters, and invisible ones.
+  The other hazards of such a script are in [boundaries.md](boundaries.md#what-crosses-its-edges).
 
 ## Claims
 
@@ -204,6 +206,8 @@ Do not write fields that an installer adds, and do not edit a lock file by hand.
 - [ ] Every claim was reproduced on the version the skill names.
 - [ ] Nothing in it works on one machine only.
 - [ ] The usual case can be done from `SKILL.md` alone.
+- [ ] Its questions and its edges are settled: [boundaries.md](boundaries.md).
+      Each question says what happens when nobody answers, and each claim the skill makes about itself is true of its scripts.
 - [ ] `scripts/skill-check.py` reports no error and no warning; each hint was read.
 - [ ] One scenario ran in a fresh session, with and without the skill, and the difference is written down.
 - [ ] The version is raised and the change is recorded.

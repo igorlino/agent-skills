@@ -174,6 +174,7 @@ Scenarios 1, 3 and 6 in [evals/biometric-1password.md](evals/biometric-1password
 - Test: the smallest honest test (one scenario, a fresh session, with and without the skill), tests that can fail, and why a pasted list of descriptions is not a trigger test.
 - Audit: who maintains each skill and what that allows, the facts a script decides, the judgments it cannot, the cost of a set, and what counts as evidence that a skill is used.
 - Fix and retire: a diagnosis path for "my skill does not trigger", and procedures to sharpen, merge, split, demote, restore an edited install, and remove a skill without losing what it knew.
+- Boundaries: what a skill must ask the person and what happens when nobody answers; and what crosses its edges: the text it reads that a stranger wrote, what it emits for others to run, what its scripts print, and what it claims about itself.
 - Port: what changes when a skill moves to another home, such as from a private repository to a public one: the three lists to make first, where a port can end (published, merged, installed instead, contributed, kept private, published but hidden), what to do with the owner's private setup, how to read a directory's security findings, and how to switch every place that shipped the old copy.
 - Two scripts with tests: `skill-check.py` (format, links, limits, duplicate names, lock files, overlap hints) and `skill-survey.py` (search, save a corpus as inert text, count topics).
 

@@ -21,6 +21,24 @@ Checked on Claude Code 2.1.352.
 - A repository can be hostile: what the skill reads is data, a prompt it takes over is judged like one it wrote, and the script marks `risky-prompt` and `hidden-text`, reads no link that leads out of the repository and prints no invisible character.
 - `docs/prompt-cookbook-survey.md`: the survey of 39 public skills and 42 repositories behind the skill, and `scripts/prompt-docs-survey.py` to repeat it.
 
+## skill-assistant v0.3.0 - 2026-12-24
+
+### Added
+
+- `references/boundaries.md`: what a skill asks the person (a gate, a choice, an open question; a sign, a proposal, and what happens when nobody answers) and what crosses its edges (what it reads, runs, emits, changes, prints, sends, keeps, hands off and claims about itself).
+  The write, test and audit stages link to it.
+- `skill-survey.py find --cli-version`: the version of the skills CLI that `npx` downloads.
+
+### Changed
+
+- `skill-survey.py find` asks `npx` for a named version of the skills CLI, 1.10.1, where it took the newest.
+
+### Fixed
+
+- `SKILL.md` said that neither script runs anything; `skill-survey.py` runs the skills CLI through `npx` and clones repositories.
+  The text now says what each script does.
+- Both scripts print no control character and no invisible one from the text of a skill they read.
+
 ## skill-assistant v0.2.1 - 2026-12-24
 
 ### Added

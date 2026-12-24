@@ -41,6 +41,23 @@ STOP = set(
     "also only other such than these those what will each one new skill skills agent agents".split()
 )
 
+# Control characters and invisible ones: text of a skill must not steer a terminal or hide from its reader.
+UNSEEN_RE = re.compile("[\x00-\x08\x0b-\x1f\x7f\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff\U000E0000-\U000E007F]")
+
+
+class Clean:
+    """A stream that leaves out what a person cannot see."""
+
+    def __init__(self, stream):
+        self.stream = stream
+
+    def write(self, text):
+        return self.stream.write(UNSEEN_RE.sub("", text))
+
+    def __getattr__(self, name):
+        return getattr(self.stream, name)
+
+
 LINK_RE = re.compile(r"(?<!\!)\[[^\]\n]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 FENCE_RE = re.compile(r"^(```|~~~)")
 
@@ -398,6 +415,7 @@ def check_set(infos, locks, lock_files):
 
 
 def main():
+    sys.stdout, sys.stderr = Clean(sys.stdout), Clean(sys.stderr)
     parser = argparse.ArgumentParser(description="Check skill packages. Reads only; changes nothing.")
     parser.add_argument("paths", nargs="*", default=["."])
     parser.add_argument("--json", action="store_true", help="print one JSON object")
