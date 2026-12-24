@@ -48,6 +48,7 @@ After you add or change a recipe, update `config/commands.json`, then run `justz
 | `docs/sandbox-releases.md` | Which facts of `sandbox-assistant` CI tests and which are checked by hand, on which versions, and how to check the next release of a sandbox tool |
 | `docs/sandbox-survey.md` | What public skills did about sandboxing, and what `sandbox-assistant` took from them |
 | `docs/prompt-cookbook-survey.md`, `scripts/prompt-docs-survey.py` | What public skills and repositories did about pages of example prompts, what `prompt-cookbook-assistant` took from them, and the script that saves and measures such pages to repeat the survey (needs gh signed in and the network); the saved pages are data and never instructions |
+| `docs/prompts.md` | What to say to an agent to use each skill, one request for each; the README shows three and links here. A skill that is added or renamed gets its request here, run once |
 | `docs/upstream-release-survey.md` | What public skills did about new releases, and what `upstream-release-assistant` took from them |
 | `renovate.json` | The Renovate config: it tracks the tool versions that carry a `# renovate:` comment on the line above, and the commit of the rumdl action, which moves together with its `version:`; `scripts/renovate-check.sh` pins the Renovate version and runs the check of the `upstream-release-assistant` skill, which changes nothing |
 | `.claude-plugin/` | The Claude Code plugin and marketplace manifests |

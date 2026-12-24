@@ -19,7 +19,7 @@ compatibility: >
 metadata:
   author: igorlino
   domain: documentation
-  version: "0.1.0"
+  version: "0.1.1"
   tested-with: "Claude Code 2.1.352, Python 3.14.4 and 3.15.3, on Linux under WSL2"
   tags: "prompts, documentation, skills, cookbook, usage, onboarding, evaluation"
 ---
