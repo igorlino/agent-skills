@@ -14,7 +14,7 @@
 set -euo pipefail
 
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
-CLAUDE_CODE_VERSION="2.1.353" # the Claude Code release the check installs with
+CLAUDE_CODE_VERSION="2.1.357" # the Claude Code release the check installs with
 
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$root"
