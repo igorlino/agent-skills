@@ -5,7 +5,7 @@
 set -euo pipefail
 
 # renovate: datasource=npm depName=renovate
-RENOVATE_VERSION="45.49.8" # the Renovate release the dry run installs
+RENOVATE_VERSION="45.49.9" # the Renovate release the dry run installs
 
 cd "$(dirname "$0")/.."
 exec bash skills/upstream-release-assistant/scripts/renovate-check.sh "$RENOVATE_VERSION"
