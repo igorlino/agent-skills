@@ -4,3 +4,5 @@
 gik gik-cli
 justz justfile-authoring
 justz justz-cli
+rigz rigz-cli
+rigz rigz-overlay-authoring

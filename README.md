@@ -45,6 +45,8 @@ These skills are versioned with the tool they teach.
 | Task runner | [justz-cli](https://github.com/igorlino/justz/tree/main/skills/justz-cli) | Run and troubleshoot the [justz](https://github.com/igorlino/justz) CLI on top of `just` | `igorlino/justz` |
 | Task runner | [justfile-authoring](https://github.com/igorlino/justz/tree/main/skills/justfile-authoring) | Write discoverable, documented justfiles | `igorlino/justz` |
 | Git | [gik-cli](https://github.com/igorlino/gik/tree/main/skills/gik-cli) | Find one of your git repositories by name with [gik](https://github.com/igorlino/gik), list them, and open one in a git client | `igorlino/gik` |
+| Machine setup | [rigz-cli](https://github.com/igorlino/rigz/tree/main/skills/rigz-cli) | Check, set up and repair a developer machine on macOS, Linux and WSL2 with [rigz](https://github.com/igorlino/rigz), and choose the sandbox an agent runs in | `igorlino/rigz` |
+| Machine setup | [rigz-overlay-authoring](https://github.com/igorlino/rigz/tree/main/skills/rigz-overlay-authoring) | Write an overlay for `rigz`: the commands, apps, editor extensions and aliases of one person, team or company, without a fork | `igorlino/rigz` |
 
 [CATALOG.md](CATALOG.md) describes each skill in detail: what it teaches, the gap it fills, what it leaves out.
 [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
@@ -85,6 +87,7 @@ npx skills add igorlino/agent-skills --skill rumdl
 /plugin install agent-skills@igorlino
 /plugin install justz@igorlino            # the justz skills, from the same marketplace
 /plugin install gik@igorlino              # the gik skill, from the same marketplace
+/plugin install rigz@igorlino             # the rigz skills, from the same marketplace
 ```
 
 ## Use
