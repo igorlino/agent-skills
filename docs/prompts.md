@@ -16,6 +16,7 @@ The last column says what happens when you send the request: the agent changes n
 | Dependencies | [Know whether a tool upgrade is safe to merge](#know-whether-a-tool-upgrade-is-safe-to-merge) | `upstream-release-assistant` | [Changes nothing](#changes-nothing) |
 | Git | [Find one of your repositories by name](#find-one-of-your-repositories-by-name) | `gik-cli` | [Changes nothing](#changes-nothing) |
 | Task runner | [See what commands a project has](#see-what-commands-a-project-has) | `justz-cli` | [Changes nothing](#changes-nothing) |
+| Machine setup | [Find out what is wrong with your machine](#find-out-what-is-wrong-with-your-machine) | `rigz-cli` | [Changes nothing](#changes-nothing) |
 | Web | [Get a page that blocks a plain fetch](#get-a-page-that-blocks-a-plain-fetch) | `camoufox-assistant` | [Plans or asks first](#plans-or-asks-first) |
 | Security | [Run something you do not trust](#run-something-you-do-not-trust) | `sandbox-assistant` | [Plans or asks first](#plans-or-asks-first) |
 | Documentation | [Tell people what to say to use your skills](#tell-people-what-to-say-to-use-your-skills) | `prompt-cookbook-assistant` | [Plans or asks first](#plans-or-asks-first) |
@@ -23,6 +24,7 @@ The last column says what happens when you send the request: the agent changes n
 | Documentation | [Add a banner to the README](#add-a-banner-to-the-readme) | `readme-banner-authoring` | [Writes files](#writes-files) |
 | Task runner | [Make a justfile people can discover](#make-a-justfile-people-can-discover) | `justfile-authoring` | [Writes files](#writes-files) |
 | Secrets | [Use a 1Password secret in a recipe](#use-a-1password-secret-in-a-recipe) | `biometric-1password` | [Writes files](#writes-files) |
+| Machine setup | [Keep your own apps and extensions in a rigz overlay](#keep-your-own-apps-and-extensions-in-a-rigz-overlay) | `rigz-overlay-authoring` | [Writes files](#writes-files) |
 
 ## Changes nothing
 
@@ -81,6 +83,17 @@ Show me this project's commands with justz.
 ```
 
 The agent lists the commands and runs none of them.
+
+### Find out what is wrong with your machine
+
+`rigz-cli`, from [igorlino/rigz](https://github.com/igorlino/rigz) · changes nothing
+
+```text
+Check this machine with rigz and tell me what is wrong. Change nothing.
+```
+
+The agent runs `rigz doctor` and reports each module that is not ok, with the command that repairs it.
+The [prompt guide of rigz](https://github.com/igorlino/rigz/blob/main/docs/prompt-guide.md) has more requests for both of its skills.
 
 ## Plans or asks first
 
@@ -160,6 +173,16 @@ This recipe needs a token from 1Password.
 
 The agent tells you before an approval prompt appears, and never prints the secret.
 
+### Keep your own apps and extensions in a rigz overlay
+
+`rigz-overlay-authoring`, from [igorlino/rigz](https://github.com/igorlino/rigz) · writes files
+
+```text
+Set up a rigz overlay in <folder> for my own apps and VS Code extensions.
+```
+
+The agent writes the overlay and checks it with `rigz module check`, then gives you the command that registers it: only you can approve what it brings.
+
 ## Limits
 
 | Skill | Limit |
@@ -167,10 +190,12 @@ The agent tells you before an approval prompt appears, and never prints the secr
 | Every skill here | Does not push, deploy or merge for you |
 | `biometric-1password` | Works only on a desktop where the 1Password app runs; it is not for CI |
 | `camoufox-assistant` | Does not sign in to a site or send your data to one |
+| `rigz-cli`, `rigz-overlay-authoring` | Need `rigz` on the machine; do not approve an overlay or sign in for you |
 
 When a result looks wrong, say what you expected and ask which skill the agent used.
 A claim in a skill that is wrong for your version of a tool is worth an [issue](https://github.com/igorlino/agent-skills/issues).
 
 > [!NOTE]
-> The twelve requests were run fifteen times in all on Claude Code 2.1.352 on 2026-12-24, and each started its skill at least once.
+> Twelve of the requests were run fifteen times in all on Claude Code 2.1.352 on 2026-12-24, and each started its skill at least once.
+> The two for `rigz` were run twice each on Claude Code 2.1.358 on 2026-12-30, without a shell, and started their skill every time.
 > These were load checks: a run was cut after the skill started, so the lines on what the agent does come from the skill's own text.

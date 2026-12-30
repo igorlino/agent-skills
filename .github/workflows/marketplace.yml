@@ -1,7 +1,7 @@
 name: marketplace
 
 # Install every plugin of the marketplace with a pinned Claude Code and check the
-# skills each one loads. The gik and justz plugins come from their own repositories,
+# skills each one loads. The gik, justz and rigz plugins come from their own repositories,
 # which change without a pull request here: the weekly run notices when one of them
 # moves or renames a skill. macOS runs too, because a git-subdir install once changed
 # the user's working repository there (anthropics/claude-code#63680).

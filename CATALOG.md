@@ -25,6 +25,8 @@ The plugin marketplace fetches each one with a `git-subdir` source, so a plugin 
 | [justz-cli](https://github.com/igorlino/justz/tree/main/skills/justz-cli) | Running and troubleshooting the `justz` CLI on top of `just` | `npx skills add igorlino/justz --skill justz-cli` |
 | [justfile-authoring](https://github.com/igorlino/justz/tree/main/skills/justfile-authoring) | Authoring discoverable, documented justfiles | `npx skills add igorlino/justz --skill justfile-authoring` |
 | [gik-cli](https://github.com/igorlino/gik/tree/main/skills/gik-cli) | Finding, listing and opening the user's git repositories with the `gik` CLI | `npx skills add igorlino/gik --skill gik-cli` |
+| [rigz-cli](https://github.com/igorlino/rigz/tree/main/skills/rigz-cli) | Running and troubleshooting the `rigz` CLI, which sets up, checks and repairs a developer machine on macOS, Linux and WSL2 | `npx skills add igorlino/rigz --skill rigz-cli` |
+| [rigz-overlay-authoring](https://github.com/igorlino/rigz/tree/main/skills/rigz-overlay-authoring) | Writing, changing and reviewing an overlay of `rigz`: the modules that one person, team or company loads beside its own; needs `rigz` | `npx skills add igorlino/rigz --skill rigz-overlay-authoring` |
 
 ## rumdl
 
