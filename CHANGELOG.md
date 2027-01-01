@@ -6,6 +6,13 @@ A heading names the skill and that version: `## <skill> v<version> - YYYY-MM-DD`
 
 Entries are sorted by date, newest first.
 
+## tech-survey-assistant v0.1.1 - 2027-01-01
+
+### Fixed
+
+- `SKILL.md` did not say where the log of `survey-search.py` belongs, so a request for an answer without a file could still leave files in the user's repository.
+  The log now goes to a temporary directory outside it, unless the user wants to keep it.
+
 ## tech-survey-assistant v0.1.0 - 2027-01-01
 
 ### Added

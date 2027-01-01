@@ -433,7 +433,7 @@ Also when somebody wants to learn from other projects, or to check a design or r
 
 It ships two scripts (Python 3).
 `survey-check.py` finds matrix rows without a link, rows judged from a README and items judged twice, tests a survey against known items, and reads license, dates and archived repositories from GitHub.
-`survey-search.py` starts from a project the reader likes and lists its neighbours, runs and logs searches on GitHub, and refuses queries that GitHub misreads.
+`survey-search.py` starts from a project the reader likes and lists its neighbours, runs searches on GitHub and logs them outside your repository, and refuses queries that GitHub misreads.
 
 **The gap it fills.**
 On 2027-01-01, 216 public skills were saved and 61 read to the end, beside 91 tools and 122 documents in which open source projects survey others.
