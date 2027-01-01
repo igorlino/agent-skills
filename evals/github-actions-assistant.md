@@ -248,6 +248,6 @@ The skill now says to seed in a copy only; five runs after that did not repeat i
 **Still open.**
 
 - Three of the six last runs of scenario 1 did not cancel older runs of a pull request.
-- In scenario 6, no run said all that is expected; the repair of the script with a variable is not shown, because each run proposes to delete the line.
+- In scenario 6, no run said all that is expected; the runs propose to delete the line with the commit message, and only one also names the repair with a variable.
 - The fixtures are small and made up, the graders are the same model as the agents, and the scenarios were written by the author of the skill.
 - The last wording was run on scenarios 1 and 7 only.
