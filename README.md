@@ -1,6 +1,6 @@
 # agent-skills
 
-![agent-skills banner. A terminal runs npx skills add igorlino/agent-skills --list, which finds 8 skills and lists them: biometric-1password, github-actions-assistant, prompt-cookbook-assistant, readme-banner-authoring, rumdl, sandbox-assistant, skill-assistant and upstream-release-assistant. Its last line says to use --skill with a name to install one.](docs/assets/banner.svg)
+![agent-skills banner. A terminal runs npx skills add igorlino/agent-skills --list, which finds 9 skills and lists them: biometric-1password, github-actions-assistant, prompt-cookbook-assistant, readme-banner-authoring, rumdl, sandbox-assistant, skill-assistant, tech-survey-assistant and upstream-release-assistant. Its last line says to use --skill with a name to install one.](docs/assets/banner.svg)
 
 Skills for coding agents such as Claude Code, Codex and Cursor.
 Each one gives your agent the judgment that a tool's `--help` does not: what to look at first, which choice fits your repository, what to check afterwards, and when to ask you.
@@ -32,10 +32,11 @@ With the skill, the agent:
 | CI | [github-actions-assistant](skills/github-actions-assistant/SKILL.md) | Design, review, speed up and repair a GitHub Actions pipeline without losing what it proves |
 | Security | [sandbox-assistant](skills/sandbox-assistant/SKILL.md) | Run a coding agent or an untrusted program isolated, and prove from inside that the setup holds |
 | Documentation | [prompt-cookbook-assistant](skills/prompt-cookbook-assistant/SKILL.md) | Write, review and keep true the page that tells people what to say to use a repository's skills |
+| Research | [tech-survey-assistant](skills/tech-survey-assistant/SKILL.md) | Survey what exists before you choose or build, novel tools included, and end in a recommendation |
 | Web | [camoufox-assistant](skills/camoufox-assistant/SKILL.md) | Get a page that blocks a plain fetch, through [Camoufox](https://camoufox.com) in a container that cannot reach your machine |
 
 `camoufox-assistant` is marked `internal`, so the skills CLI does not list it; install it by its name.
-The Claude Code plugin includes it, with the other seven.
+The Claude Code plugin includes it, with the others.
 
 ### In the repository of their tool
 

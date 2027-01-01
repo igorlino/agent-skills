@@ -1,0 +1,455 @@
+kind	item	url	license	read	commit
+skill	199-biotechnologies/claude-deep-research-skill deep-research	https://skills.sh/199-biotechnologies/claude-deep-research-skill/deep-research	none	saved, not read	
+skill	2233admin/dont-reinvent-the-wheel dont-reinvent-the-wheel	https://skills.sh/2233admin/dont-reinvent-the-wheel/dont-reinvent-the-wheel	MIT	saved, not read	
+skill	312362115/claude tech-evaluation	https://skills.sh/312362115/claude/tech-evaluation	MIT	saved, not read	
+skill	4444j99/a-i--skills ecosystem-autopsy	https://skills.sh/4444j99/a-i--skills/ecosystem-autopsy	MIT	part	
+skill	a47968207-hash/idea-landscape idea-landscape	https://skills.sh/a47968207-hash/idea-landscape/idea-landscape	MIT	part	
+skill	aaaaqwq/agi-super-team tech-decision	https://skills.sh/aaaaqwq/agi-super-team/tech-decision	MIT	part	
+skill	aaaaqwq/agi-super-team tech-selection-research	https://skills.sh/aaaaqwq/agi-super-team/tech-selection-research	MIT	saved, not read, copy of copy of jssfy/k-skills tech-selection-research (5-word overlap 1.0)	
+skill	aaeyron/aaron-intelligence feasibility-check	https://skills.sh/aaeyron/aaron-intelligence/feasibility-check	MIT	saved, not read	
+skill	aakash-dhar/claude-skills tech-decision	https://skills.sh/aakash-dhar/claude-skills/tech-decision	none	saved, not read	
+skill	adird/agent-shell-hamelech melech-buy-vs-build	https://skills.sh/adird/agent-shell-hamelech/melech-buy-vs-build	MIT	saved, not read	
+skill	affaan-m/ecc benchmark-methodology	https://skills.sh/affaan-m/ecc/benchmark-methodology	MIT	saved, not read	
+skill	affaan-m/ecc competitive-platform-analysis	https://skills.sh/affaan-m/ecc/competitive-platform-analysis	MIT	saved, not read	
+skill	affaan-m/ecc competitive-report-structure	https://skills.sh/affaan-m/ecc/competitive-report-structure	MIT	saved, not read	
+skill	affaan-m/ecc deep-research	https://skills.sh/affaan-m/ecc/deep-research	MIT	saved, not read	
+skill	affaan-m/ecc search-first	https://skills.sh/affaan-m/ecc/search-first	MIT	saved, not read	
+skill	affaan-m/ecc skill-scout	https://skills.sh/affaan-m/ecc/skill-scout	MIT	saved, not read	
+skill	ahmedelakkad/kill-or-build kill-or-build	https://skills.sh/ahmedelakkad/kill-or-build/kill-or-build	MIT	part	
+skill	ai-eastern/reuse-before-build reuse-before-build	https://skills.sh/ai-eastern/reuse-before-build/reuse-before-build	MIT	saved, not read	
+skill	aiming-lab/metaclaw source-evaluation	https://skills.sh/aiming-lab/metaclaw/source-evaluation	MIT	saved, not read	
+skill	akillness/oh-my-gods survey	https://skills.sh/akillness/oh-my-gods/survey	none	SKILL.md to the end	
+skill	alexei-led/cc-thingz exploring-repos	https://skills.sh/alexei-led/cc-thingz/exploring-repos	MIT	saved, not read	
+skill	ansygroup/mute github-scout	https://skills.sh/ansygroup/mute/github-scout	none	saved, not read	
+skill	anthropics/claude-plugins-official design-space-explore	https://skills.sh/anthropics/claude-plugins-official/design-space-explore	Apache-2.0	part	
+skill	anthropics/claude-plugins-official trade-study-report	https://skills.sh/anthropics/claude-plugins-official/trade-study-report	Apache-2.0	part	
+skill	anthropics/knowledge-work-plugins competitive-brief	https://skills.sh/anthropics/knowledge-work-plugins/competitive-brief	Apache-2.0	saved, not read	
+skill	anthropics/knowledge-work-plugins research-synthesis	https://skills.sh/anthropics/knowledge-work-plugins/research-synthesis	Apache-2.0	saved, not read	
+skill	ao92265/claude-code-playbook github-first	https://skills.sh/ao92265/claude-code-playbook/github-first	MIT	saved, not read	
+skill	apart-tech/plugins evaluating-dependencies	https://skills.sh/apart-tech/plugins/evaluating-dependencies	MIT	saved, not read	
+skill	benjamin-heidi/prior-art prior-art	https://skills.sh/benjamin-heidi/prior-art/prior-art	MIT	SKILL.md to the end	
+skill	bleedingdev/training-skills github-deep-research	https://skills.sh/bleedingdev/training-skills/github-deep-research	NOASSERTION	saved, not read, copy of copy of bytedance/deer-flow (0.92)	
+skill	block/buzz github-research	https://skills.sh/block/buzz/github-research	Apache-2.0	saved, not read	
+skill	bm629/agent-skills code-prior-art-survey	https://skills.sh/bm629/agent-skills/code-prior-art-survey	MIT	SKILL.md and references	
+skill	bm629/agent-skills market-competitive-prior-art-survey	https://skills.sh/bm629/agent-skills/market-competitive-prior-art-survey	MIT	saved, not read	
+skill	bm629/agent-skills platform-ecosystem-prior-art-survey	https://skills.sh/bm629/agent-skills/platform-ecosystem-prior-art-survey	MIT	saved, not read	
+skill	bm629/agent-skills reviewing-code-prior-art-survey	https://skills.sh/bm629/agent-skills/reviewing-code-prior-art-survey	MIT	SKILL.md to the end	
+skill	bm629/agent-skills security-prior-art-survey	https://skills.sh/bm629/agent-skills/security-prior-art-survey	MIT	saved, not read	
+skill	bm629/agent-skills user-research-prior-art-survey	https://skills.sh/bm629/agent-skills/user-research-prior-art-survey	MIT	saved, not read	
+skill	bm629/agent-skills visual-prior-art-survey	https://skills.sh/bm629/agent-skills/visual-prior-art-survey	MIT	saved, not read	
+skill	bnomis/agents survey	https://skills.sh/bnomis/agents/survey	MIT	part	
+skill	bytedance/deer-flow deep-research	https://skills.sh/bytedance/deer-flow/deep-research	MIT	saved, not read	
+skill	bytedance/deer-flow github-deep-research	https://skills.sh/bytedance/deer-flow/github-deep-research	MIT	SKILL.md to the end	
+skill	cat-xierluo/legal-skills repo-research	https://skills.sh/cat-xierluo/legal-skills/repo-research	MIT	saved, not read	
+skill	chokevin/kstack research	https://skills.sh/chokevin/kstack/research	MIT	saved, not read	
+skill	chordio/px-skills product-researcher	https://skills.sh/chordio/px-skills/product-researcher	MIT	saved, not read	
+skill	citypaul/.dotfiles evaluate-existing-solutions	https://skills.sh/citypaul/.dotfiles/evaluate-existing-solutions	NOASSERTION	part	
+skill	cookys/autopilot survey	https://skills.sh/cookys/autopilot/survey	MIT	SKILL.md to the end	
+skill	coreyhaines31/makerskills deep-research	https://skills.sh/coreyhaines31/makerskills/deep-research	MIT	part	
+skill	coreyhaines31/makerskills radar	https://skills.sh/coreyhaines31/makerskills/radar	MIT	part	
+skill	cuipengfei/prompts github-repo-osint	https://skills.sh/cuipengfei/prompts/github-repo-osint	none	saved, not read	
+skill	curiositech/some_claude_skills competitive-cartographer	https://skills.sh/curiositech/some_claude_skills/competitive-cartographer	MIT	saved, not read	
+skill	cutekorea/idea-reality-check idea-reality-check	https://skills.sh/cutekorea/idea-reality-check/idea-reality-check	MIT	part	
+skill	cycliclab/prior-art prior-art	https://skills.sh/cycliclab/prior-art/prior-art	MIT	SKILL.md to the end	
+skill	danielrosehill/claude-tooling-prior-art prior-art-scan	https://skills.sh/danielrosehill/claude-tooling-prior-art/prior-art-scan	MIT	SKILL.md to the end	
+skill	daymade/claude-code-skills competitors-analysis	https://skills.sh/daymade/claude-code-skills/competitors-analysis	MIT	part	
+skill	daymade/claude-code-skills deep-research	https://skills.sh/daymade/claude-code-skills/deep-research	MIT	part	
+skill	deibertmyung-ship-it/github-repo-scout-skill github-repo-scout	https://skills.sh/deibertmyung-ship-it/github-repo-scout-skill/github-repo-scout	MIT	SKILL.md to the end	
+skill	dennisonbertram/developer-skill-pack research-spike	https://skills.sh/dennisonbertram/developer-skill-pack/research-spike	MIT	saved, not read	
+skill	dtiger1889-ops/claude-harness-toolbox outside	https://skills.sh/dtiger1889-ops/claude-harness-toolbox/outside	MIT	SKILL.md to the end	
+skill	dtsong/agentic-council library-evaluation	https://skills.sh/dtsong/agentic-council/library-evaluation	Apache-2.0	saved, not read	
+skill	dtsong/agentic-council technology-radar	https://skills.sh/dtsong/agentic-council/technology-radar	Apache-2.0	saved, not read	
+skill	duthaho/skillhub priorart	https://skills.sh/duthaho/skillhub/priorart	MIT	SKILL.md to the end	
+skill	dzhng/skills explore-unknowns	https://skills.sh/dzhng/skills/explore-unknowns	MIT	SKILL.md to the end	
+skill	exordor/repo-compass github-similar-repos	https://skills.sh/exordor/repo-compass/github-similar-repos	MIT	SKILL.md and references	
+skill	fahrellgiovanny/nothing-new-under-the-sun nothing-new-under-the-sun	https://skills.sh/fahrellgiovanny/nothing-new-under-the-sun/nothing-new-under-the-sun	MIT	SKILL.md to the end	
+skill	fectivnfy112357/github-explore github-explore	https://skills.sh/fectivnfy112357/github-explore/github-explore	MIT	saved, not read	
+skill	felinto-dev/felinto-skills dont-reinvent-the-wheel	https://skills.sh/felinto-dev/felinto-skills/dont-reinvent-the-wheel	none	saved, not read	
+skill	franciscosanchezn/easyfactu-es technology-evaluation	https://skills.sh/franciscosanchezn/easyfactu-es/technology-evaluation	GONE	SKILL.md to the end	
+skill	fusengine/claude-plugins map-ecosystem	https://skills.sh/fusengine/claude-plugins/map-ecosystem	MIT	saved, not read	
+skill	geekjourneyx/namelens namelens	https://skills.sh/geekjourneyx/namelens/namelens	MIT	saved, not read	
+skill	ghspain/github-build-or-reuse github-build-or-reuse	https://skills.sh/ghspain/github-build-or-reuse/github-build-or-reuse	MIT	SKILL.md and references	
+skill	github/awesome-copilot create-technical-spike	https://skills.sh/github/awesome-copilot/create-technical-spike	MIT	saved, not read	
+skill	glisom/skills skill-thief	https://skills.sh/glisom/skills/skill-thief	MIT	SKILL.md and references	
+skill	gonglitian/agent-skills topic-survey	https://skills.sh/gonglitian/agent-skills/topic-survey	none	saved, not read	
+skill	google-gemini/demolab deep-research	https://skills.sh/google-gemini/demolab/deep-research	Apache-2.0	saved, not read	
+skill	google-gemini/gemini-managed-agents-templates github-researcher	https://skills.sh/google-gemini/gemini-managed-agents-templates/github-researcher	Apache-2.0	saved, not read	
+skill	haaaiawd/anws tech-evaluator	https://skills.sh/haaaiawd/anws/tech-evaluator	MIT	saved, not read	
+skill	hack-wu/skills code-survey	https://skills.sh/hack-wu/skills/code-survey	MIT	part	
+skill	hani-q/qstack qstack-plan-prior-art	https://skills.sh/hani-q/qstack/qstack-plan-prior-art	MIT	part	
+skill	heyimcarlos/agent-skills find-comparables	https://skills.sh/heyimcarlos/agent-skills/find-comparables	none	SKILL.md to the end	
+skill	hoodini/ai-agents-skills github-trending	https://skills.sh/hoodini/ai-agents-skills/github-trending	none	saved, not read	
+skill	huytieu/cog-second-brain scout	https://skills.sh/huytieu/cog-second-brain/scout	MIT	saved, not read	
+skill	iagochavarry/who-built-this-before-me who-built-this-before-me	https://skills.sh/iagochavarry/who-built-this-before-me/who-built-this-before-me	MIT	SKILL.md to the end	
+skill	ikihsan/think-free prior-art-check	https://skills.sh/ikihsan/think-free/prior-art-check	MIT	saved, not read	
+skill	its-atharva-gupta/idea-scout idea-scout	https://skills.sh/its-atharva-gupta/idea-scout/idea-scout	MIT	part	
+skill	jamestexas/agents survey	https://skills.sh/jamestexas/agents/survey	Apache-2.0	part	
+skill	jbelmana/agentic-harness-patterns search-first	https://skills.sh/jbelmana/agentic-harness-patterns/search-first	MIT	saved, not read	
+skill	jefferylee/awesome-vibe-coded-apps onesvibe-prior-art	https://skills.sh/jefferylee/awesome-vibe-coded-apps/onesvibe-prior-art	CC0-1.0	saved, not read	
+skill	jkappers/agent-skills gap-analysis	https://skills.sh/jkappers/agent-skills/gap-analysis	none	saved, not read	
+skill	jlosev/agent-skills tool-market-scout	https://skills.sh/jlosev/agent-skills/tool-market-scout	MIT	part	
+skill	joshuagraham14/myskills deep-research	https://skills.sh/joshuagraham14/myskills/deep-research	MIT	saved, not read	
+skill	jrgilbertson/the-rookery storm-research	https://skills.sh/jrgilbertson/the-rookery/storm-research	MIT	saved, not read	
+skill	jssfy/k-skills teardown-github	https://skills.sh/jssfy/k-skills/teardown-github	GONE	SKILL.md to the end	
+skill	jssfy/k-skills tech-selection-research	https://skills.sh/jssfy/k-skills/tech-selection-research	GONE	SKILL.md to the end	
+skill	junerdd/skills reduce-reinvention	https://skills.sh/junerdd/skills/reduce-reinvention	MIT	part	
+skill	jurgendn/agent-skills cross-domain-analogy-finder	https://skills.sh/jurgendn/agent-skills/cross-domain-analogy-finder	MIT	SKILL.md to the end	
+skill	kengomatsuo/agent-skills prior-art	https://skills.sh/kengomatsuo/agent-skills/prior-art	MIT	SKILL.md to the end	
+skill	khadinakbarlabs/expo-mobile-app-builder competitor-feature-matrix	https://skills.sh/khadinakbarlabs/expo-mobile-app-builder/competitor-feature-matrix	MIT	saved, not read	
+skill	kidow/skills find-github-repo	https://skills.sh/kidow/skills/find-github-repo	MIT	saved, not read	
+skill	kinhluan/skills sota-survey	https://skills.sh/kinhluan/skills/sota-survey	MIT	saved, not read	
+skill	kyleamathews/field-lab field-lab	https://skills.sh/kyleamathews/field-lab/field-lab	none	part	
+skill	learnprompt/laoyeye horizontal-vertical-analysis	https://skills.sh/learnprompt/laoyeye/horizontal-vertical-analysis	NOASSERTION	SKILL.md to the end	
+skill	levonk/skills-releases project-comparison	https://skills.sh/levonk/skills-releases/project-comparison	MIT	part	
+skill	lingzhi227/agent-research-skills github-research	https://skills.sh/lingzhi227/agent-research-skills/github-research	none	saved, not read	
+skill	liqiongyu/lenny_skills_plus evaluating-new-technology	https://skills.sh/liqiongyu/lenny_skills_plus/evaluating-new-technology	Apache-2.0	saved, not read	
+skill	lishiyirain/github-open-source-scout github-open-source-scout	https://skills.sh/lishiyirain/github-open-source-scout/github-open-source-scout	MIT	SKILL.md to the end	
+skill	lucaswilliameufrasio/agent-skills build-vs-buy	https://skills.sh/lucaswilliameufrasio/agent-skills/build-vs-buy	none	saved, not read	
+skill	luislavena/skills idea-validator	https://skills.sh/luislavena/skills/idea-validator	Apache-2.0	saved, not read	
+skill	lumberzz/alice-skill idea-reality-gate	https://skills.sh/lumberzz/alice-skill/idea-reality-gate	none	saved, not read	
+skill	lumpinif/find-oss-alternative find-oss-alternative	https://skills.sh/lumpinif/find-oss-alternative/find-oss-alternative	MIT	SKILL.md to the end	
+skill	luochang212/skills github-research-assistant	https://skills.sh/luochang212/skills/github-research-assistant	Apache-2.0	saved, not read	
+skill	luwill/research-skills survey-director	https://skills.sh/luwill/research-skills/survey-director	MIT	SKILL.md to the end	
+skill	lvl0lvl/infra_bot pathfinder	https://skills.sh/lvl0lvl/infra_bot/pathfinder	none	SKILL.md to the end	
+skill	lyndonkl/claude environmental-scanning-foresight	https://skills.sh/lyndonkl/claude/environmental-scanning-foresight	MIT	saved, not read	
+skill	magnus919/agent-skills cncf-landscape	https://skills.sh/magnus919/agent-skills/cncf-landscape	MIT	saved, not read	
+skill	magnus919/agent-skills technology-radar	https://skills.sh/magnus919/agent-skills/technology-radar	MIT	saved, not read	
+skill	majiayu000/spellbook github-trending	https://skills.sh/majiayu000/spellbook/github-trending	MIT	saved, not read	
+skill	majiayu000/spellbook product-discovery	https://skills.sh/majiayu000/spellbook/product-discovery	MIT	saved, not read	
+skill	mathews-tom/armory competitive-analyzer	https://skills.sh/mathews-tom/armory/competitive-analyzer	MIT	saved, not read	
+skill	mathews-tom/armory idea-validator	https://skills.sh/mathews-tom/armory/idea-validator	MIT	saved, not read	
+skill	mattmireles/gemma-tuner-multimodal build-vs-buy	https://skills.sh/mattmireles/gemma-tuner-multimodal/build-vs-buy	MIT	saved, not read	
+skill	mattpocock/skills research	https://skills.sh/mattpocock/skills/research	MIT	SKILL.md to the end	
+skill	mauriciovieira/groundwork survey	https://skills.sh/mauriciovieira/groundwork/survey	MIT	part	
+skill	maxkmet/idea-validation-agents competitor-mapper	https://skills.sh/maxkmet/idea-validation-agents/competitor-mapper	MIT	saved, not read	
+skill	maxkmet/idea-validation-agents trend-analysis	https://skills.sh/maxkmet/idea-validation-agents/trend-analysis	MIT	saved, not read	
+skill	melumuccu/ai kf-g-dependency-library-selection-policy	https://skills.sh/melumuccu/ai/kf-g-dependency-library-selection-policy	none	saved, not read	
+skill	microsoft/researchstudio idea-quality	https://skills.sh/microsoft/researchstudio/idea-quality	MIT	saved, not read	
+skill	microsoft/researchstudio scoop-check	https://skills.sh/microsoft/researchstudio/scoop-check	MIT	SKILL.md to the end	
+skill	milad-raeisi/senior-skills prior-art-scout	https://skills.sh/milad-raeisi/senior-skills/prior-art-scout	MIT	saved, not read	
+skill	misty1999sd/capability-scout capability-scout	https://skills.sh/misty1999sd/capability-scout/capability-scout	MIT	saved, not read	
+skill	mizchi/skills tech-trend-watch	https://skills.sh/mizchi/skills/tech-trend-watch	none	part	
+skill	mnemox-ai/idea-reality-mcp idea-reality	https://skills.sh/mnemox-ai/idea-reality-mcp/idea-reality	MIT	SKILL.md to the end	
+skill	morning-start/coze-skills tech-comparison	https://skills.sh/morning-start/coze-skills/tech-comparison	GONE	saved, not read	
+skill	mosbyzodiac/agent-skills github-prior-art-check	https://skills.sh/mosbyzodiac/agent-skills/github-prior-art-check	none	SKILL.md to the end	
+skill	mosbyzodiac/agent-skills unknowns-and-precision-vocab	https://skills.sh/mosbyzodiac/agent-skills/unknowns-and-precision-vocab	none	SKILL.md to the end	
+skill	mrherman0711-spec/eager-horizon hidden-gems	https://skills.sh/mrherman0711-spec/eager-horizon/hidden-gems	MIT	SKILL.md to the end	
+skill	nextaltair/altairs-agent-dev-kit check-existing	https://skills.sh/nextaltair/altairs-agent-dev-kit/check-existing	none	saved, not read	
+skill	nicepkg/ai-workflow resource-scout	https://skills.sh/nicepkg/ai-workflow/resource-scout	MIT	part	
+skill	nraford7/deep-research deep-research	https://skills.sh/nraford7/deep-research/deep-research	MIT	saved, not read	
+skill	oborchers/fractional-cto source-evaluation	https://skills.sh/oborchers/fractional-cto/source-evaluation	MIT	saved, not read	
+skill	oldwinter/skills evaluating-new-technology	https://skills.sh/oldwinter/skills/evaluating-new-technology	MIT	SKILL.md to the end, copy of copy of liqiongyu (0.97)	
+skill	open-gsd/gsd-core gsd-explore	https://skills.sh/open-gsd/gsd-core/gsd-explore	MIT	saved, not read	
+skill	orangeviolin/tech-radar tech-radar	https://skills.sh/orangeviolin/tech-radar/tech-radar	none	part	
+skill	orchardxyz/agent-skills skill-comparison	https://skills.sh/orchardxyz/agent-skills/skill-comparison	MIT	saved, not read	
+skill	original4422/open-source-scout open-source-scout	https://skills.sh/original4422/open-source-scout/open-source-scout	MIT	SKILL.md to the end	
+skill	pagopa/dx technology-radar	https://skills.sh/pagopa/dx/technology-radar	none	SKILL.md to the end	
+skill	parcadei/continuous-claude-v3 github-search	https://skills.sh/parcadei/continuous-claude-v3/github-search	MIT	saved, not read	
+skill	pedicelmarketing/hermes-multi-agent github-research	https://skills.sh/pedicelmarketing/hermes-multi-agent/github-research	none	saved, not read	
+skill	phazurlabs/sumi reference-intelligence	https://skills.sh/phazurlabs/sumi/reference-intelligence	Apache-2.0	part	
+skill	product-on-purpose/pm-skills develop-spike-summary	https://skills.sh/product-on-purpose/pm-skills/develop-spike-summary	Apache-2.0	saved, not read	
+skill	product-on-purpose/pm-skills discover-competitive-analysis	https://skills.sh/product-on-purpose/pm-skills/discover-competitive-analysis	Apache-2.0	saved, not read	
+skill	qobilidop/dataflow-selection-enumeration run-survey	https://skills.sh/qobilidop/dataflow-selection-enumeration/run-survey	CC-BY-4.0	part	
+skill	quantumbfs/sci-brain survey	https://skills.sh/quantumbfs/sci-brain/survey	MIT	part	
+skill	rainlib/full-stack-skill technology-selection	https://skills.sh/rainlib/full-stack-skill/technology-selection	MIT	saved, not read	
+skill	rampstackco/claude-skills vendor-evaluation	https://skills.sh/rampstackco/claude-skills/vendor-evaluation	MIT	saved, not read	
+skill	refoundai/lenny-skills evaluating-new-technology	https://skills.sh/refoundai/lenny-skills/evaluating-new-technology	MIT	SKILL.md to the end	
+skill	rianczerwinski/prior-art-skill prior-art	https://skills.sh/rianczerwinski/prior-art-skill/prior-art	MIT	SKILL.md and references	
+skill	romiluz13/cc10x github-research	https://skills.sh/romiluz13/cc10x/github-research	MIT	saved, not read	
+skill	runawayrun/before-build before-build	https://skills.sh/runawayrun/before-build/before-build	MIT	SKILL.md to the end	
+skill	rune-kit/rune trend-scout	https://skills.sh/rune-kit/rune/trend-scout	MIT	SKILL.md to the end	
+skill	sagarwaal/codeintel codeintel	https://skills.sh/sagarwaal/codeintel/codeintel	MIT	saved, not read	
+skill	sahenjp/mekiki mekiki	https://skills.sh/sahenjp/mekiki/mekiki	MIT	part	
+skill	samber/cc-skills deep-research	https://skills.sh/samber/cc-skills/deep-research	MIT	part	
+skill	samber/developer-relations-skills devrel-competitor-analysis	https://skills.sh/samber/developer-relations-skills/devrel-competitor-analysis	MIT	saved, not read	
+skill	samhvw8/dotfiles github-search	https://skills.sh/samhvw8/dotfiles/github-search	none	saved, not read	
+skill	saturate/skills evaluating-dependencies	https://skills.sh/saturate/skills/evaluating-dependencies	none	saved, not read	
+skill	sd0xdev/sd0x-harness deep-research	https://skills.sh/sd0xdev/sd0x-harness/deep-research	MIT	saved, not read	
+skill	seanellyjames/deep-research-skill deep-research	https://skills.sh/seanellyjames/deep-research-skill/deep-research	NOASSERTION	SKILL.md to the end	
+skill	seqeralabs/nextflow-plugin find-alternative-tools	https://skills.sh/seqeralabs/nextflow-plugin/find-alternative-tools	Apache-2.0	saved, not read	
+skill	shambhavagrawal/rotless rotless-github-research	https://skills.sh/shambhavagrawal/rotless/rotless-github-research	MIT	SKILL.md and references	
+skill	shanedevpro/dont-reinvent-the-wheel-skill reuse-before-build	https://skills.sh/shanedevpro/dont-reinvent-the-wheel-skill/reuse-before-build	MIT	saved, not read	
+skill	shibayu36/agent-skills research-before-design	https://skills.sh/shibayu36/agent-skills/research-before-design	MIT	saved, not read	
+skill	shkarupa-alex/meta-o find-reuse	https://skills.sh/shkarupa-alex/meta-o/find-reuse	MIT	SKILL.md to the end	
+skill	shkarupa-alex/meta-o mo-reuse	https://skills.sh/shkarupa-alex/meta-o/mo-reuse	MIT	saved, not read	
+skill	shyxin/skills consensus-tech-research	https://skills.sh/shyxin/skills/consensus-tech-research	none	SKILL.md to the end	
+skill	shyxin/skills oss-finder	https://skills.sh/shyxin/skills/oss-finder	none	SKILL.md to the end	
+skill	simota/agent-skills compete	https://skills.sh/simota/agent-skills/compete	MIT	part	
+skill	simota/agent-skills horizon	https://skills.sh/simota/agent-skills/horizon	MIT	part	
+skill	simota/agent-skills shift	https://skills.sh/simota/agent-skills/shift	MIT	saved, not read	
+skill	snl-ucsb/literature-survey-skill survey	https://skills.sh/snl-ucsb/literature-survey-skill/survey	MIT	saved, not read	
+skill	somnus0x/agt-skill-pack steal-digest	https://skills.sh/somnus0x/agt-skill-pack/steal-digest	Apache-2.0	SKILL.md to the end	
+skill	songjiun10-collab/senior-thinking-skills search-first	https://skills.sh/songjiun10-collab/senior-thinking-skills/search-first	MIT	saved, not read	
+skill	spacedock-dev/spacedock survey	https://skills.sh/spacedock-dev/spacedock/survey	Apache-2.0	part	
+skill	stayblue/skills repository-research	https://skills.sh/stayblue/skills/repository-research	MIT	saved, not read	
+skill	stlwolf/ai-development-hub oss-research-session	https://skills.sh/stlwolf/ai-development-hub/oss-research-session	none	part	
+skill	tamdogood/builder-essential-skills map-the-landscape	https://skills.sh/tamdogood/builder-essential-skills/map-the-landscape	MIT	part	
+skill	team-attention/plugins-for-claude-natives tech-decision	https://skills.sh/team-attention/plugins-for-claude-natives/tech-decision	MIT	saved, not read, copy of same text as aaaaqwq tech-decision (1.0)	
+skill	tentenco/skills reuse-first	https://skills.sh/tentenco/skills/reuse-first	MIT	saved, not read	
+skill	tetetratra/skills research-existing-system-and-technology	https://skills.sh/tetetratra/skills/research-existing-system-and-technology	none	saved, not read	
+skill	thewinci/mimirs scout	https://skills.sh/thewinci/mimirs/scout	Apache-2.0	SKILL.md to the end	
+skill	tibbe/skills prior-art	https://skills.sh/tibbe/skills/prior-art	none	SKILL.md to the end	
+skill	timlai666/skills ecosystem-map-and-blueprint	https://skills.sh/timlai666/skills/ecosystem-map-and-blueprint	MIT	part	
+skill	tomzx/agents create-existing-solutions	https://skills.sh/tomzx/agents/create-existing-solutions	MIT	saved, not read	
+skill	tomzx/agents review-existing-solutions	https://skills.sh/tomzx/agents/review-existing-solutions	MIT	saved, not read	
+skill	tonyazhuuki/deep-research-skill deep-research	https://skills.sh/tonyazhuuki/deep-research-skill/deep-research	MIT	SKILL.md to the end	
+skill	trak3r-os/track3r-os radar	https://skills.sh/trak3r-os/track3r-os/radar	GPL-3.0	saved, not read	
+skill	v0lka/skills research-prior-art	https://skills.sh/v0lka/skills/research-prior-art	MIT	SKILL.md to the end	
+skill	vaayne/agent-kit scout	https://skills.sh/vaayne/agent-kit/scout	MIT	SKILL.md to the end	
+skill	vihang-hub/integrated-sdlc-framework technology-evaluation	https://skills.sh/vihang-hub/integrated-sdlc-framework/technology-evaluation	GONE	SKILL.md to the end	
+skill	viryazheng/researcher-skill researcher	https://skills.sh/viryazheng/researcher-skill/researcher	MIT	part	
+skill	wanshuiyin/auto-claude-code-research-in-sleep novelty-check	https://skills.sh/wanshuiyin/auto-claude-code-research-in-sleep/novelty-check	MIT	saved, not read	
+skill	wanshuiyin/auto-claude-code-research-in-sleep prior-art-search	https://skills.sh/wanshuiyin/auto-claude-code-research-in-sleep/prior-art-search	MIT	saved, not read	
+skill	wedsamuel1230/embedded-engineering-skills library-selection	https://skills.sh/wedsamuel1230/embedded-engineering-skills/library-selection	MIT	saved, not read	
+skill	weizhena/deep-research-skills research	https://skills.sh/weizhena/deep-research-skills/research	MIT	SKILL.md to the end	
+skill	weizhena/deep-research-skills research-deep	https://skills.sh/weizhena/deep-research-skills/research-deep	MIT	SKILL.md to the end	
+skill	weizhena/deep-research-skills research-report	https://skills.sh/weizhena/deep-research-skills/research-report	MIT	SKILL.md to the end	
+skill	wushiwen003-sudo/pickstack pickstack	https://skills.sh/wushiwen003-sudo/pickstack/pickstack	NOASSERTION	part	
+skill	xtltt56-cmd/reusebeacon reusebeacon	https://skills.sh/xtltt56-cmd/reusebeacon/reusebeacon	MIT	SKILL.md to the end	
+skill	yaojingang/yao-open-skills yao-techselect-hskill	https://skills.sh/yaojingang/yao-open-skills/yao-techselect-hskill	MIT	SKILL.md to the end	
+skill	yigitkonur/skills-by-yigitkonur run-github-scout	https://skills.sh/yigitkonur/skills-by-yigitkonur/run-github-scout	MIT	SKILL.md and references	
+skill	yirzzzz/project-teardown-skill project-teardown	https://skills.sh/yirzzzz/project-teardown-skill/project-teardown	MIT	saved, not read	
+skill	yknothing/prodcraft tech-selection	https://skills.sh/yknothing/prodcraft/tech-selection	NOASSERTION	saved, not read	
+skill	yubi-os/yubios prior-art-search	https://skills.sh/yubi-os/yubios/prior-art-search	LGPL-2.1	part	
+skill	yuncun/prior-art prior-art	https://skills.sh/yuncun/prior-art/prior-art	MIT	SKILL.md to the end	
+skill	yunshu0909/yunshu_skillshub case-radar	https://skills.sh/yunshu0909/yunshu_skillshub/case-radar	MIT	part	
+skill	yzddmr6/repo-analyzer repo-analyzer	https://skills.sh/yzddmr6/repo-analyzer/repo-analyzer	MIT	saved, not read	
+skill	zhaooj/open-source-scout-skill open-source-scout	https://skills.sh/zhaooj/open-source-scout-skill/open-source-scout	MIT	SKILL.md to the end	
+tool	s-matysik/SnowBallSLR	https://github.com/s-matysik/SnowBallSLR	MIT	source	065bac5
+tool	soorimess/litscout	https://github.com/soorimess/litscout	MIT	source	e660bf5
+tool	pik-ecs/buscar	https://github.com/pik-ecs/buscar	none	readme	61549df
+tool	taehojo/reviewfast	https://github.com/taehojo/reviewfast	Apache-2.0	source	e65b153
+tool	jumaadams-research/living-sr-engine	https://github.com/jumaadams-research/living-sr-engine	MIT	source	c8f428b
+tool	asreview/asreview	https://github.com/asreview/asreview	Apache-2.0	source	aa1ea51
+tool	asreview/synergy-dataset	https://github.com/asreview/synergy-dataset	CC0-1.0	readme	7efde4a
+tool	sr-lab/ProfOlaf	https://github.com/sr-lab/ProfOlaf	none	readme	e214414
+tool	harshadulshan/lit-review-screener	https://github.com/harshadulshan/lit-review-screener	MIT	named	03357ad
+tool	JoaoFelipe/snowballing	https://github.com/JoaoFelipe/snowballing	MIT	named	ed13bf3
+tool	rjglasse/snowball	https://github.com/rjglasse/snowball	MIT	named	4130d38
+tool	rwst/LitBall	https://github.com/rwst/LitBall	CC0-1.0	named	c9124ee
+tool	zhangyu94/citetraverse	https://github.com/zhangyu94/citetraverse	MIT	named	2da6344
+tool	PengYangchao0808/lit-scout	https://github.com/PengYangchao0808/lit-scout	none	named	ba5099e
+tool	alisonsneyd/stopping_criteria_counting_processes	https://github.com/alisonsneyd/stopping_criteria_counting_processes	MIT	named	5b9b3e4
+tool	ReemBinHezam/TAR_Stopping_Point_Processes	https://github.com/ReemBinHezam/TAR_Stopping_Point_Processes	MIT	named	709f808
+tool	WojciechKusa/systematic-review-datasets	https://github.com/WojciechKusa/systematic-review-datasets	Apache-2.0	named	b30e973
+tool	evidencesynthesis-tools/awesome-evidence-synthesis	https://github.com/evidencesynthesis-tools/awesome-evidence-synthesis	CC-BY-4.0	named	1bb121b
+tool	ByteDance-Seed/WideSearch	https://github.com/ByteDance-Seed/WideSearch	MIT	paper	9825ba7
+tool	minstar/Ko-widesearch	https://github.com/minstar/Ko-widesearch	none	readme	6e33fb4
+tool	Octen-Team/widesearch-bench	https://github.com/Octen-Team/widesearch-bench	MIT	named	b9b4617
+tool	texttron/BrowseComp-Plus	https://github.com/texttron/BrowseComp-Plus	MIT	named	0469490
+tool	Ayanami0730/deep_research_bench	https://github.com/Ayanami0730/deep_research_bench	Apache-2.0	readme	f2735b5
+tool	ByteDance-BandAI/ReportBench	https://github.com/ByteDance-BandAI/ReportBench	Apache-2.0	readme	ca3d65b
+tool	scaleapi/researchrubrics	https://github.com/scaleapi/researchrubrics	MIT	named	2dc80e2
+tool	OPPO-PersonalAI/FINDER_DEFT	https://github.com/OPPO-PersonalAI/FINDER_DEFT	Apache-2.0	paper	bdabeb9
+tool	junnie00/drnoise-benchmark	https://github.com/junnie00/drnoise-benchmark	none	named	ff71eff
+tool	princeton-nlp/LitSearch	https://github.com/princeton-nlp/LitSearch	MIT	readme	f194db4
+tool	bytedance/pasa	https://github.com/bytedance/pasa	Apache-2.0	readme	2aaa6a9
+tool	stanford-oval/storm	https://github.com/stanford-oval/storm	MIT	source	fb951af
+tool	jordan-gibbs/hyperresearch	https://github.com/jordan-gibbs/hyperresearch	MIT	source	ea74a73
+tool	danielparker94/deep-ass-research	https://github.com/danielparker94/deep-ass-research	MIT	source	da4f0ae
+tool	langchain-ai/open_deep_research	https://github.com/langchain-ai/open_deep_research	MIT	source	1b7d2e8
+tool	dzhng/deep-research	https://github.com/dzhng/deep-research	MIT	source	97fbcdb
+tool	assafelovic/gpt-researcher	https://github.com/assafelovic/gpt-researcher	Apache-2.0	source	4ba90d3
+tool	Alibaba-NLP/DeepResearch	https://github.com/Alibaba-NLP/DeepResearch	Apache-2.0	named	f72f75d
+tool	LearningCircuit/local-deep-research	https://github.com/LearningCircuit/local-deep-research	MIT	named	ac4e484
+tool	Future-House/paper-qa	https://github.com/Future-House/paper-qa	Apache-2.0	readme	c692d0d
+tool	hyderhusainarastu/deep-research-skill	https://github.com/hyderhusainarastu/deep-research-skill	MIT	source	29890c1
+tool	georgeseeker/dsh-deep-research	https://github.com/georgeseeker/dsh-deep-research	none	named	7c75ee7
+tool	Thabettt/gitcorpus	https://github.com/Thabettt/gitcorpus	none	source	39d73fa
+tool	seart-group/ghs	https://github.com/seart-group/ghs	MIT	source	9f108a5
+tool	igrigorik/gharchive.org	https://github.com/igrigorik/gharchive.org	MIT	named	f1f4200
+tool	ishepard/pydriller	https://github.com/ishepard/pydriller	Apache-2.0	named	9729e01
+tool	ecosyste-ms/packages	https://github.com/ecosyste-ms/packages	AGPL-3.0	named	2f87619
+tool	trickest/enumerepo	https://github.com/trickest/enumerepo	MIT	named	3dc61bb
+tool	Brambledd/gh-scout	https://github.com/Brambledd/gh-scout	MIT	source	f268bc7
+tool	exordor/repo-compass	https://github.com/exordor/repo-compass	MIT	source	4c3b372
+tool	dadaleo/DevDetective	https://github.com/dadaleo/DevDetective	MIT	source	70b5339
+tool	five0nit/brief2ship	https://github.com/five0nit/brief2ship	MIT	source	489a355
+tool	Fectivnfy112357/github-explore	https://github.com/Fectivnfy112357/github-explore	MIT	source	6ee7544
+tool	qpwo/similarrepos.com	https://github.com/qpwo/similarrepos.com	none	named	50dcc88
+tool	lxpzurich/find-related-repositories	https://github.com/lxpzurich/find-related-repositories	MIT	named	ba6c575
+tool	Mubelotix/SimRepo	https://github.com/Mubelotix/SimRepo	NOASSERTION	readme	29ed63b
+tool	anvaka/map-of-github	https://github.com/anvaka/map-of-github	none	readme	8c0da74
+tool	anvaka/ghindex	https://github.com/anvaka/ghindex	MIT	named	65085b3
+tool	gorse-io/gitrec	https://github.com/gorse-io/gitrec	WTFPL	named	f5b19b2
+tool	SimilarRepos/similar-repos	https://github.com/SimilarRepos/similar-repos	MIT	named	f55af7f
+tool	JetBrains-Research/sosed	https://github.com/JetBrains-Research/sosed	Apache-2.0	named	f5cfa63
+tool	Emanuelel/dont-reinvent	https://github.com/Emanuelel/dont-reinvent	MIT	named	37d1924
+tool	JoanAbad82/github-hidden-gems	https://github.com/JoanAbad82/github-hidden-gems	Apache-2.0	source	a979645
+tool	LeonidYasin/github-gems-catalog	https://github.com/LeonidYasin/github-gems-catalog	MIT	named	b578a23
+tool	sergioalmela/underrated-github-gems	https://github.com/sergioalmela/underrated-github-gems	none	named	ecd2d74
+tool	arielshakaramiro/trending-ai-repos	https://github.com/arielshakaramiro/trending-ai-repos	MIT	named	fb7b760
+tool	ai-martin-lau/github-trending-radar	https://github.com/ai-martin-lau/github-trending-radar	MIT	named	17f6b6f
+tool	huynguyenvietwork/StackScout	https://github.com/huynguyenvietwork/StackScout	MIT	named	9450763
+tool	cobusgreyling/voice-ai-landscape	https://github.com/cobusgreyling/voice-ai-landscape	MIT	source	1df0167
+tool	antgroup/agentic-ai-landscape	https://github.com/antgroup/agentic-ai-landscape	Apache-2.0	source	97139e8
+tool	cncf/landscape2	https://github.com/cncf/landscape2	Apache-2.0	source	d8cc4ea
+tool	cncf/landscape	https://github.com/cncf/landscape	Apache-2.0	named	d90a116
+tool	thoughtworks/build-your-own-radar	https://github.com/thoughtworks/build-your-own-radar	AGPL-3.0	named	3379de7
+tool	zalando/tech-radar	https://github.com/zalando/tech-radar	MIT	named	fbafa26
+tool	dirsigler/astro-techradar	https://github.com/dirsigler/astro-techradar	MIT	named	d84e1d7
+tool	setchy/thoughtworks-tech-radar-volumes	https://github.com/setchy/thoughtworks-tech-radar-volumes	ISC	named	bbcc933
+tool	radarist/radarist	https://github.com/radarist/radarist	MIT	source	c8f8265
+tool	lukasmasuch/best-of-generator	https://github.com/lukasmasuch/best-of-generator	MIT	readme	b0acf29
+tool	buttercannfly/awesome-ai-tools	https://github.com/buttercannfly/awesome-ai-tools	MIT	named	8246c21
+tool	amanbolat/awesome-go-with-stars	https://github.com/amanbolat/awesome-go-with-stars	NOASSERTION	named	cbf32ec
+tool	superlinked/VectorHub	https://github.com/superlinked/VectorHub	NOASSERTION	source	898edaa
+tool	altstackHQ/altstack-data	https://github.com/altstackHQ/altstack-data	Apache-2.0	named	9cabeeb
+tool	endoflife-date/endoflife.date	https://github.com/endoflife-date/endoflife.date	MIT	named	e83da45
+tool	ossf/scorecard	https://github.com/ossf/scorecard	Apache-2.0	named	3db5a7e
+tool	ossf/criticality_score	https://github.com/ossf/criticality_score	Apache-2.0	readme	0e76c6a
+tool	future-architect/uzomuzo-oss	https://github.com/future-architect/uzomuzo-oss	Apache-2.0	source	006f5f0
+tool	chaoss/metrics	https://github.com/chaoss/metrics	MIT	named	fae1f4d
+tool	aserg-ufmg/Truck-Factor	https://github.com/aserg-ufmg/Truck-Factor	MIT	named	614600e
+tool	hehao98/StarScout	https://github.com/hehao98/StarScout	Apache-2.0	readme	a912ed5
+tool	dominikmaye5/gh-star-audit	https://github.com/dominikmaye5/gh-star-audit	MIT	readme	112fbff
+tool	AliAlkhamasi/langgraph-due-diligence	https://github.com/AliAlkhamasi/langgraph-due-diligence	none	readme	305ea67
+tool	Nathanjr123/repo-testify	https://github.com/Nathanjr123/repo-testify	MIT	readme	d75598e
+tool	stdin/buy-vs-build	https://github.com/stdin/buy-vs-build	MIT	readme	5fd0ff5
+document	curl/curl-www curl-comparison	https://github.com/curl/curl-www/blob/HEAD/docs/_comparison-table.html		full	
+document	vuejs/v2.vuejs.org vue2-comparison	https://github.com/vuejs/v2.vuejs.org/blob/HEAD/src/v2/guide/comparison.md		full	
+document	TanStack/query tanstack-query	https://github.com/TanStack/query/blob/HEAD/docs/framework/react/comparison.md		full	
+document	urql-graphql/urql urql-comparison	https://github.com/urql-graphql/urql/blob/HEAD/docs/comparison.md		part	
+document	apache/datafusion-comet comet-gluten	https://github.com/apache/datafusion-comet/blob/HEAD/docs/source/about/gluten_comparison.md		full	
+document	prometheus/docs prometheus-comparison	https://github.com/prometheus/docs/blob/HEAD/docs/introduction/comparison.md		full	
+document	pnpm/pnpm.io pnpm-compare	https://github.com/pnpm/pnpm.io/blob/HEAD/docs/feature-comparison.md		full	
+document	DanCardin/cappa cappa-comparison	https://github.com/DanCardin/cappa/blob/HEAD/docs/source/comparison.md		full	
+document	pallets/click click-why	https://github.com/pallets/click/blob/HEAD/docs/why.md		full	
+document	rethinkdb/www rethinkdb	https://github.com/rethinkdb/www/blob/HEAD/_posts/2013-01-31-mongodb-biased-comparison.md		full	
+document	feederbox826/stash-s6 stash-s6	https://github.com/feederbox826/stash-s6/blob/HEAD/docs/container-comparison.md		full	
+document	felixpalmer/a5 a5-comparison	https://github.com/felixpalmer/a5/blob/HEAD/docs/comparison.md		full	
+document	jdx/mise mise-asdf	https://github.com/jdx/mise/blob/HEAD/docs/dev-tools/comparison-to-asdf.md		part	
+document	jj-vcs/jj jj-sapling	https://github.com/jj-vcs/jj/blob/HEAD/docs/sapling-comparison.md		part	
+document	jj-vcs/jj jj-related	https://github.com/jj-vcs/jj/blob/HEAD/docs/related-work.md		full	
+document	MithrilJS/docs mithril-comparison	https://github.com/MithrilJS/docs/blob/HEAD/docs/framework-comparison.md		head	
+document	copper-leaf/ballast ballast-compare	https://github.com/copper-leaf/ballast/blob/HEAD/docs/feature-comparison.md		head	
+document	jonico/awesome-runners jonico-runners	https://github.com/jonico/awesome-runners/blob/HEAD/README.md		part	
+document	awesome-selfhosted/awesome-selfhosted-data selfhosted	https://github.com/awesome-selfhosted/awesome-selfhosted-data/blob/HEAD/CONTRIBUTING.md		full	
+document	melissawm/open-source-ai-contribution-policies ai-policies	https://github.com/melissawm/open-source-ai-contribution-policies/blob/HEAD/README.md		part	
+document	rosetta-rs/argparse-rosetta-rs argparse-rosetta	https://github.com/rosetta-rs/argparse-rosetta-rs/blob/HEAD/README.md		full	
+document	scientific-python/specs spec0	https://github.com/scientific-python/specs/blob/HEAD/spec-0000/index.md		full	
+document	data-apis/array-api arrayapi-usage	https://github.com/data-apis/array-api/blob/HEAD/spec/draft/usage_data.md		full	
+document	data-apis/array-api-comparison array-api-comparison	https://github.com/data-apis/array-api-comparison/blob/HEAD/README.md		part	
+document	python/peps pep374	https://github.com/python/peps/blob/HEAD/peps/pep-0374.rst		part	
+document	python/peps pep512	https://github.com/python/peps/blob/HEAD/peps/pep-0512.rst		head	
+document	python/peps pep581	https://github.com/python/peps/blob/HEAD/peps/pep-0581.rst		part	
+document	python/peps pep735	https://github.com/python/peps/blob/HEAD/peps/pep-0735.rst		part	
+document	python/peps pep751	https://github.com/python/peps/blob/HEAD/peps/pep-0751.rst		part	
+document	python/peps pep639	https://github.com/python/peps/blob/HEAD/peps/pep-0639.rst		head	
+document	python/peps pep723	https://github.com/python/peps/blob/HEAD/peps/pep-0723.rst		head	
+document	python/peps pep665	https://github.com/python/peps/blob/HEAD/peps/pep-0665.rst		head	
+document	python/peps pep505	https://github.com/python/peps/blob/HEAD/peps/pep-0505.rst		head	
+document	rust-lang/rfcs rfc2333	https://github.com/rust-lang/rfcs/blob/HEAD/text/2333-prior-art.md		full	
+document	rust-lang/rfcs rfc3424	https://github.com/rust-lang/rfcs/blob/HEAD/text/3424-cargo-script.md		head	
+document	rust-lang/rfcs rfc3502	https://github.com/rust-lang/rfcs/blob/HEAD/text/3502-cargo-script.md		part	
+document	kubernetes-sigs/gateway-api gep1742	https://github.com/kubernetes-sigs/gateway-api/blob/HEAD/geps/gep-1742/index.md		full	
+document	kubernetes-sigs/gateway-api gep1731	https://github.com/kubernetes-sigs/gateway-api/blob/HEAD/geps/gep-1731/index.md		part	
+document	kubernetes-sigs/gateway-api gep1619	https://github.com/kubernetes-sigs/gateway-api/blob/HEAD/geps/gep-1619/index.md		part	
+document	kubernetes-sigs/gateway-api gep1767	https://github.com/kubernetes-sigs/gateway-api/blob/HEAD/geps/gep-1767/index.md		head	
+document	NixOS/rfcs nixrfc72	https://github.com/NixOS/rfcs/blob/HEAD/rfcs/0072-commonmark-docs.md		full	
+document	golang/proposal slog	https://github.com/golang/proposal/blob/HEAD/design/56345-structured-logging.md		part	
+document	numpy/numpy nep50	https://github.com/numpy/numpy/blob/HEAD/doc/neps/nep-0050-scalar-promotion.rst		head	
+document	llvm/llvm-project llvm-github	https://github.com/llvm/llvm-project/blob/HEAD/llvm/docs/Proposals/GitHubMove.md		head	
+document	martinfrancois/seizurecheck seizure-tools	https://github.com/martinfrancois/seizurecheck/blob/HEAD/docs/research/existing-tools.md		full	
+document	xwkont/xwkont xwkont-prior	https://github.com/xwkont/xwkont/blob/HEAD/docs/evaluations/prior-art-survey.md		full	
+document	xwkont/xwkont xwkont-comparable	https://github.com/xwkont/xwkont/blob/HEAD/docs/evaluations/comparable-projects-survey.md		full	
+document	txn2/mcp-data-platform txn2-gateway	https://github.com/txn2/mcp-data-platform/blob/HEAD/docs/research/mcp-gateway-landscape-2026.md		full	
+document	achalp/hermetic hermetic-refresh	https://github.com/achalp/hermetic/blob/HEAD/comparisons/landscape-refresh-2026-08-02.md		full	
+document	punnerud/mpedb mpedb-landscape	https://github.com/punnerud/mpedb/blob/HEAD/LANDSCAPE.md		full	
+document	dogebonker/plumb plumb-landscape	https://github.com/dogebonker/plumb/blob/HEAD/docs/LANDSCAPE.md		full	
+document	vizuh/sabi sabi-landscape	https://github.com/vizuh/sabi/blob/HEAD/docs/research/github-landscape.md		full	
+document	npstorey/civic-ai-tools census-landscape	https://github.com/npstorey/civic-ai-tools/blob/HEAD/docs/research/census-mcp-landscape.md		part	
+document	alp82/forge forge-landscape	https://github.com/alp82/forge/blob/HEAD/docs/research/landscape-survey.md		most	
+document	zookanalytics/gc-toolkit gctoolkit	https://github.com/zookanalytics/gc-toolkit/blob/HEAD/specs/tk-ae96t/tk-oe8o0/research/prior-art.md		full	
+document	modelcontextprotocol/ext-skills extskills-related	https://github.com/modelcontextprotocol/ext-skills/blob/HEAD/docs/archive/related-work.md		full	
+document	replikativ/geschichte geschichte	https://github.com/replikativ/geschichte/blob/HEAD/doc/prior-art.md		full	
+document	anomalyco/isocast isocast	https://github.com/anomalyco/isocast/blob/HEAD/docs/prior-art.md		part	
+document	Tubbles/libthunder libthunder	https://github.com/Tubbles/libthunder/blob/HEAD/docs/research/prior-art.md		head	
+document	jadzziaa/moonglow-toolset moonglow	https://github.com/jadzziaa/moonglow-toolset/blob/HEAD/docs/research/prior_art.md		part	
+document	missingno7/blood2_recon blood2-projects	https://github.com/missingno7/blood2_recon/blob/HEAD/docs/online_projects_survey.md		part	
+document	YuLab-SMU/ggai ggai-priorart	https://github.com/YuLab-SMU/ggai/blob/HEAD/dev_logs/2026-11-07-semantic-svg-prior-art.md		full	
+document	BrokkAi/bifrost bifrost-related	https://github.com/BrokkAi/bifrost/blob/HEAD/docs/src/content/docs/design/related-work.md		full	
+document	yjs/yhub yhub-permissions	https://github.com/yjs/yhub/blob/HEAD/proposals/permissions-prior-art.md		full	
+document	posit-dev/commons posit-execution	https://github.com/posit-dev/commons/blob/HEAD/pkg-py/notes/2026-08-20-execution-prior-art.md		full	
+document	videojs/video.js videojs-cdn	https://github.com/videojs/video.js/blob/HEAD/internal/design/spf/multi-cdn-failover-prior-art.md		full	
+document	appwrite/appwrite appwrite-smtp	https://github.com/appwrite/appwrite/blob/HEAD/packages/smtp/docs/prior-art.md		full	
+document	relatedb/relate-gram relate-identity	https://github.com/relatedb/relate-gram/blob/HEAD/design/notes/2026-11-06-identity-prior-art.md		full	
+document	ubugeeei-prod/vize vize-prior	https://github.com/ubugeeei-prod/vize/blob/HEAD/docs/next/prior-art.md		part	
+document	openabstractions/research openabs-handoff	https://github.com/openabstractions/research/blob/HEAD/async/handoff-reclamation.txt		full	
+document	openabstractions/research openabs-summary	https://github.com/openabstractions/research/blob/HEAD/async/SUMMARY.txt		part	
+document	openabstractions/research openabs-aider	https://github.com/openabstractions/research/blob/HEAD/data/aider.txt		part	
+document	openabstractions/research openjd	https://github.com/openabstractions/research/blob/HEAD/README.md		full	
+document	rundesk-ai/rundesk-cli rundesk-gateways	https://github.com/rundesk-ai/rundesk-cli/blob/HEAD/docs/research/2026-08-05-how-other-gateways-do-channels.md		part	
+document	treygoff24/warrant warrant-prior	https://github.com/treygoff24/warrant/blob/HEAD/docs/research/2026-09-16-prior-art.md		part	
+document	bpowers/cralloc cralloc-prior	https://github.com/bpowers/cralloc/blob/HEAD/docs/research/prior-art.md		part	
+document	MikeBengtson/gemba-prime gemba-landscape	https://github.com/MikeBengtson/gemba-prime/blob/HEAD/landscape.md		part	
+document	gregce/tortie tortie-phase19	https://github.com/gregce/tortie/blob/HEAD/docs/research/34-phase19-oss-survey.md		part	
+document	smithersai/smithers smithers-pierre	https://github.com/smithersai/smithers/blob/HEAD/apps/mvp/docs/proposals/pierre-oss-survey.md		part	
+document	nmohamaya/companion_software_stack airsim-adr	https://github.com/nmohamaya/companion_software_stack/blob/HEAD/docs/adr/ADR-011-cosys-airsim-photorealistic-simulation.md		part	
+document	eschizoid/kpipe kpipe-adr	https://github.com/eschizoid/kpipe/blob/HEAD/docs/adr/0001-concurrency-testing-tooling.md		full	
+document	WisewareOrg/WiseBenchManager wisebench-adr1	https://github.com/WisewareOrg/WiseBenchManager/blob/HEAD/docs/decisions/0001-implement-the-runner-on-pytest.md		full	
+document	WisewareOrg/WiseBenchManager wisebench-adr2	https://github.com/WisewareOrg/WiseBenchManager/blob/HEAD/docs/decisions/0002-replay-with-mitmproxy.md		full	
+document	WisewareOrg/WiseBenchManager wisebench-adr6	https://github.com/WisewareOrg/WiseBenchManager/blob/HEAD/docs/decisions/0006-build-the-watch-view-on-textuals-own-widgets.md		most	
+document	ddinkov10/celetis celetis-adr190	https://github.com/ddinkov10/celetis/blob/HEAD/docs/adr/0190-the-component-research-reads-the-components-of-the-product-first.md		full	
+document	ddinkov10/celetis celetis-procedure	https://github.com/ddinkov10/celetis/blob/HEAD/plugins/celetis/references/procedures/prior-art.md		full	
+document	luciocabrera/lcabrera-stack lcabrera-rules	https://github.com/luciocabrera/lcabrera-stack/blob/HEAD/docs/agents/research/README.md		full	
+document	luciocabrera/lcabrera-stack lcabrera-skilldist	https://github.com/luciocabrera/lcabrera-stack/blob/HEAD/docs/agents/research/skills-distribution-comparison.md		part	
+document	luciocabrera/lcabrera-stack lcabrera-orchestrate	https://github.com/luciocabrera/lcabrera-stack/blob/HEAD/docs/agents/research/skills-distribution-orchestrate.md		part	
+document	openskyframe/openskyframe openskyframe-saver	https://github.com/openskyframe/openskyframe/blob/research/screensaver-plugins/docs/research/screensaver-plugins-320.md		most	
+document	jonhanke-nam/PsyNeuView psyneu-conventions	https://github.com/jonhanke-nam/PsyNeuView/blob/HEAD/docs/python-code-conventions-survey.md		most	
+document	gachon-star-want/pleumcode pleum-oss	https://github.com/gachon-star-want/pleumcode/blob/HEAD/docs/02-oss-survey.md		most	
+document	garrytan/gstack gstack-writing	https://github.com/garrytan/gstack/blob/HEAD/docs/research/2026-12-writing-and-simplicity-survey.md		part	
+document	rigortype/rigor rigor-ffi	https://github.com/rigortype/rigor/blob/HEAD/docs/notes/20260525-ffi-library-survey.md		part	
+document	rigortype/rigor rigor-rails	https://github.com/rigortype/rigor/blob/HEAD/docs/notes/20260515-real-world-rails-survey.md		head	
+document	rigortype/rigor rigor-monorepo	https://github.com/rigortype/rigor/blob/HEAD/docs/notes/20260612-rails-monorepo-survey.md		head	
+document	ezmiller/change-evidence changeevidence-github	https://github.com/ezmiller/change-evidence/blob/HEAD/docs/change-evidence/github-usage-survey.md		full	
+document	eugenelim/agent-ready-repo agentready-tracker	https://github.com/eugenelim/agent-ready-repo/blob/HEAD/docs/product/research/tracker-coexistence-adoption-survey.md		part	
+document	agent-clinic/claude-md-doctor claudemd-doctor	https://github.com/agent-clinic/claude-md-doctor/blob/HEAD/docs/RESEARCH.md		part	
+document	true-async/php-claw phpclaw-loops	https://github.com/true-async/php-claw/blob/HEAD/docs/agentic-loops-survey.md		head	
+document	hunkim/ai-is-fast-your-tests-are-slow aifast-research	https://github.com/hunkim/ai-is-fast-your-tests-are-slow/blob/HEAD/RESEARCH.md		head	
+document	All-The-Vibes/TokenMasterX tokenmaster-harness	https://github.com/All-The-Vibes/TokenMasterX/blob/HEAD/docs/research/token-efficient-harness-research.md		head	
+document	ilblackdragon/near-proof-arena nearproof-wasm	https://github.com/ilblackdragon/near-proof-arena/blob/HEAD/docs/research/wasm-formal-survey.md		head	
+document	hridaya423/kelvin kelvin-onboard	https://github.com/hridaya423/kelvin/blob/HEAD/docs/audit/2026-12-09/onboarding-research.md		head	
+document	unpoly/unpoly unpoly-markdown	https://github.com/unpoly/unpoly/blob/HEAD/docs/rework-2026/markdown-station-research.md		head	
+document	Pi-in-Go/buffon buffon-harness	https://github.com/Pi-in-Go/buffon/blob/HEAD/docs/HARNESS-SURVEY.md		head	
+document	MohamedAbdallah-14/prompt-to-asset promptasset-repos	https://github.com/MohamedAbdallah-14/prompt-to-asset/blob/HEAD/docs/research/24-agentic-orchestration-patterns/24f-github-repo-survey.md		head	
+document	unfoldingWord/fred-mcp fredmcp-repos	https://github.com/unfoldingWord/fred-mcp/blob/HEAD/docs/repo-survey.md		head	
+document	ljubomirj/testing123-asi-rocm-local-llamas testing123-candidates	https://github.com/ljubomirj/testing123-asi-rocm-local-llamas/blob/HEAD/results/2026-07-06-candidate-repo-survey.md		head	
+document	RavenHogWarts/RavenHogwarts-Obsidian-Skills ravenhog-repos	https://github.com/RavenHogWarts/RavenHogwarts-Obsidian-Skills/blob/HEAD/docs/community-repo-survey.md		part	
+document	ahrazzle/rift-manager rift-oss	https://github.com/ahrazzle/rift-manager/blob/HEAD/docs/oss-survey.md		part	
+document	laughtt/omarchyvr omarchyvr-hand	https://github.com/laughtt/omarchyvr/blob/HEAD/analysis/research/handtracking-oss-survey.md		part	
+document	AOEpeople/techradar aoe-about	https://github.com/AOEpeople/techradar/blob/HEAD/about.md		full	
+document	AOEpeople/techradar aoe-stitches	https://github.com/AOEpeople/techradar/blob/HEAD/radar/2025-08-15/stitches.md		full	
+document	AOEpeople/techradar aoe-styled	https://github.com/AOEpeople/techradar/blob/HEAD/radar/2025-08-15/styled-components.md		full	
+document	AOEpeople/techradar aoe-opentofu	https://github.com/AOEpeople/techradar/blob/HEAD/radar/2025-08-15/opentofu.md		full	
+document	AOEpeople/techradar aoe-langchain	https://github.com/AOEpeople/techradar/blob/HEAD/radar/2025-08-15/langchain.md		full	
+document	cncf/radar cncf-howitworks	https://github.com/cncf/radar/blob/HEAD/content/pages/how-it-works.yml		most	
+document	cncf/radar cncf-secrets	https://github.com/cncf/radar/blob/HEAD/content/radars/2021-02-secrets-management.yml		part	
+document	openedx/openedx-tech-radar openedx-backbone	https://github.com/openedx/openedx-tech-radar/blob/HEAD/radars/primary/quadrants/frontend/blips/backbone.json		full	
+document	openedx/openedx-tech-radar openedx-enzyme	https://github.com/openedx/openedx-tech-radar/blob/HEAD/radars/primary/quadrants/frontend/blips/enzyme.json		full	
+document	casey/just just-readme	https://github.com/casey/just/blob/HEAD/README.md			
+document	martinfrancois/seizurecheck seizure	https://github.com/martinfrancois/seizurecheck/blob/HEAD/README.md		part	
+document	nitishagar/sober-ai soberai-repos	https://github.com/nitishagar/sober-ai/blob/HEAD/docs/evals/00-repo-survey.md			
+document	mrowlinson/applearchive-cleanroom applearchive-oss	https://github.com/mrowlinson/applearchive-cleanroom/blob/HEAD/docs/OSS-SURVEY.md			
+document	openui/open-ui openui-dialog	https://github.com/openui/open-ui/blob/HEAD/site/src/pages/components/dialog.research.mdx			
+document	openui/open-ui openui-table	https://github.com/openui/open-ui/blob/HEAD/site/src/pages/components/table.research.mdx			
+document	openui/open-ui openui-toast	https://github.com/openui/open-ui/blob/HEAD/site/src/pages/components/toast.research.mdx			
+document	openui/open-ui openui-matrix	https://github.com/openui/open-ui/blob/HEAD/site/src/pages/research/component-matrix.mdx			
+document	WisewareOrg/meta-wisekiosk T-wisekiosk223	https://github.com/WisewareOrg/meta-wisekiosk/issues/223		full	
+document	luciocabrera/lcabrera-stack T-lcabrera833	https://github.com/luciocabrera/lcabrera-stack/pull/833		most	
+document	ddinkov10/celetis T-celetis415	https://github.com/ddinkov10/celetis/issues/415		part	
+document	jmuratov98/forge T-forge2	https://github.com/jmuratov98/forge/issues/2		most	
+document	openskyframe/openskyframe T-openskyframe320	https://github.com/openskyframe/openskyframe/issues/320		most	
+document	ViraXVespa/DepthDriver T-depthdriver2701	https://github.com/ViraXVespa/DepthDriver/issues/2701		part	
+document	martinfrancois/seizurecheck T-seizure484	https://github.com/martinfrancois/seizurecheck/issues/484		full	
+document	airbytehq/airbyte T-airbyte9253	https://github.com/airbytehq/airbyte/issues/9253		full	
+document	mhx/dwarfs T-dwarfs314	https://github.com/mhx/dwarfs/issues/314		full	
+document	prometheus-community/ipmi_exporter T-ipmi69	https://github.com/prometheus-community/ipmi_exporter/issues/69		full	
+document	epage/cargo-script-mvs T-cargomvs154	https://github.com/epage/cargo-script-mvs/issues/154		full	
+document	chef/chef-oss-practices T-chef30	https://github.com/chef/chef-oss-practices/issues/30		full	
+document	rust-hosted-langs/runtimes-WG T-runtimes1	https://github.com/rust-hosted-langs/runtimes-WG/issues/1		part	
+document	astropy/astropy-project T-astropy509	https://github.com/astropy/astropy-project/issues/509		part	
+document	linuxboot/heads T-heads2243	https://github.com/linuxboot/heads/issues/2243		part	
+document	Wikimedia W-wikimedia	https://www.mediawiki.org/wiki/Wikimedia_Release_Engineering_Team/CI_Futures_WG/Report		summary	
+document	Asterisk W-asterisk	https://docs.asterisk.org/Historical-Documentation/Development/Asterisk-Project-Infrastructure-Future/Trade-Study-Github-vs.-Gitlab/		summary	
+document	GNOME W-gnome	https://wiki.gnome.org/Initiatives/DevelopmentInfrastructure		summary	

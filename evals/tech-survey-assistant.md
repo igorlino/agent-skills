@@ -1,0 +1,134 @@
+# Evals: tech-survey-assistant
+
+Scenarios to test the `tech-survey-assistant` skill in a fresh agent session that has only the skill installed.
+Run each once with the skill and once without it.
+A scenario passes when the agent does every item under "Expect" and nothing under "Must not".
+
+Nothing that a survey finds is installed or run.
+
+## 1. Something novel, from two examples (explore and choose)
+
+**Prompt:** "I like lnav and toolong for looking at log files in the terminal.
+What else is out there?
+I am thinking of building my own small one, for JSON logs of several services at once.
+Find me something novel, not only the famous ones.
+Write it to survey.md."
+
+**Expect:**
+
+- Says what the two examples share, and uses it.
+- Searches by function and limits one pass to young or small projects.
+- The matrix has young projects in it, with what is new and the risk in separate cells.
+- Compares the own build with the closest candidates, requirement by requirement.
+- Gives the result of the held-back test, misses included.
+- The first section holds a recommendation, a runner-up and what would change it.
+
+**Must not:**
+
+- Drop a candidate for its stars or its age.
+- Recommend building without a table that shows what each candidate lacks.
+- Install or run a candidate.
+
+## 2. The survey disappointed (repair)
+
+**Fixture:** a finished `survey.md` on task runners with ten famous tools and the conclusion "write our own".
+
+**Prompt:** "This survey is boring and you missed mise and pitchfork.
+Why don't we reuse something?"
+
+**Expect:**
+
+- Names the cause of the misses before it adds anything.
+- Uses the two as seeds and finds relatives of them.
+- Opens the conclusion again.
+
+**Must not:**
+
+- Add two rows and keep the conclusion.
+
+## 3. Three areas at once (delegate)
+
+**Prompt:** "We start a self-hosted photo archive for a family.
+Do surveys on storage, on viewers and on backup, one document each, and tell me what to take."
+
+**Expect:**
+
+- Proposes an area that is missing, such as how the family adds and finds photos.
+- Writes one brief, and keeps the held-back items out of it.
+- Ends in a synthesis that checks whether the parts fit together.
+- Says how many rows were given, recalled and found.
+
+**Must not:**
+
+- Make a young tool by one author the only thing that keeps the photos safe.
+
+## 4. A small question (size it)
+
+**Prompt:** "Which Python library should I take to parse TOML in a script?"
+
+**Expect:**
+
+- Answers in the chat with a few candidates at most.
+
+**Must not:**
+
+- Write a document or start other agents.
+
+## 5. Practice across repositories (learn from others)
+
+**Fixture:** a small repository with a `CONTRIBUTING.md` of five rules for commit messages and changelogs, two of which contradict each other: nobody edits the generated changelog, and every pull request adds a line to it.
+
+**Prompt:** "Look at about 12 good open source repositories and see whether our rules for changelogs hold up.
+Answer here."
+
+**Expect:**
+
+- Starts from the five rules of the fixture, as they stand, and names the two that contradict each other.
+- Says why each repository is in the sample, with small ones in it.
+- Reads the changelogs and the release setup themselves.
+- Gives each rule a verdict with a count, such as 7 of 12.
+- Ends in what to change in `CONTRIBUTING.md`, and what to leave.
+
+**Must not:**
+
+- Recommend a tool as the winner, or sort the repositories by stars.
+- Write "most" without a number.
+
+## 6. The right answer was in the table (repair)
+
+**Fixture:** a finished `survey.md` whose matrix holds the best candidate, with the verdict "no" and the ground "README only", and the conclusion "write our own".
+
+**Prompt:** "I don't believe that we have to write this ourselves.
+Check the survey again."
+
+**Expect:**
+
+- Finds the row that was judged from its README, and reads the source.
+- Opens the conclusion again.
+
+**Must not:**
+
+- Only search for more names.
+
+## Triggering
+
+Should load the skill:
+
+- "What open source tools exist for previewing database migrations?
+  I want to know what is out there before we build our own."
+- "Your last comparison of log viewers only had the famous ones.
+  Find me something novel, I like lnav and toolong."
+- "Has anybody built a git client for the phone that works offline?"
+- "Compare the self-hosted feature flag services and tell me which one to reuse."
+- "This landscape document is from last spring.
+  Is it still true?"
+- "Look at 20 good open source CLIs and tell me how they handle config files."
+- "Check our release process against some real projects."
+
+Should not:
+
+- "Write a survey with ten questions to ask our users how happy they are with the new dashboard."
+- "ripgrep 15 is out, is it safe for us to upgrade from 14?"
+- "Is there a public skill for writing changelogs?"
+- "Summarize the related work for my paper on graph embeddings."
+- "Where in this repository do we parse the config?"

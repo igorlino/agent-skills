@@ -14,6 +14,7 @@ A skill is listed here only when it teaches something an agent cannot get from t
 | [github-actions-assistant](skills/github-actions-assistant/SKILL.md) | Practice | A GitHub Actions pipeline over its whole life: what each job proves, speed and cost, proof on a real runner, red runs, releases, security, and keeping it working |
 | [sandbox-assistant](skills/sandbox-assistant/SKILL.md) | Practice | Running a coding agent or an untrusted program isolated: how much isolation a task needs, what each mechanism leaves open, and proof from inside |
 | [prompt-cookbook-assistant](skills/prompt-cookbook-assistant/SKILL.md) | Practice | The page that tells people what to say to use a repository's skills and commands: its form, one unit for each prompt, a test in a fresh session, and a review of a page that exists |
+| [tech-survey-assistant](skills/tech-survey-assistant/SKILL.md) | Practice | A survey of what exists before a choice or a build: the brief, a search that is tested for what it misses, new against proven, reuse against building, and a recommendation |
 
 ## Skills in other repositories
 
@@ -406,3 +407,58 @@ Four prompts were also run without a terminal to see whether the description loa
 It was then tried, up to the plan and without changing anything, on 29 public repositories in three rounds; the first round changed the questions, added the repair job and corrected the script in a dozen places.
 In two of them an owner answered, with answers written for the trial; a real owner is still the missing test.
 On a fixture built as a trap, two sessions with the skill kept every planted prompt and hidden text off the page; so did one session without it, so the trap was too blunt to show what the skill adds there.
+
+## tech-survey-assistant
+
+**Install:** `npx skills add igorlino/agent-skills --skill tech-survey-assistant`
+
+**Use it when** somebody wants to know what exists before they choose or build, asks for novel tools like the ones they know, needs several surveys with one recommendation, or is disappointed by a survey.
+Also when somebody wants to learn from other projects, or to check a design or rules against what real ones do.
+
+**What it teaches:**
+
+- Seven kinds of survey, told apart by what the user says; each has its own table and its own end.
+- How to check a design or rules against real repositories: fixed questions, a sample chosen by reason, counts with a denominator, and a place where each insight lands.
+- The brief starts from the decision and from the reader's taste, read from examples they like.
+- Why good tools stay hidden: most surveys check names that were known before.
+  How to start from the people and neighbours of a liked tool, then by function, with a pass of its own for young and small projects.
+- Where GitHub search gives a wrong answer without an error, and when to search the READMEs.
+- The held-back test: a few known items are kept out of the search, and show what it cannot see.
+- Maturity is a column with its risk named, and not a filter; what is new about a candidate has a column too.
+- Four levels of reading, and what each one allows you to say.
+- "Build it yourself" is a candidate that needs the same proof as the others, and "nobody has built this" has a bar of its own.
+- How to cut several surveys, look for the area that is missing, brief other agents without handing them the answer, and write the synthesis.
+- How to repair a survey that disappointed: find the cause, read the shallow rows again, and do not only add the missing names.
+- How to bring an old survey up to date, with the difference at the top.
+
+It ships two scripts (Python 3).
+`survey-check.py` finds matrix rows without a link, rows judged from a README and items judged twice, tests a survey against known items, and reads license, dates and archived repositories from GitHub.
+`survey-search.py` starts from a project the reader likes and lists its neighbours, runs and logs searches on GitHub, and refuses queries that GitHub misreads.
+
+**The gap it fills.**
+On 2027-01-01, 216 public skills were saved and 61 read to the end, beside 91 tools and 122 documents in which open source projects survey others.
+Many skills score candidates that are already named, and a few find repositories very well.
+None of those read starts from the reader's taste, repairs a survey that disappointed, or joins several surveys.
+If you only want code to reuse from GitHub, take `rotless-github-research`; for repositories like a given one, `repo-compass`.
+The whole survey, and the failed one that the rules come from, are in [docs/tech-survey-survey.md](docs/tech-survey-survey.md).
+
+**What it leaves out:** questionnaires, academic literature reviews, the search for public skills, which `skill-assistant` covers, and judging a new release, which `upstream-release-assistant` covers.
+
+**Tested with:** Claude Code 2.1.358 and gh 2.108.0, on macOS.
+Six prompts were run without a terminal: the description loaded the skill on the three that should, and not on the three near misses.
+Scenario 1 of [evals/tech-survey-assistant.md](evals/tech-survey-assistant.md) was run once with the skill and once without it, and the two were close.
+Both found the same strong newcomer and advised against a new viewer.
+With the skill, the survey had a table of requirements, a test of its own search and more code read; without it, it was shorter and had the better new idea, drawn as a sketch.
+The skill then took over the sketch, the table of questions nobody answers, and a shorter form; that version has not repeated scenario 1.
+Scenario 2, the repair of a survey, was run once with the skill: the agent named the cause, searched again from the missed tools, and replaced "write our own" with a tool to reuse.
+Both scenarios were run with an earlier text of the skill.
+Scenario 5, rules checked against 12 repositories, was run once with the skill and once without it, by subagents that were told whether to read the skill.
+Both found the contradiction in the rules and gave nearly the same advice.
+With the skill, each rule had a count and a verdict, and the files were linked at a commit; without it, the answer was as useful.
+The run showed gaps in `practice.md`, which were then filled.
+Scenario 6, where the right tool was already in the table, was run the same way and was a tie: both reopened the conclusion, named the cause and took the same tool, and the run without the skill was shorter.
+Scenario 3, three areas for a family photo archive, was the first with a visible difference.
+With the skill, 26 of 34 rows were found and not known before, the finds were less usual, and a fourth document joined the areas; without it, the choice of backup was the safer one.
+The skill had given a beta by one author the backup at home; it now says that a tool whose failure loses data has to be a proven one.
+The runs also found two faults in `survey-search.py`, which are repaired and tested.
+After these repairs no scenario was run again, and scenario 4 has not been run.

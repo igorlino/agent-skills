@@ -15,6 +15,7 @@ The last column says what happens when you send the request: the agent changes n
 | Skills | [Decide whether something should be a skill](#decide-whether-something-should-be-a-skill) | `skill-assistant` | [Changes nothing](#changes-nothing) |
 | Dependencies | [Know whether a tool upgrade is safe to merge](#know-whether-a-tool-upgrade-is-safe-to-merge) | `upstream-release-assistant` | [Changes nothing](#changes-nothing) |
 | CI | [Find out why CI is slow before you change it](#find-out-why-ci-is-slow-before-you-change-it) | `github-actions-assistant` | [Changes nothing](#changes-nothing) |
+| Research | [Find out what exists before you build](#find-out-what-exists-before-you-build) | `tech-survey-assistant` | [Changes nothing](#changes-nothing) |
 | Git | [Find one of your repositories by name](#find-one-of-your-repositories-by-name) | `gik-cli` | [Changes nothing](#changes-nothing) |
 | Task runner | [See what commands a project has](#see-what-commands-a-project-has) | `justz-cli` | [Changes nothing](#changes-nothing) |
 | Machine setup | [Find out what is wrong with your machine](#find-out-what-is-wrong-with-your-machine) | `rigz-cli` | [Changes nothing](#changes-nothing) |
@@ -74,6 +75,16 @@ Our GitHub Actions CI takes too long. Measure where the time goes and tell me wh
 ```
 
 The agent measures the last runs with `gh`, names the job that sets the wait, and lists what each slow job has caught.
+
+### Find out what exists before you build
+
+`tech-survey-assistant` · changes nothing
+
+```text
+What already exists for <what it should do>? I like <a tool you like>. Answer here, without a file, before we build our own.
+```
+
+The agent searches, and answers with a recommendation, a runner-up and a table of the candidates.
 
 ### Find one of your repositories by name
 
