@@ -1,6 +1,6 @@
 # agent-skills
 
-![agent-skills banner. A terminal runs npx skills add igorlino/agent-skills --list, which finds 7 skills and lists them: biometric-1password, prompt-cookbook-assistant, readme-banner-authoring, rumdl, sandbox-assistant, skill-assistant and upstream-release-assistant. Its last line says to use --skill with a name to install one.](docs/assets/banner.svg)
+![agent-skills banner. A terminal runs npx skills add igorlino/agent-skills --list, which finds 8 skills and lists them: biometric-1password, github-actions-assistant, prompt-cookbook-assistant, readme-banner-authoring, rumdl, sandbox-assistant, skill-assistant and upstream-release-assistant. Its last line says to use --skill with a name to install one.](docs/assets/banner.svg)
 
 Skills for coding agents such as Claude Code, Codex and Cursor.
 Each one gives your agent the judgment that a tool's `--help` does not: what to look at first, which choice fits your repository, what to check afterwards, and when to ask you.
