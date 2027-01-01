@@ -23,7 +23,7 @@ Go wide with little, then deep on few.
 
 Do not recommend from "read".
 A README is an advertisement, also when it is honest.
-In [one small study](https://github.com/Nathanjr123/repo-testify) 10 of 75 README claims were judged rightly by reading, and 63 of 75 by running them.
+In [one small study](https://github.com/Nathanjr123/repo-testify) 10 of 75 README claims were judged rightly by reading, and 63 of 75 by running them; on a wider set it was 22 and 125 of 143.
 
 ## What to read in a finalist
 
@@ -58,6 +58,8 @@ Put both in the matrix, in columns of their own: **what is new about it** and **
 - Risk is concrete: one author, two months old, macOS only, no license.
 - A small tool with a strong idea can be taken as a base, as a part, or as an idea.
   Say which.
+- Young tools are for ideas and parts first.
+  Between two bases that both fit, the mature one wins: agents like to pick the young look-alike, as [one project saw in its tests](https://github.com/iDiagoValeta/mouseketool/blob/HEAD/evals/results/2026-11-10/README.md).
 - **Ask what happens when it fails.**
   If a failure loses data, money or access, the proven tool gets the job, and the new one runs beside it until it has earned more.
   A beta by one author can show the family photos; it is not the only backup of them.
@@ -79,6 +81,8 @@ Fill this for the three closest candidates and for the own build:
   Go one step down only when the step above fails a must-have.
 - "We need only a little of it" is a reason to take a part, not to write one.
 - If the answer is "build", name the smallest thing that is missing, and reuse the rest.
+- Code that exists already, such as a draft of the user's or of yours, is one candidate among the others.
+  What it has cost is no argument.
 - Doing nothing is a candidate too.
   Say what it costs.
 - "You have it already" is a verdict, beside use, take a part, and build.
@@ -91,9 +95,11 @@ Fill this for the three closest candidates and for the own build:
 You may write it only when all of these hold:
 
 - no route that matters refused or was out of reach;
-- three wordings ran, each on two routes;
+- three wordings ran, each on two routes, and each of them returned something: a query with no result at all tested the words, and not the field;
 - a last round, with the words learned on the way, brought nothing;
 - the nearest matches are in the document, with the place where each one stops.
+
+For an idea, as against a tool, papers are a route too: a research field may have had it for ten years.
 
 Otherwise the answer is "unknown".
 Also then write "none found with these words on these routes", and never "novel" or "the first".

@@ -73,10 +73,18 @@ cat > "${work}/depth.md" <<'MD'
 | [eps](https://github.com/acme/eps) | Medium: documents read, code not opened |
 | [zeta](https://github.com/acme/zeta) | High: read the filter in `src/main.rs` |
 | [eta](https://github.com/acme/eta) | Low: `README.md` |
+| [theta](https://github.com/acme/theta) | High: installed and used it for a week |
+| [iota](https://github.com/acme/iota) | High: read src/main.rs |
+| [kappa](https://github.com/acme/kappa) | Medium: read `docs/guide.md` |
+| [lambda](https://github.com/acme/lambda) | Medium: read in full |
+| [mu](https://github.com/acme/mu) | Medium: source code of the README only |
+| [nu](https://github.com/acme/nu) | High: read the code, not run |
 
 | Insight | Landed in |
 | --- | --- |
 | keep a log | nowhere |
+| one source, twice ([a](https://github.com/acme/alpha)) | here |
+| one source, twice ([b](https://github.com/acme/alpha)) | there |
 MD
 
 echo "shallow"
@@ -85,18 +93,24 @@ is "a row without depth is reported" "${rc}" 1
 has "a row from a README" "${out}" "beta: Medium: README only"
 has "a row without a ground" "${out}" "delta: no ground given: High"
 has "code that was not opened is no depth" "${out}" "eps: Medium"
-has "the count" "${out}" "4 of 7 row(s)"
+has "the count" "${out}" "7 of 13 row(s)"
 hasnt "a row that was run passes" "${out}" "alpha"
 hasnt "a row read in the source passes" "${out}" "gamma"
 hasnt "a named source file is depth" "${out}" "zeta"
 has "a named README is not" "${out}" "eta: Low"
+hasnt "a tool that was used passes" "${out}" "theta"
+hasnt "a source file without backticks passes" "${out}" "iota"
+hasnt "code that was read and not run passes" "${out}" "nu: "
+has "a page of text is no code" "${out}" "kappa: Medium: read"
+has "a ground that is given is not called missing" "${out}" "lambda: Medium: read in full"
+has "the source of a README is a README" "${out}" "mu: Medium"
 python3 "${check}" shallow "${work}/none.md" >/dev/null 2>&1; rc=$?
 is "no matrix is not a pass" "${rc}" 1
 
 echo "another table"
 out="$(python3 "${check}" rows "${work}/depth.md" --column "Landed in" 2>&1)"; rc=$?
 has "the named column marks the table" "${out}" "keep a log: no link"
-has "and only that table" "${out}" "1 row(s)"
+has "and only that table" "${out}" "3 row(s), 1 thing(s)"
 
 echo "recall"
 out="$(python3 "${check}" recall "${work}/good.md" --expect acme/alpha ACME/Beta 2>&1)"; rc=$?
@@ -109,6 +123,18 @@ printf '\nMissed at first: other/tool.\n' >> "${work}/good.md"
 out="$(python3 "${check}" recall "${work}/good.md" --expect other/tool 2>&1)"; rc=$?
 is "an item that is only reported as missed is a miss" "${rc}" 1
 has "and the output says where it is" "${out}" $'MISSED\tother/tool\tnamed outside the matrix only'
+
+mkdir "${work}/log"
+printf 'repository\tstars\tcreated\tpushed\tdescription\tquery\nacme/alpha\t1\t\t\tlike other/thing\tq\nacme/aside\t1\t\t\td\tq\n' > "${work}/log/hits.tsv"
+out="$(python3 "${check}" recall "${work}/good.md" --log "${work}/log" --expect acme/alpha acme/aside 2>&1)"; rc=$?
+is "with the log, a find that was set aside is no miss" "${rc}" 0
+has "and it is called what it is" "${out}" $'no row\tacme/aside\tin the search log'
+out="$(python3 "${check}" recall "${work}/good.md" --log "${work}/log" --expect other/thing acme/beta 2>&1)"; rc=$?
+is "a row that no search brought is a miss of the search" "${rc}" 1
+has "a name in a description is no hit" "${out}" $'MISSED\tother/thing'
+has "the count of the search" "${out}" "0 of 2 brought by the search"
+python3 "${check}" recall "${work}/good.md" --log "${work}/nolog" --expect a/b >/dev/null 2>&1; rc=$?
+is "a log that is not there" "${rc}" 2
 
 echo "facts"
 mkdir "${work}/bin"
@@ -131,6 +157,11 @@ is "one request for all" "$(wc -l < "${GH_LOG}" | tr -d ' ')" 1
 hasnt "it only reads" "$(cat "${GH_LOG}")" "mutation"
 GH_DOWN=1 PATH="${work}/bin:${PATH}" python3 "${check}" facts "${work}/good.md" >/dev/null 2>&1; rc=$?
 is "no answer is not a pass" "${rc}" 2
+
+out="$(python3 "${check}" facts "${work}/none.md" 2>&1)"; rc=$?
+is "no table is not a pass for facts" "${rc}" 1
+has "and facts says so" "${out}" "no table with a confidence column"
+has "and so does recall" "$(python3 "${check}" recall "${work}/none.md" --expect a/b 2>&1)" "no table with a confidence column"
 
 echo "use"
 python3 "${check}" >/dev/null 2>&1; rc=$?

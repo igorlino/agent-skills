@@ -13,43 +13,34 @@
 ## Why good tools stay hidden
 
 Five surveys on one subject missed five tools that the reader then named.
-Their sessions were taken apart on 2027-01-01.
+Of their 124 linked rows, 106 were names from the instructions or from the agent's own words; a repository search brought 11.
+**A survey that checks what you know already is not a search**, though each row has a link, a date and a license.
 
-| What was tested | Result |
-| --- | --- |
-| Where the 124 linked rows came from | 106 were names that the agents had before they searched: 53 from their instructions, 53 from memory. A repository search brought 11 |
-| The same queries without the sort by stars, 100 results each, and again for small and young projects | None of the five |
-| 60 queries written blind for the subject, each of them twice, half of them from a list of daily jobs | About 5,000 repositories, none of the five |
-| The stars of one: 61,596 | Famous, and missed as well |
-| A short query for exactly what one of them does, written by somebody who knew it | Found at the first place, for two of five |
-| One step from a single one of the five: its owner, its contributors, its name | Another of the five, for four of five seeds, among 170 to 705 repositories |
-
-- **A survey that checks what you know already is not a search.**
-  It looks like one: each row has a link, a date and a license.
-- **The sort by stars was not the cause.**
-  Nobody had asked for what those tools do.
-- **More words do not repair it.**
-  A busy subject has thousands of projects, and a query finds the one you can describe already.
-- **People and neighbours are the better route** when the reader has a taste.
-  The five were named by one person, so they were likely to be near each other; taste works like that.
-
-So do not promise to find everything.
-Find things as good as the examples, and say how you looked.
+Afterwards, 60 broad queries found none of the five.
+With exactly the right words two of them came first, but those words come from knowing the tool.
+One step from a tool that the reader had named reached another of theirs for four of five; the same step from 19 tools that the surveys already had did so for two.
+So neighbours help when they are the neighbours of something the reader likes, and no way finds everything.
+The tests and their limits are in [the survey behind this skill](https://github.com/igorlino/agent-skills/blob/main/docs/tech-survey-survey.md).
 
 Keep the origin of each row in your log: **given**, **recalled** or **found**.
-If fewer than a third were found, you have checked what was known, and the search is still to be done.
+A name from memory becomes a row only after a search or a request of this survey has returned it, and it stays "recalled".
+If fewer than a third were found, the search is still to be done.
+A high share proves only that you searched, and not that the finds are good.
 
 ## Start from people
 
-With one example that the reader likes, do this before any keyword:
+With an example that the reader likes, do this first:
 
 ```bash
 python3 scripts/survey-search.py --log DIR --around owner/repo other/repo
 ```
 
-It lists what is one step away: the owner's other repositories and newest stars, the same for the main contributors, and whoever mentions the name.
+It lists what is one step away: what its README links, the owner's other repositories and newest stars, the same for the main contributors, and whoever mentions the name.
+Look at the links of the README first: authors name their rivals and what they build on.
+If the rest has nothing to do with the subject, one look is enough; go on to words.
+A find with a handful of stars by an unknown author has no neighbours worth listing: follow the links of its README, and nothing more.
 Read the descriptions, and take the best finds as the next seeds, once.
-It prints the freshest 60 and keeps all in `hits.tsv`; `--match 'photo|gallery'` prints only the rows with those words.
+It prints the freshest 60 and keeps all in `hits.tsv`; `--match '\bphotos?\b|gallery'` prints only the rows with those words, and `\b` keeps `log` from finding every blog.
 
 - The newest stars of the author of a small tool are a list made by somebody with that taste.
 - A name that two seeds lead to is worth opening, whatever its stars.
@@ -67,17 +58,19 @@ First spend a few minutes on the vocabulary, before any real query: the headings
 Then write ten to twenty terms, from these sources:
 
 - **The function**, as a verb and an object: "remembers decisions", "lands branches".
-  Two to five words: each further word has to match too, and a whole sentence finds nothing.
+  Two or three words: each further word has to match too.
+  In one run 8 of 26 queries of four to six words found nothing.
 - **The thing it touches**: a file name, a protocol, an API, a command.
 - **The pain**: what people write in an issue when they lack it.
 - **Another trade** that solved it earlier: a control room, a newsroom, a theatre, a hospital ward.
 - **The author's words**, from the READMEs of the examples.
+  Write one query as the line with which a rival would describe itself.
 
 After the first round, take the new words the results taught you and search once more.
 That second round often brings the best finds.
 
 Then write a second list without looking at the first, or have another agent write it, and join the results.
-Two lists for one idea can share almost nothing: in one test on 2027-01-01, 1 of 224 results.
+Two lists for one idea can share almost nothing.
 
 A find from another trade has to carry something over.
 Say the mechanism without the name of the product, and what stands for what here.
@@ -95,6 +88,7 @@ An empty answer says that this route cannot see it, not that it does not exist.
 | GitHub repository search | Names, descriptions, topics | Tools that describe themselves in other words |
 | GitHub code search | A config file or an import that every such tool must contain | Young repositories it has not indexed |
 | Package registries | Tools published as a library or a command | Applications |
+| skills.sh, for agent skills | Skills in repositories with another name | Everything else |
 | Forums and "show" posts | Newcomers, and what people say after they used it | Quiet projects |
 | Curated lists | A quick first map | Whatever came after the last edit |
 | Web search | Products, articles, comparisons | Small repositories |
@@ -107,8 +101,16 @@ GitHub allows 30 searches a minute, and 10 for code; `gh api rate_limit` shows w
 Agents that run at the same time share that quota.
 A refused search is not an empty one: check the exit code, wait, and ask again.
 
-`survey-search.py` does all of this, and keeps the log; `--help` explains it.
-If you only want parts of other people's code to reuse, the skill [rotless-github-research](https://skills.sh/shambhavagrawal/rotless/rotless-github-research) goes further on this one route.
+`survey-search.py` runs the repository searches, waits when it is refused, and keeps the log.
+It reads the first 100 results of a query; the slices are yours to cut, and it has no code search.
+If you only want parts of other people's code to reuse, the skill [rotless-github-research](https://skills.sh/shambhavagrawal/rotless/rotless-github-research) goes further; it also describes a script for some twenty registries and sites.
+
+For agent skills, ask the directory itself:
+
+```bash
+curl -fsS 'https://skills.sh/api/search?q=prior+art&limit=50' \
+  | python3 -c 'import json,sys; [print(s["installs"], s["source"], s["skillId"]) for s in json.load(sys.stdin)["skills"]]'
+```
 
 For a forum, search Hacker News by its public interface, with two or three words:
 
@@ -124,8 +126,8 @@ Each was seen on 2027-01-01.
 
 | You write | You get |
 | --- | --- |
-| `created:>=2026-01-01 created:<=2026-01-31` | Both joined, which is everything: 246,701 results. `created:2026-01-01..2026-01-31` gives 4,647 |
-| `updated:>2026-09-01` | 0 results, because there is no such qualifier. `pushed:` is the one |
+| `coding agents created:>=2026-01-01 created:<=2026-01-31` | Both joined, so the dates do nothing: 246,808 results, the same as without them. `created:2026-01-01..2026-01-31` gives 4,647 |
+| `coding agents updated:>2026-09-01` | 0 results: there is no such qualifier, and GitHub looks for it as text. `pushed:` is the one |
 | `gh search repos "a b c d"` | The exact phrase: 2 results. Without the quotes, each word counts for itself: 100 and more |
 
 **The README is not searched unless you ask.**
@@ -170,20 +172,23 @@ Go a second step only from the best.
 
 ## The held-back test
 
-1. Before the search, write down three to five items that must turn up.
+The test is for the kinds with candidates: Choose, Prior art and Explore.
+
+1. Before you run the search, write down three to five items that must turn up.
    At most one of them is famous: the famous ones always turn up, and the test then says nothing.
    Use examples of the user only if you did not use them as seeds.
    If you know no small ones, take two or three from a curated list or a forum thread, close it, and leave that source out of the search.
 2. Search without their names.
-3. Compare before you repair anything, because afterwards the script finds what you added by hand: `survey-check.py recall survey.md --expect <item> <item>`.
-   Only a row in the matrix counts as found, and only if no query held its name.
+3. Compare before you repair anything, because afterwards the script finds what you added by hand: `survey-check.py recall survey.md --log DIR --expect <item> <item>`.
+   An item that the search brought counts as found, also when you set it aside afterwards, but only if no query held its name.
+   Finds from other routes are not in the log of the script; add those by hand.
    The script cannot see that, so take off the ones you know: some names are also the words of the function, such as `process-compose`.
 4. For each miss, find the word or route that leads to it, and run that for the whole area, not for the one item.
 
 The test finds blind spots.
 It is no measure: five of five does not mean that the survey is complete, so never print it as a percentage.
 Whoever knows the items drifts towards their words.
-If other agents search, keep the list from them; if you are alone, write all queries of the round first and the list after it.
+If other agents search, keep the list from them; if you are alone, write all queries of the round first, then the list, and then run them.
 
 Write the result in the document, misses included: "4 of 5 found; the fifth has no English description".
 If everything was found at the first try, take smaller ones once.

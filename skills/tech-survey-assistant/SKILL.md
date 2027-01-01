@@ -20,7 +20,7 @@ compatibility: >
 metadata:
   author: igorlino
   domain: research
-  version: "0.1.1"
+  version: "0.2.0"
   tested-with: "Claude Code 2.1.358, gh 2.108.0, Python 3.9.6, on macOS; GitHub search as of 2027-01-01"
   tags: "survey, landscape, research, comparison, prior-art, open-source, build-vs-reuse"
 ---
@@ -41,7 +41,8 @@ A survey can have a link in every row, a default and a runner-up, and still chan
 3. **Maturity is a column, not a filter.**
    Young, small and odd projects stay in the list with their risk named.
    A hard limit of the reader, such as a license, is a filter; a low star count is not.
-4. **Search from people and neighbours first, then by function, and never only by category.**
+4. **Search by several ways that do not share an index, and never only by category.**
+   With examples that the reader likes, their neighbours come first; without examples, the function does.
    Names you knew before the search are not finds; count them apart.
 5. **Measure what the search misses.**
    Hold known items back and see whether the search finds them, before you trust it.
@@ -79,14 +80,14 @@ One request can hold two; keep them apart in the document.
 | "Is this still true?" | Watch | An old claim: holds, changed, gone | The difference is listed |
 
 Practice and Learn have their own workflow, in [practice.md](references/practice.md).
-The workflow below is written for the others.
+The workflow below is written for the others; its search and its stop rule hold for all.
 "Try our tool on ten repositories" is a test of that tool, and not a survey.
 
 ## Size it first
 
 | The request | Do |
 | --- | --- |
-| A cheap choice that is easy to undo | Three to five candidates, one table in the chat, no document |
+| A cheap choice that is easy to undo | Answer in the chat, from two to five candidates that you checked today. Only steps 1, 2 and 7 of the workflow; no table if one answer is clear |
 | One area, a choice that lasts | The whole workflow; the answer and one table in the chat, and a document if they want to keep it |
 | More than one agent, or more than about ten repositories to read | First propose it in a few lines: questions, sample, what would count as yes and as no, number of agents. Start after a yes, or at once if the user has already set the size |
 | Several areas, or a new project | One brief, one document for each area, then a synthesis; see [delegate.md](references/delegate.md) |
@@ -106,8 +107,9 @@ The workflow below is written for the others.
    Write down three to five items that a good survey must find.
    At most one is famous, and none is an example you search from.
    Do not search for them by name.
+   If you work alone, write the queries of the first round, then this list, and then start to search; `--around` is part of the search.
 4. **Search wide.**
-   First what is one step from the examples, then several routes and vocabularies, and one pass for newcomers.
+   What is one step from the examples, then several routes and vocabularies, and one pass for newcomers.
    See [search.md](references/search.md).
 5. **Test the search.**
    Which of the held-back items turned up?
@@ -117,6 +119,7 @@ The workflow below is written for the others.
 7. **Read deep, on few.**
    Five to ten finalists: code, issues, releases, advisories.
    See [judge.md](references/judge.md).
+   If the best one still lacks a must-have, search again for exactly that must-have before you conclude.
 8. **Search against the favourite.**
    Look for what would overturn it: "X problems", "moved away from X", the closed issues.
 9. **Try the top two**, or write the trial the user can approve.
@@ -127,8 +130,11 @@ The workflow below is written for the others.
 11. **Check.**
    Run the script, and have the two or three claims that carry the recommendation checked again from the source.
 
-Stop searching when two batches in a row, with words chosen independently of each other, bring no candidate that matters, and no strong find is left unfollowed.
-That is a judgment and not a proof: routes that share an index agree because they share it.
+Stop searching when two batches in a row bring nothing for the shortlist, and no strong find is left unfollowed.
+The two batches use different words **and** different indexes, such as GitHub search and a registry: two searches in one index are blind for the same things.
+New results are no progress; a longer shortlist is.
+This is a judgment and not a proof.
+If time or calls run out first, stop, and say that the search had not run dry.
 Write what was not searched.
 Then ask what this reader would ask next, and answer it before they do: cost, security, upkeep, daily use, what was not checked.
 
@@ -156,12 +162,14 @@ A row that you carry over without reading it again says so in its confidence.
 
 Their paths are relative to this skill's directory.
 
-`survey-search.py` finds repositories near the ones the reader likes, runs searches on GitHub, logs both, and refuses the queries that GitHub misreads in silence:
+`survey-search.py` lists what is near a project that the reader likes, its README links first, runs searches on GitHub, logs both, and refuses the queries that GitHub misreads in silence:
 
 ```bash
 python3 scripts/survey-search.py --log DIR --around owner/repo
-python3 scripts/survey-search.py --log DIR 'project memory coding agents created:>2026-09-01' 'decision log agents'
+python3 scripts/survey-search.py --log DIR 'project memory coding agents created:>2026-09-01' 'decision log agents' --match 'memory|log'
 ```
+
+For queries it prints counts, and with `--match` or `--show 20` the new repositories too.
 
 `DIR` is a temporary directory outside the user's repository, unless they want to keep the log with the survey.
 
@@ -169,8 +177,8 @@ python3 scripts/survey-search.py --log DIR 'project memory coding agents created
 
 ```bash
 python3 scripts/survey-check.py rows survey.md            # rows without a link, empty cells, an item judged twice
-python3 scripts/survey-check.py shallow survey.md         # rows judged without code or a run
-python3 scripts/survey-check.py recall survey.md --expect owner/repo "Product"   # held-back items: a row, or missed
+python3 scripts/survey-check.py shallow survey.md         # candidates judged without code or a run, a guess from the words
+python3 scripts/survey-check.py recall survey.md --log DIR --expect owner/repo   # held-back items: did the search bring them?
 python3 scripts/survey-check.py facts survey.md           # archived, moved, license, stars, dates, from GitHub
 ```
 
