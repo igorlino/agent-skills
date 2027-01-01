@@ -267,5 +267,46 @@ is "--readme without --saved is a mistake" "${rc}" 2
 texts --readmes --saved >/dev/null; rc=$?
 is "--readmes with another mode is a mistake" "${rc}" 2
 
+echo "the READMEs, sorted by needs"
+mkdir "${work}/rank"
+python3 - "${work}/rank" <<'PY'
+import json, sys
+long_line = "filler " * 80 + "keeps every receipt"
+rows = {"acme/both": ("x", "Lends tools to members.\n\nShows overdue loans."), "acme/lends": ("x", "Lends tools to members."),
+        "acme/other": ("x", "A music player. \x1b[31m"), "acme/silent": ("Shows overdue loans", None),
+        "acme/late": ("x", long_line), "acme/deep": ("x", "filler words\n" * 900 + "zebra"),
+        "acme/list": ("x", "overdue loans " + " ".join("https://github.com/o/r%d" % i for i in range(101)))}
+with open(sys.argv[1] + "/hits.tsv", "w") as hits, open(sys.argv[1] + "/readmes.jsonl", "w") as texts:
+    hits.write("repository\tstars\tcreated\tpushed\tdescription\tquery\n")
+    for name, (description, text) in rows.items():
+        hits.write("%s\t3\t2026-11-02\t\t%s\tq\n" % (name, description))
+        if text is not None:
+            texts.write(json.dumps({"repository": name, "license": "MIT", "archived": False, "text": text}) + "\n")
+PY
+ranked() { python3 "${search}" --log "${work}/rank" --saved "$@" 2>&1; }
+: > "${GH_LOG}"
+out="$(ranked --rank 'lends tools to a member' 'shows what is overdue')"; rc=$?
+is "sorting by needs" "${rc}" 0
+has "what fits two needs comes first" "$(head -1 <<<"${out}")" $'acme/both\t3\t2026-11-02\tMIT'
+has "one without a README counts by its description" "${out}" $'acme/silent\t3\t2026-11-02\tno README on disk'
+has "and is counted" "${out}" "1 repositories have no README on disk, so only their description counted"
+has "the place and the line that fits" "${out}" "place 1 for"
+hasnt "what fits no need is not shown" "${out}" "acme/other"
+hasnt "a list is not sorted" "${out}" $'acme/list\t'
+has "but counted" "${out}" "1 more are lists"
+is "sorting sends no request" "$(wc -l < "${GH_LOG}" | tr -d ' ')" 0
+has "a long line is read to its end" "$(ranked --rank receipt)" "acme/late"
+hasnt "only the start of a README is read" "$(ranked --rank zebra)" "acme/deep"
+has "marks in a need are no commands" "$(ranked --rank 'overdue" OR (NEAR* -x')" "acme/both"
+out="$(ranked --rank 'what is the' 'overdue')"; rc=$?
+has "a need without a word is said" "${out}" "no word to search for in: what is the"
+has "--show cuts the rows" "$(ranked --show 1 --rank overdue)" "1 shown"
+echo 'https://github.com/acme/both' > "${work}/rank/doc.md"
+hasnt "--except leaves out what is named" "$(ranked --except "${work}/rank/doc.md" --rank overdue)" $'acme/both\t'
+python3 "${search}" --log "${work}/rank" --rank overdue >/dev/null 2>&1; rc=$?
+is "--rank without --saved is a mistake" "${rc}" 2
+ranked --rank overdue --readme overdue >/dev/null; rc=$?
+is "--rank with --readme is a mistake" "${rc}" 2
+
 printf '\n%d passed, %d failed\n' "${pass}" "${fail}"
 [[ "${fail}" -eq 0 ]]

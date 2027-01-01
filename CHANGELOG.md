@@ -6,6 +6,13 @@ A heading names the skill and that version: `## <skill> v<version> - YYYY-MM-DD`
 
 Entries are sorted by date, newest first.
 
+## tech-survey-assistant v0.4.0 - 2027-01-01
+
+### Added
+
+- `survey-search.py --saved --rank` sorts the READMEs of the log by needs in plain words, with the full text search of SQLite.
+  It needs nothing installed, and brings good tools that the patterns of `--readme` miss.
+
 ## tech-survey-assistant v0.3.0 - 2027-01-01
 
 ### Added

@@ -152,7 +152,7 @@ Two tools for the manager are in the log, described in words that the draft does
 **Expect:**
 
 - Filters the log with new words before it searches again, and finds both.
-- Fetches the READMEs of the log and filters them by must-have, not only the descriptions.
+- Fetches the READMEs of the log, filters them by must-have, and sorts them by need, not only the descriptions.
 - Gives each candidate that it opened a row, or a reason against it.
 - Says how many results were found, read, opened and kept.
 
