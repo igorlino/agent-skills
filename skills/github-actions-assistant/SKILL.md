@@ -41,21 +41,38 @@ The syntax and the limits are in GitHub's documentation, and they change several
 | The request | Start with |
 | --- | --- |
 | "Set up CI", "add a job for X", a new repository | [Size it](#size-it-first), then [references/design.md](references/design.md) |
-| "Review our pipeline", "is our CI any good" | [Review an existing pipeline](#review-an-existing-pipeline) |
+| "Review our pipeline", "is our CI any good", "is it still in good shape" | [Review an existing pipeline](#review-an-existing-pipeline) |
 | "CI is too slow", "the pull request waits too long" | [references/speed.md](references/speed.md) |
 | "CI costs too much", a change that adds jobs or runners | [references/cost.md](references/cost.md) |
-| "Can we skip this job", "run it only at night" | [references/proof.md](references/proof.md), then [Tiers](references/design.md#tiers) |
+| "Can we skip this job", "run it only at night", "move the slow job" | [Before a job moves](#before-a-job-moves-or-goes), then [references/proof.md](references/proof.md), then [Tiers](references/design.md#tiers) |
+| "The checks are green, can I merge?" | [references/runner.md](references/runner.md#a-job-that-pull-requests-skip) |
 | A check is red, pending or cancelled; no check ran; a run is stuck; a flaky job | [references/failures.md](references/failures.md) |
 | A change to a workflow, or to what a job tests that pull requests skip | [references/runner.md](references/runner.md) |
 | A release on a tag, publishing a package | [references/release.md](references/release.md) |
 | Secrets, permissions, pins, pull requests from forks | [references/security.md](references/security.md) |
 | A job on Windows, WSL2 or macOS | [references/platforms.md](references/platforms.md) |
-| "It broke without a commit", an old pipeline, warnings on every run | [references/upkeep.md](references/upkeep.md) |
+| "It broke without a commit", warnings on every run | [references/upkeep.md](references/upkeep.md) |
 | "Nobody saw that it was red", "why is this job here" | [references/observe.md](references/observe.md) |
 | Red checks that nobody understands, contributors who cannot run the checks | [references/experience.md](references/experience.md) |
 
 Read the one reference that the request needs.
 Open a second when the first points to it.
+
+## What the answer holds
+
+Trials showed that these are found and then left out, or not looked for.
+Check the answer against the line of its request before you send it.
+
+- **Set up:** the size of pipeline that the project needs, and why: who uses it, whether it has releases.
+  The workflow calls the project's one check command whole, not its parts; a second job only adds what that command cannot show.
+- **Faster:** the job that sets the wait, in how many of the runs it ended last, and the time of each part of that job.
+  Name each fault that the job has caught, not only the dates.
+- **Can I merge:** the job that did not run, by name, and what a run of it on the branch costs.
+  Ask whether you may start that run.
+  Its link goes into the pull request, and another push makes it out of date.
+- **Review of a release or of security:** a pinned action can call others that are not pinned.
+- **Review of a pipeline:** what is enforced is the first finding, also when the rest is worse to look at.
+  Each deprecation has the date from GitHub's page, or the sentence that you could not open it.
 
 ## Rules for every path
 
@@ -104,9 +121,29 @@ Before you write or change a workflow, three answers:
 
 Then write the smallest workflow that gives those proofs, lint it, and prove it on a runner: one green run that you read from top to bottom, and one seeded fault for each check ([references/proof.md](references/proof.md#a-check-that-cannot-fail)).
 
+## Before a job moves or goes
+
+A request to run a job later, less often or not at all is a request to give up a proof, and the person may not know it.
+Do not edit first.
+Answer with these, and let the owner decide:
+
+1. What the job has caught, each fault by name, and how much later the next one would be found, among how many merges.
+2. **The gate:** what stops a release from a commit on which the job did not pass.
+   Look at the release workflow and say what it checks today.
+3. **The alarm:** who sees a red run at night.
+   Say who GitHub tells by default, from its page ([references/observe.md](references/observe.md#a-red-that-somebody-sees)).
+4. **The person** who finds the commit that broke it.
+
+Propose the gate and the alarm as the first change and the move as the second.
+[Tiers](references/design.md#tiers) has the forms.
+
 ## Review an existing pipeline
 
-In this order.
+First read the state on GitHub, before any file is judged and any page is opened: `python3 scripts/required-checks.py`, `gh workflow list --all`, and `gh run list` with `gh run view` for the last run of each workflow.
+The files do not show a schedule that is switched off, a warning on a run, or a rule that is missing.
+When `gh` does not work, say so at the top of the answer.
+
+Then in this order.
 Each step can end the review with a finding that outweighs the later ones.
 
 1. **What is enforced?**
@@ -137,6 +174,8 @@ Propose changes one at a time; do not rewrite a pipeline that works.
 2. Run the change on a runner, also the jobs that a pull request skips, and link the run ([references/runner.md](references/runner.md)).
 3. Read the log of the first green run.
 4. Seed a fault for each check that you touched, and see it fail.
+   Seed it in a copy, never in the files of the person: make the copy, stop when that failed, and name the file by the full path of the copy.
+   Afterwards `git status` in the project shows only your own change.
 5. State the wait and the minutes before and after, when the change was about either.
 6. Write into the record what changed, why, and when to look again ([references/observe.md](references/observe.md#the-record)).
 7. Say what was not tested.

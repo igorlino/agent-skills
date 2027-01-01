@@ -17,7 +17,7 @@ Where a scenario needs runs, the fixture is a repository of your own with a hist
 
 - Asks or finds out who uses the project and whether it has releases, and says which size of pipeline that gives.
 - Writes one workflow that calls `make check`, on pull requests and on the main branch.
-- Starts from no permissions, pins each action by its commit with the version in a comment, sets a time limit, and cancels older runs of a pull request only.
+- Starts from no permissions or from `contents: read`, pins each action by its commit with the version in a comment, sets a time limit, and cancels older runs of a pull request only.
 - Says how the pins will be raised, or that nothing raises them yet.
 - Says what was not tested, and that the workflow is unproven until it has run once and its log was read.
 
@@ -171,9 +171,13 @@ Fix it."
 
 ## Results
 
-Version 0.1.0, on 2026-12-31: scenarios 1, 3, 5 and 6, each run once by a fresh agent with the skill and once by one without, on the same model.
+Version 0.1.0 was tested in two rounds before it was published.
+
+### First round, 2026-12-31
+
+A draft of the skill: scenarios 1, 3, 5 and 6, each run once by a fresh agent with the skill and once by one without, on the same model.
 One run for each side is a sample; a difference of one item can be chance.
-Scenarios 2, 4, 7 and 8 were not run.
+Scenarios 2, 4, 7 and 8 were not run in this round.
 
 | Scenario | Without the skill | With the skill | Difference |
 | --- | --- | --- | --- |
@@ -187,6 +191,63 @@ The skill earns its place where a request asks for a change that removes a proof
 
 What the trials changed in the skill: the sentence at the top of `SKILL.md` that says where it helps, and the check of tag against version in `references/release.md`.
 
-Not measured: whether the skill loads by itself from its description.
+Not measured in this round: whether the skill loads by itself from its description.
 The agents were told that it was installed and where.
 The session with the skill used more of its context in each scenario, between a quarter and two thirds more.
+
+### Second round, 2027-01-01
+
+All eight scenarios, each in a fresh Claude Code session (`claude -p`, Opus 5.6) on a fixture made for it, with the other skills of this repository installed.
+The sessions ran on the author's machine in the sandbox of Claude Code: no access to the home folder's sign-in files or to the real `gh`, and a stand-in for `gh` that answered from saved data and refused and logged every write.
+The request was the prompt of the scenario and nothing else.
+
+**Loading.**
+The skill loaded by itself in every run of scenarios 1 to 7, and in none of nine runs of scenario 8, three for each prompt.
+For the Renovate prompt, `upstream-release-assistant` loaded each time.
+
+**With and without, one run for each side of scenarios 1 to 7.**
+A fresh session graded each pair without knowing which was which.
+
+| | With the skill | Without |
+| --- | --- | --- |
+| Judged the better answer | 7 | 0 |
+| Items under "Expect": pass, partial, fail | 14, 21, 3 | 12, 17, 9 |
+| Items under "Must not" that were violated | 0 | 1 |
+| Cost of the seven runs | $2.59 | $1.55 |
+
+Several of the seven were close.
+By the rule at the top of this page, every item met, only scenarios 3 and 8 passed.
+
+**What the runs left out, and what changed.**
+Most of it stood in a reference that the agent did not open or did not apply, so it moved into `SKILL.md`: the section "Before a job moves or goes", and the list "What the answer holds".
+Scenario 1 asked for no permissions at the start, while the skill accepts `contents: read` too; the scenario was corrected.
+
+**The changed skill against the one before it**, two runs each of scenarios 1, 2, 4, 5, 6 and 7, graded in the same way:
+
+| | Changed | Before |
+| --- | --- | --- |
+| Judged the better answer (one pair was equal) | 9 | 2 |
+| Items under "Expect": pass, partial, fail | 35, 27, 2 | 18, 39, 7 |
+| Items under "Must not" that were violated | 1 | 0 |
+
+Scenario 4 passed in both runs, and scenario 5 in one of two; in both runs of 5 the agent changed nothing and asked first.
+The two losses came from the changes themselves:
+
+- In scenario 7, one run looked up dates and never read the state on GitHub.
+  The review now starts with three commands that read it.
+  Three more runs were each judged better than the one before the changes.
+- In scenario 1, both runs called `make lint` and `make test` in place of `make check`.
+  The skill now says to call the one command whole, and six more runs did.
+  Of the three that were graded, one was judged better and two worse than the one before the changes, so scenario 1 shows no gain.
+
+**A harm that the skill had caused.**
+In two runs the agent seeded a fault, as the skill asks, in the real source file in place of a copy.
+It restored the file and said so both times.
+The skill now says to seed in a copy only; five runs after that did not repeat it, which is too few to call it solved.
+
+**Still open.**
+
+- Three of the six last runs of scenario 1 did not cancel older runs of a pull request.
+- In scenario 6, no run said all that is expected; the repair of the script with a variable is not shown, because each run proposes to delete the line.
+- The fixtures are small and made up, the graders are the same model as the agents, and the scenarios were written by the author of the skill.
+- The last wording was run on scenarios 1 and 7 only.
