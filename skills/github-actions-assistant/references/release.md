@@ -40,17 +40,32 @@ Three ways:
 - **A person approves**, on an environment that the publishing job uses, after looking at the checks.
   It is a gate only as good as that look.
 
-- **The release workflow asks whether the full set was green on this commit**, and stops when it was not:
+- **The release workflow asks whether the full set passed on this commit**, and stops when it did not:
 
   ```bash
-  gh run list --workflow <ci-file> --commit "$GITHUB_SHA" --status success --limit 1 \
-    --json databaseId --jq 'length'
+  runs="repos/$GITHUB_REPOSITORY/actions/workflows/<ci-file>/runs?head_sha=$GITHUB_SHA&status=success&per_page=100"
+  full=""
+  for id in $(gh api "$runs" --jq '.workflow_runs[] | select(.event != "pull_request") | .id'); do
+    left_out="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs?per_page=100" \
+      --jq '.jobs[] | select(.conclusion != "success") | .name')" || exit 1
+    if [ -z "$left_out" ]; then full="$id"; else echo "run $id left out:" $left_out; fi
+  done
+  [ -n "$full" ] || { echo "no run passed every job on $GITHUB_SHA"; exit 1; }
   ```
 
-  It prints `1` when such a run exists.
-  Ask for the event too when the full set runs only on some events: a green run of a pull request is not the full set.
+  The job needs `actions: read`, and every job that publishes needs this job, in each workflow that the tag starts.
 
-Prove the gate: tag a commit that has no green run, in a rehearsal, and see the release stop.
+**A green run is not the full set.**
+A run is green when jobs were skipped, and the commit that gets the tag is often the one that skips most: it changes a changelog and a version number.
+Of six releases of one project, two were tagged on a green run that had skipped the jobs that install the product on a new machine.
+So look at the jobs, not at the conclusion of the run.
+When a job is skipped on purpose in every run on that branch, name it as an exception in the gate.
+
+When the push left jobs out, start the full run by hand on the commit before the tag.
+After a stop, start it on the tag (`gh workflow run <ci-file> --ref <tag>`), and then start the failed jobs of the release again; the tag does not move.
+
+Prove the gate before the first tag: run it against the commits of past releases, which changes nothing, and say which it would have stopped.
+Then tag a commit that has no full run, in a rehearsal, and see the release stop.
 
 ## Green is not a review
 
