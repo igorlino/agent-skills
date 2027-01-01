@@ -84,7 +84,8 @@ The agent measures the last runs with `gh`, names the job that sets the wait, an
 What already exists for <what it should do>? I like <a tool you like>. Answer here, without a file, before we build our own.
 ```
 
-The agent searches, and answers with a recommendation, a runner-up and a table of the candidates.
+The agent starts from the tool you like, and answers with a recommendation, a runner-up and a table of the candidates.
+It says which of them are probably new to you, and which ones it knew before it searched.
 
 ### Find one of your repositories by name
 
@@ -220,4 +221,6 @@ A claim in a skill that is wrong for your version of a tool is worth an [issue](
 > [!NOTE]
 > Twelve of the requests were run fifteen times in all on Claude Code 2.1.352 on 2026-12-24, and each started its skill at least once.
 > The two for `rigz` were run twice each on Claude Code 2.1.358 on 2026-12-30, without a shell, and started their skill every time.
+> The ones for `github-actions-assistant` and `tech-survey-assistant` were run three times each on Claude Code 2.1.358 on 2027-01-01, without a shell, and started their skill every time.
 > These were load checks: a run was cut after the skill started, so the lines on what the agent does come from the skill's own text.
+> The one for `tech-survey-assistant` was also run to its end once, in a small repository, and changed no file there.

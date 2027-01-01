@@ -20,7 +20,7 @@ compatibility: >
 metadata:
   author: igorlino
   domain: research
-  version: "0.1.0"
+  version: "0.1.1"
   tested-with: "Claude Code 2.1.358, gh 2.108.0, Python 3.9.6, on macOS; GitHub search as of 2027-01-01"
   tags: "survey, landscape, research, comparison, prior-art, open-source, build-vs-reuse"
 ---
@@ -162,6 +162,8 @@ Their paths are relative to this skill's directory.
 python3 scripts/survey-search.py --log DIR --around owner/repo
 python3 scripts/survey-search.py --log DIR 'project memory coding agents created:>2026-09-01' 'decision log agents'
 ```
+
+`DIR` is a temporary directory outside the user's repository, unless they want to keep the log with the survey.
 
 `survey-check.py` checks what a script can know about the document:
 
