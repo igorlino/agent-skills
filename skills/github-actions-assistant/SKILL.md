@@ -20,7 +20,7 @@ compatibility: >
 metadata:
   author: igorlino
   domain: ci
-  version: "0.1.0"
+  version: "0.1.1"
   tested-with: "GitHub Actions and its documentation as read on 2026-12-31, gh 2.108.0, zizmor 1.33.1, actionlint 1.7.12, Python 3.9; runs on hosted Ubuntu, macOS and Windows runners, with WSL2"
   tags: "github-actions, ci, pipeline, workflows, speed, cost, flaky, release, security, observability"
 ---
@@ -130,6 +130,7 @@ Answer with these, and let the owner decide:
 1. What the job has caught, each fault by name, and how much later the next one would be found, among how many merges.
 2. **The gate:** what stops a release from a commit on which the job did not pass.
    Look at the release workflow and say what it checks today.
+   A green run that skipped the job is not a pass ([references/release.md](references/release.md#a-gate-before-the-tag)).
 3. **The alarm:** who sees a red run at night.
    Say who GitHub tells by default, from its page ([references/observe.md](references/observe.md#a-red-that-somebody-sees)).
 4. **The person** who finds the commit that broke it.
@@ -207,7 +208,8 @@ Propose changes one at a time; do not rewrite a pipeline that works.
   The design advice was compared with the workflow files of 60 open-source projects, large and small, and the notes on WSL with those of two dozen projects that run it; where they differ among themselves, the reference says so.
   Which checks they require was read for a few of them only.
   The cost lessons come from GitHub's documentation, not from an invoice.
-- The example of the one required job, the gate before a tag and the release flow were written from the documentation.
+- The example of the one required job and the release flow were written from the documentation.
+  A gate before a tag with the rule of the example has let one real release through, and its refusals were seen on past releases only.
   Prove each on a pull request or in a rehearsal before you rely on it.
 - Runners that you host, deployments, and AI agents inside workflows are named and not taught.
 - GitHub changes this service often.

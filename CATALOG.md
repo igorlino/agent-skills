@@ -328,7 +328,7 @@ The whole survey, with each idea that was taken or left out, is in [docs/upstrea
 - Proving a change before a merge: what a local run shows, a run by hand on the branch for jobs that pull requests skip, and what an agent may start without asking.
 - Reading a red run: sorting it by the conclusion of each job and the first failed step before any log, the causes outside the code, the reasons why no check ran, and flaky tests without retries.
 - Design decisions: how much pipeline a project needs, what is enforced, tiers with the three conditions for running a job later, one required job, concurrency, time limits, and several repositories.
-- Security as one question about each job, a release workflow designed from its failures, and what changes without a commit.
+- Security as one question about each job, a release workflow designed from its failures, a gate before the tag that counts a skipped job as missing, and what changes without a commit.
 - The pipeline for its users: one local command, failure messages, output that an agent can read, an alarm that somebody sees, and a record of the reasons.
 - Notes on hosted Windows, WSL2 and macOS runners from real runs.
 - A script, `run-times.py`: wait, run time and billed minutes of each job over the last runs, with the job that set the wait; also what a job has caught, and which jobs turned green on a second attempt of the same commit.

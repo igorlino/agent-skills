@@ -69,6 +69,7 @@ Read on other pages, on the same date:
 | A macOS job cancelled after about 15 minutes with "The job was not acquired by Runner of type hosted" | `platforms.md`, `failures.md` | Two runs on one day, December 2026 |
 | The notes on WSL2: programs of Windows on `PATH`, the Windows drive, the slow calls, the hang of an install | `platforms.md` | A hosted Windows runner with a new Ubuntu distribution, December 2026 |
 | `zizmor --offline` reads a workflow and reports findings with a confidence | `security.md` | zizmor 1.33.1 |
+| A run with skipped jobs is green, and the gate looks at the jobs | `release.md` | `gh api` on the six releases of igorlino/rigz before 0.3.1, and the release of 0.3.1, which a gate with the same rule let through; 2027-01-01 |
 | A gathering job with `if: !cancelled()` ends as cancelled or as skipped in a cancelled run | `design.md` | `gh api` on cancelled runs of public repositories, 2027-01-01: 31 jobs cancelled, 6 skipped; the skipped ones are all of one project, whose job calls a reusable workflow |
 | actionlint reports a field in a concurrency group that does not exist | `design.md` | actionlint 1.7.12, on a test file |
 | The patterns of 60 open-source projects that `design.md` and others cite | several | Their workflow files as of 2026-12-31; `docs/github-actions-survey.md` |
@@ -78,6 +79,7 @@ Read on other pages, on the same date:
 
 - What a rule does with a required check after its job was renamed.
   GitHub's pages do not say it; `design.md` tells the reader to test it.
-- The example of one required job at the end, and the gate before a tag: written from the documentation, not run on a repository with a required check.
+- The example of one required job at the end: written from the documentation, not run on a repository with a required check.
+- The gate before a tag when it refuses: seen on the commits of past releases, not inside a release.
 - Whether actionlint accepts the keys that were new in 2026.
 - Billed minutes on a private repository: the repositories of the cases are public.

@@ -6,6 +6,25 @@ A heading names the skill and that version: `## <skill> v<version> - YYYY-MM-DD`
 
 Entries are sorted by date, newest first.
 
+## github-actions-assistant v0.1.1 - 2027-01-01
+
+### Fixed
+
+- The gate before a tag in `references/release.md` asked for a green run only, and a run is green when jobs were skipped.
+  It now asks for one run on the commit in which every job passed.
+  Against the releases of one project, the old form let two through that had skipped the jobs for a first install.
+
+### Added
+
+- What to do when the push of a release commit left jobs out, and how to prove the gate on past releases before the first tag.
+
+## upstream-release-assistant v0.1.3 - 2027-01-01
+
+### Fixed
+
+- The test of the comparison template failed on macOS, whose `awk` refuses a newline in a value of `-v`.
+  The template itself is unchanged.
+
 ## github-actions-assistant v0.1.0 - 2027-01-01
 
 ### Added
