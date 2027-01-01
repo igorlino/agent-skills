@@ -255,6 +255,21 @@ The second works on the disk and shows the line that each pattern hit.
 - A match is a word on a page, and not a feature: "no API key" may be about the demo.
   Check the finalists in their code.
 
+**And sort them by the needs.**
+A pattern finds only what you thought of.
+`--rank` takes each need of the brief as a plain sentence, and sorts the same texts with the full text search of SQLite, which Python brings along:
+
+```bash
+python3 scripts/survey-search.py --log DIR --saved --except survey.md --rank 'stores a finding with its source and date' 'shows contradictions' 'runs without an account or a key'
+```
+
+- Give five to ten needs, one sentence each, in the words of the brief; add a run with the words that you learned later.
+- It shows the first 25, each with the need that it fits best.
+  Look at all of them: the order is a guess from words.
+- It does not replace the patterns.
+  In a test on two logs the first 25 of both together held 14 of the 17 good tools that were known, the patterns alone 10, and `--rank` alone 5.
+  On a third log it put one of two overlooked tools in place 24, and the other in place 188.
+
 In a test the survey behind that log had advised to build a small tool.
 The READMEs showed one that did nearly all of it, without a description and with two stars, and the log had held it from the start.
 

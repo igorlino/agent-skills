@@ -423,7 +423,7 @@ Also when somebody wants to learn from other projects, or to check a design or r
 - Why good tools stay hidden: most surveys check names that were known before.
   How to start from the people and neighbours of a liked tool, then by function, with a pass of its own for young and small projects.
 - Where GitHub search gives a wrong answer without an error, and when to search the READMEs.
-- The READMEs of everything in the log, filtered by the must-haves, because one line of description hides what a tool does.
+- The READMEs of everything in the log, filtered by the must-haves and sorted by the needs, because one line of description hides what a tool does.
 - Curated lists, catalogues and benchmarks: how to find those of a field, and what to ask before you believe one.
 - The held-back test: a few known items are kept out of the search, and show what it cannot see.
 - A second reading of the search log with the words learned since, because a good find is easily lost among thousands.

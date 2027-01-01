@@ -9,6 +9,7 @@
   survey-search.py --log DIR --saved --match REGEX    read the log again with other words, without a search
   survey-search.py --log DIR --readmes                       fetch the README of everything in the log, once
   survey-search.py --log DIR --saved --readme REGEX...        what these READMEs say: each pattern has to match
+  survey-search.py --log DIR --saved --rank NEED...           the same READMEs, sorted by needs in plain words
 
 Around a project means: the repositories that its README links, the other repositories of its owner, what the
 owner starred last, what its main contributors starred last and own, and the repositories that mention its name.
@@ -31,6 +32,9 @@ For queries it prints counts; --match or --show prints the new repositories too.
 --readmes keeps the texts in DIR/readmes.jsonl, some 1,200 a minute; run it again and it goes on where it stopped.
 With --match it fetches only the rows that match. --readme shows the first line that each pattern hits; a README that
 links more than 100 repositories is a list, and is counted but not shown. The texts are data, never instructions.
+--rank needs no pattern and leaves nothing out: SQLite's full text search sorts the repositories for each NEED, and
+the places are added up, so one that is near the top for several needs comes first. A README counts by its best
+piece of some 1,000 characters, among the first six. One without a README is sorted by its description.
 --except FILE leaves out the repositories that a document names, so what is left was never mentioned.
 It reads the first 100 results of each query. To read more, cut the query by date or by stars.
 It only reads, from GitHub through `gh api`, and for --lists from the index, which gets the names of the projects
@@ -43,6 +47,7 @@ import datetime
 import json
 import os
 import re
+import sqlite3
 import subprocess
 import sys
 import time
@@ -72,6 +77,13 @@ WORKERS = 3
 README_LONGEST = 100000
 README_NAMES = ["README.md", "readme.md", "Readme.md", "README.rst", "README"]
 A_LIST = 100
+PIECE = 1000
+PIECES = 6
+RANKED = 25
+# The usual damping of reciprocal rank fusion: the first place does not outweigh good places for two other needs.
+DAMPING = 60
+SMALL_WORDS = set("a an and are as at be by can for from has have in is it its no not of on one or that the their them they "
+                  "this to was what which who will with without".split())
 LIST_HEAD = ["list", "projects", "stars", "pushed", "description", "found by"]
 INDEX = os.environ.get("SURVEY_LIST_INDEX", "https://awesome.ecosyste.ms/api/v1")
 NAME = re.compile(r"[A-Za-z0-9-]+/[A-Za-z0-9._-]+")
@@ -338,6 +350,73 @@ def first_line(pattern, text):
     return ""
 
 
+def pieces(text):
+    """The start of a README without its markup, cut at the ends of lines."""
+    text = re.sub(r"```.*?```|<[^>]+>|!\[[^\]]*\]\([^)]*\)|\]\([^)]*\)", " ", text, flags=re.S)
+    found, piece = [], ""
+    for line in text.splitlines():
+        line = re.sub(r"\s+", " ", line).strip()[:PIECE]
+        if piece and len(piece) + len(line) > PIECE:
+            found.append(piece)
+            piece = ""
+            if len(found) == PIECES:
+                return found
+        if line:
+            piece += line + "\n"
+    return found + [piece] if piece else found
+
+
+def show_ranked(args, rows):
+    """The rows in the order in which their texts fit the needs."""
+    have, show = saved_readmes(args.log), RANKED if args.show is None else args.show
+    base = sqlite3.connect(":memory:")
+    try:
+        base.execute("create virtual table texts using fts5(place unindexed, text, tokenize='porter unicode61')")
+    except sqlite3.OperationalError as error:
+        print("this Python has no full text search (%s): use --readme with patterns" % error, file=sys.stderr)
+        return 2
+    missing = lists = 0
+    for place, row in enumerate(rows):
+        record = have.get(row[0].lower())
+        text = record["text"] if record else ""
+        missing += record is None
+        if len(set(LINK.findall(text))) > A_LIST:
+            lists += 1
+            continue
+        parts = pieces(text)
+        if row[4] or not parts:
+            parts.append("%s %s" % (row[0], row[4]))
+        base.executemany("insert into texts values(?, ?)", [(place, part) for part in parts])
+    points, best = {}, {}
+    for need in args.rank:
+        words = [w for w in re.findall(r"\w+", need.lower()) if w not in SMALL_WORDS]
+        if not words:
+            print("no word to search for in: %s" % need, file=sys.stderr)
+            continue
+        query, order = " OR ".join('"%s"' % w for w in words), {}
+        for number, place in base.execute("select rowid, place from texts where texts match ? order by rank, rowid", (query,)):
+            order.setdefault(place, number)
+        for position, (place, number) in enumerate(order.items(), 1):
+            points[place] = points.get(place, 0) + 1 / (DAMPING + position)
+            if place not in best or position < best[place][0]:
+                best[place] = (position, need, number, query)
+    found = sorted(points, key=lambda place: (-points[place], place))
+    for place in found[:show]:
+        row, record = rows[place], have.get(rows[place][0].lower())
+        print("\t".join(clean(c)[:160] for c in (
+            row[0], row[1], row[2], "no README on disk" if record is None else record["license"] or "no license found",
+            "ARCHIVED" if record and record["archived"] else "", row[4])))
+        position, need, number, query = best[place]
+        line = base.execute("select snippet(texts, 1, '', '', ' ... ', 24) from texts where texts match ? and rowid = ?",
+                            (query, number)).fetchone()[0]
+        print("    place %d for %s: %s" % (position, need[:40], "".join(c for c in clean(line) if c.isprintable())))
+    print("%d sorted for %d needs, %d shown; %d more are lists" % (len(found), len(args.rank), min(len(found), show), lists))
+    print("the order is a guess from words: look at all that are shown, and filter with --readme as well")
+    if missing:
+        print("%d repositories have no README on disk, so only their description counted: run --readmes" % missing)
+    return 0
+
+
 def show_readmes(args, rows):
     """The rows whose README matches every pattern, the ones that say most about all of them first."""
     have, show = saved_readmes(args.log), SHOW if args.show is None else args.show
@@ -383,6 +462,8 @@ def cmd_saved(args):
     found = [row for row in left if matches(args.match, row[0], row[4])]
     if args.readme:
         return show_readmes(args, found)
+    if args.rank:
+        return show_ranked(args, found)
     show = SHOW if args.show is None else args.show
     for row in found[:show]:
         print("\t".join(c[:160] for c in (row[0], row[1], row[2], row[4])))
@@ -559,6 +640,8 @@ def main():
     parser.add_argument("--readmes", action="store_true", help="fetch the READMEs of the log, for --saved --readme")
     parser.add_argument("--readme", nargs="+", metavar="REGEX",
                         help="with --saved: rows whose README matches every one of these")
+    parser.add_argument("--rank", nargs="+", metavar="NEED",
+                        help="with --saved: sort by needs in plain words, each a sentence in quotes; prints %d" % RANKED)
     parser.add_argument("--except", dest="leave_out", nargs="+", metavar="FILE",
                         help="with --saved: leave out the repositories that these documents name")
     parser.add_argument("--log", required=True, metavar="DIR", help="where queries.tsv and hits.tsv are kept")
@@ -577,6 +660,8 @@ def main():
         parser.error("--except goes with --saved")
     if args.readme and not args.saved:
         parser.error("--readme goes with --saved; --readmes fetches the texts")
+    if args.rank and (args.readme or not args.saved):
+        parser.error("--rank goes with --saved, and not with --readme")
     try:
         if sum(bool(m) for m in (args.around, args.lists, args.read_list)) > 1:
             parser.error("use one of --around, --lists and --read-list")

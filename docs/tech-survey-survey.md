@@ -192,6 +192,35 @@ It was run once without a skill and three times with it, and the skill was repai
 - The skill names both benchmarks as examples, so the scenario says little about whether an agent finds a benchmark.
 - The last small changes of the text came after the third run.
 
+**Search by meaning, and `--rank`, for 0.4.0.**
+Could an open source tool find the good ones in a log better than patterns do?
+[sqlite-vec](https://github.com/asg017/sqlite-vec) 0.1.9 with the model bge-small-en-v1.5 was compared with the full text search of SQLite, on the READMEs of two finished surveys: the store for findings and the lending library.
+Both got the needs of the original briefs, and no words learned later.
+
+| First 25 of each log, added up | Known finds, of 19 | Good by blind grades, of 17 | Time |
+| --- | --- | --- | --- |
+| Full text search | 3 | 6 | Seconds |
+| By meaning | 3 | 5 | About 25 minutes to prepare |
+| Both joined | 4 | 7 | About 25 minutes to prepare |
+| Patterns, chosen with knowledge of the subject | 5 | 10 | Not measured |
+
+- The rule, written before, asked for three known finds more than full text search.
+  So search by meaning is not in the skill; a multilingual model on the log with German projects did no better.
+- The blind grades were added after that result, because the known finds came mostly from searches by words.
+  Two agents graded the first 25 of every method, mixed, from the start of each README only.
+- Full text search and patterns found different tools: together 15 of the 17.
+  That is why `--rank` was built, with nothing to install.
+
+`--rank` also counts descriptions, and was measured again by a rule written before it was built:
+
+- On the same two logs 5 good tools in the first 25, and 14 of 17 together with the patterns.
+  Both are exactly what the rule asked for, so it passed narrowly; five of its results had no grade.
+- On a third log, never used for this, one of the two tools that had been overlooked came in place 24, and the other in place 188.
+  By the rule that is weak.
+- The patterns had an advantage: whoever wrote them knew the subject, and those for the first log were written again from memory.
+- Two small models and three logs were tried.
+  Tools that keep an agent's memory, such as Graphiti or Cognee, were not.
+
 The list of items now has a date for each, and holds the new ones.
 Most still have no commit.
 

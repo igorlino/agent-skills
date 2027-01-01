@@ -20,7 +20,7 @@ compatibility: >
 metadata:
   author: igorlino
   domain: research
-  version: "0.3.0"
+  version: "0.4.0"
   tested-with: "Claude Code 2.1.358, gh 2.108.0, Python 3.9.6, on macOS; GitHub search as of 2027-01-01"
   tags: "survey, landscape, research, comparison, prior-art, open-source, build-vs-reuse"
 ---
@@ -188,7 +188,10 @@ A description often hides what a tool does.
 ```bash
 python3 scripts/survey-search.py --log DIR --readmes
 python3 scripts/survey-search.py --log DIR --saved --readme 'offline|no server' 'sqlite|one file' 'undo|history'
+python3 scripts/survey-search.py --log DIR --saved --rank 'works without a network' 'undo and history'   # no patterns: sorted by needs
 ```
+
+Use both: the patterns find what you can name, and `--rank` shows what fits the needs in other words.
 
 `DIR` is a temporary directory outside the user's repository, unless they want to keep the log with the survey.
 
