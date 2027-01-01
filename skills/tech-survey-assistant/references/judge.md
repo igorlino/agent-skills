@@ -2,6 +2,7 @@
 
 - [Depth](#depth)
 - [What to read in a finalist](#what-to-read-in-a-finalist)
+- [A benchmark](#a-benchmark)
 - [Confidence](#confidence)
 - [New against proven](#new-against-proven)
 - [Reuse or build](#reuse-or-build)
@@ -39,6 +40,25 @@ In [one small study](https://github.com/Nathanjr123/repo-testify) 10 of 75 READM
 
 Look for the dead ones too.
 A project that did the same and stopped tells you more than a living one: read its last issues, and write when and why.
+
+## A benchmark
+
+A number from a benchmark goes into the document with four answers:
+
+- **Who ran it?**
+  If a maker of one of the tools did, it is a claim of the vendor, also when the code is open.
+  ClickBench is run by the company behind ClickHouse, and ClickHouse is in it.
+- **Which versions, and when?**
+  A site can be up long after the work stopped: the repository of TechEmpower's benchmark was archived when this was written, and its page still answered.
+- **Is that work like the reader's?**
+  Size of the data, one user or many, cold or warm, the hardware.
+  The fastest at a billion rows says little about ten thousand.
+- **What was not measured?**
+  Upkeep, lost data and the way out are seldom in the table.
+
+If two benchmarks disagree, show both and look for the setting that explains it.
+A small difference decides nothing.
+If the choice hangs on speed, measure the top two on the reader's own data.
 
 ## Confidence
 

@@ -8,7 +8,7 @@ skill	aaaaqwq/agi-super-team tech-decision	https://skills.sh/aaaaqwq/agi-super-t
 skill	aaaaqwq/agi-super-team tech-selection-research	https://skills.sh/aaaaqwq/agi-super-team/tech-selection-research	MIT	saved, not read, copy of copy of jssfy/k-skills tech-selection-research (5-word overlap 1.0)		2027-01-01
 skill	aaeyron/aaron-intelligence feasibility-check	https://skills.sh/aaeyron/aaron-intelligence/feasibility-check	MIT	saved, not read		2027-01-01
 skill	aakash-dhar/claude-skills tech-decision	https://skills.sh/aakash-dhar/claude-skills/tech-decision	none	saved, not read		2027-01-01
-skill	adird/agent-shell-hamelech melech-buy-vs-build	https://skills.sh/adird/agent-shell-hamelech/melech-buy-vs-build	MIT	saved, not read		2027-01-01
+skill	adird/agent-shell-hamelech melech-buy-vs-build	https://skills.sh/adird/agent-shell-hamelech/melech-buy-vs-build	MIT	SKILL.md in part		2027-01-01
 skill	affaan-m/ecc benchmark-methodology	https://skills.sh/affaan-m/ecc/benchmark-methodology	MIT	saved, not read		2027-01-01
 skill	affaan-m/ecc competitive-platform-analysis	https://skills.sh/affaan-m/ecc/competitive-platform-analysis	MIT	saved, not read		2027-01-01
 skill	affaan-m/ecc competitive-report-structure	https://skills.sh/affaan-m/ecc/competitive-report-structure	MIT	saved, not read		2027-01-01
@@ -16,7 +16,7 @@ skill	affaan-m/ecc deep-research	https://skills.sh/affaan-m/ecc/deep-research	MI
 skill	affaan-m/ecc search-first	https://skills.sh/affaan-m/ecc/search-first	MIT	saved, not read		2027-01-01
 skill	affaan-m/ecc skill-scout	https://skills.sh/affaan-m/ecc/skill-scout	MIT	saved, not read		2027-01-01
 skill	ahmedelakkad/kill-or-build kill-or-build	https://skills.sh/ahmedelakkad/kill-or-build/kill-or-build	MIT	part		2027-01-01
-skill	ai-eastern/reuse-before-build reuse-before-build	https://skills.sh/ai-eastern/reuse-before-build/reuse-before-build	MIT	saved, not read		2027-01-01
+skill	ai-eastern/reuse-before-build reuse-before-build	https://skills.sh/ai-eastern/reuse-before-build/reuse-before-build	MIT	SKILL.md to the end		2027-01-01
 skill	aiming-lab/metaclaw source-evaluation	https://skills.sh/aiming-lab/metaclaw/source-evaluation	MIT	saved, not read		2027-01-01
 skill	akillness/oh-my-gods survey	https://skills.sh/akillness/oh-my-gods/survey	none	SKILL.md to the end		2027-01-01
 skill	alexei-led/cc-thingz exploring-repos	https://skills.sh/alexei-led/cc-thingz/exploring-repos	MIT	saved, not read		2027-01-01
@@ -36,7 +36,7 @@ skill	bm629/agent-skills platform-ecosystem-prior-art-survey	https://skills.sh/b
 skill	bm629/agent-skills reviewing-code-prior-art-survey	https://skills.sh/bm629/agent-skills/reviewing-code-prior-art-survey	MIT	SKILL.md to the end		2027-01-01
 skill	bm629/agent-skills security-prior-art-survey	https://skills.sh/bm629/agent-skills/security-prior-art-survey	MIT	saved, not read		2027-01-01
 skill	bm629/agent-skills user-research-prior-art-survey	https://skills.sh/bm629/agent-skills/user-research-prior-art-survey	MIT	saved, not read		2027-01-01
-skill	bm629/agent-skills visual-prior-art-survey	https://skills.sh/bm629/agent-skills/visual-prior-art-survey	MIT	saved, not read		2027-01-01
+skill	bm629/agent-skills visual-prior-art-survey	https://skills.sh/bm629/agent-skills/visual-prior-art-survey	MIT	SKILL.md in part		2027-01-01
 skill	bnomis/agents survey	https://skills.sh/bnomis/agents/survey	MIT	part		2027-01-01
 skill	bytedance/deer-flow deep-research	https://skills.sh/bytedance/deer-flow/deep-research	MIT	saved, not read		2027-01-01
 skill	bytedance/deer-flow github-deep-research	https://skills.sh/bytedance/deer-flow/github-deep-research	MIT	SKILL.md to the end		2027-01-01
@@ -84,7 +84,7 @@ skill	iagochavarry/who-built-this-before-me who-built-this-before-me	https://ski
 skill	ikihsan/think-free prior-art-check	https://skills.sh/ikihsan/think-free/prior-art-check	MIT	saved, not read		2027-01-01
 skill	its-atharva-gupta/idea-scout idea-scout	https://skills.sh/its-atharva-gupta/idea-scout/idea-scout	MIT	part		2027-01-01
 skill	jamestexas/agents survey	https://skills.sh/jamestexas/agents/survey	Apache-2.0	part		2027-01-01
-skill	jbelmana/agentic-harness-patterns search-first	https://skills.sh/jbelmana/agentic-harness-patterns/search-first	MIT	saved, not read		2027-01-01
+skill	jbelmana/agentic-harness-patterns search-first	https://skills.sh/jbelmana/agentic-harness-patterns/search-first	MIT	SKILL.md to the end		2027-01-01
 skill	jefferylee/awesome-vibe-coded-apps onesvibe-prior-art	https://skills.sh/jefferylee/awesome-vibe-coded-apps/onesvibe-prior-art	CC0-1.0	saved, not read		2027-01-01
 skill	jkappers/agent-skills gap-analysis	https://skills.sh/jkappers/agent-skills/gap-analysis	none	saved, not read		2027-01-01
 skill	jlosev/agent-skills tool-market-scout	https://skills.sh/jlosev/agent-skills/tool-market-scout	MIT	part		2027-01-01
@@ -97,12 +97,12 @@ skill	jurgendn/agent-skills cross-domain-analogy-finder	https://skills.sh/jurgen
 skill	kengomatsuo/agent-skills prior-art	https://skills.sh/kengomatsuo/agent-skills/prior-art	MIT	SKILL.md to the end		2027-01-01
 skill	khadinakbarlabs/expo-mobile-app-builder competitor-feature-matrix	https://skills.sh/khadinakbarlabs/expo-mobile-app-builder/competitor-feature-matrix	MIT	saved, not read		2027-01-01
 skill	kidow/skills find-github-repo	https://skills.sh/kidow/skills/find-github-repo	MIT	saved, not read		2027-01-01
-skill	kinhluan/skills sota-survey	https://skills.sh/kinhluan/skills/sota-survey	MIT	saved, not read		2027-01-01
+skill	kinhluan/skills sota-survey	https://skills.sh/kinhluan/skills/sota-survey	MIT	SKILL.md to the end		2027-01-01
 skill	kyleamathews/field-lab field-lab	https://skills.sh/kyleamathews/field-lab/field-lab	none	part		2027-01-01
 skill	learnprompt/laoyeye horizontal-vertical-analysis	https://skills.sh/learnprompt/laoyeye/horizontal-vertical-analysis	NOASSERTION	SKILL.md to the end		2027-01-01
 skill	levonk/skills-releases project-comparison	https://skills.sh/levonk/skills-releases/project-comparison	MIT	part		2027-01-01
 skill	lingzhi227/agent-research-skills github-research	https://skills.sh/lingzhi227/agent-research-skills/github-research	none	saved, not read		2027-01-01
-skill	liqiongyu/lenny_skills_plus evaluating-new-technology	https://skills.sh/liqiongyu/lenny_skills_plus/evaluating-new-technology	Apache-2.0	saved, not read		2027-01-01
+skill	liqiongyu/lenny_skills_plus evaluating-new-technology	https://skills.sh/liqiongyu/lenny_skills_plus/evaluating-new-technology	Apache-2.0	SKILL.md in part		2027-01-01
 skill	lishiyirain/github-open-source-scout github-open-source-scout	https://skills.sh/lishiyirain/github-open-source-scout/github-open-source-scout	MIT	SKILL.md to the end		2027-01-01
 skill	lucaswilliameufrasio/agent-skills build-vs-buy	https://skills.sh/lucaswilliameufrasio/agent-skills/build-vs-buy	none	saved, not read		2027-01-01
 skill	luislavena/skills idea-validator	https://skills.sh/luislavena/skills/idea-validator	Apache-2.0	saved, not read		2027-01-01
@@ -112,7 +112,7 @@ skill	luochang212/skills github-research-assistant	https://skills.sh/luochang212
 skill	luwill/research-skills survey-director	https://skills.sh/luwill/research-skills/survey-director	MIT	SKILL.md to the end		2027-01-01
 skill	lvl0lvl/infra_bot pathfinder	https://skills.sh/lvl0lvl/infra_bot/pathfinder	none	SKILL.md to the end		2027-01-01
 skill	lyndonkl/claude environmental-scanning-foresight	https://skills.sh/lyndonkl/claude/environmental-scanning-foresight	MIT	saved, not read		2027-01-01
-skill	magnus919/agent-skills cncf-landscape	https://skills.sh/magnus919/agent-skills/cncf-landscape	MIT	saved, not read		2027-01-01
+skill	magnus919/agent-skills cncf-landscape	https://skills.sh/magnus919/agent-skills/cncf-landscape	MIT	SKILL.md in part		2027-01-01
 skill	magnus919/agent-skills technology-radar	https://skills.sh/magnus919/agent-skills/technology-radar	MIT	saved, not read		2027-01-01
 skill	majiayu000/spellbook github-trending	https://skills.sh/majiayu000/spellbook/github-trending	MIT	saved, not read		2027-01-01
 skill	majiayu000/spellbook product-discovery	https://skills.sh/majiayu000/spellbook/product-discovery	MIT	saved, not read		2027-01-01
@@ -177,7 +177,7 @@ skill	shyxin/skills oss-finder	https://skills.sh/shyxin/skills/oss-finder	none	S
 skill	simota/agent-skills compete	https://skills.sh/simota/agent-skills/compete	MIT	part		2027-01-01
 skill	simota/agent-skills horizon	https://skills.sh/simota/agent-skills/horizon	MIT	part		2027-01-01
 skill	simota/agent-skills shift	https://skills.sh/simota/agent-skills/shift	MIT	saved, not read		2027-01-01
-skill	snl-ucsb/literature-survey-skill survey	https://skills.sh/snl-ucsb/literature-survey-skill/survey	MIT	saved, not read		2027-01-01
+skill	snl-ucsb/literature-survey-skill survey	https://skills.sh/snl-ucsb/literature-survey-skill/survey	MIT	SKILL.md in part		2027-01-01
 skill	somnus0x/agt-skill-pack steal-digest	https://skills.sh/somnus0x/agt-skill-pack/steal-digest	Apache-2.0	SKILL.md to the end		2027-01-01
 skill	songjiun10-collab/senior-thinking-skills search-first	https://skills.sh/songjiun10-collab/senior-thinking-skills/search-first	MIT	saved, not read		2027-01-01
 skill	spacedock-dev/spacedock survey	https://skills.sh/spacedock-dev/spacedock/survey	Apache-2.0	part		2027-01-01
@@ -507,3 +507,8 @@ document	WideSearch benchmark	https://arxiv.org/abs/2508.07999		named, second ro
 document	Relative recall guide	https://pmc.ncbi.nlm.nih.gov/articles/PMC12621535/		named, second round		2027-01-01
 document	Relative recall validation (2006)	https://doi.org/10.1186/1471-2288-6-33		named, second round		2027-01-01
 document	Capture-recapture for searches	https://eprints.whiterose.ac.uk/id/eprint/77246/		named, second round		2027-01-01
+tool	Jacobcdsmith/kairos	https://github.com/Jacobcdsmith/kairos	MIT	read in part, third round		2027-01-01
+tool	DanceNitra/inspeximus	https://github.com/DanceNitra/inspeximus	MIT	read in part, third round		2027-01-01
+tool	alienhasan/hermes-hyperResearch	https://github.com/alienhasan/hermes-hyperResearch	MIT	read in part, third round		2027-01-01
+tool	ParthivPandya/MemoraOS	https://github.com/ParthivPandya/MemoraOS	Apache-2.0	read in part, third round		2027-01-01
+tool	RamaAditya49/titen	https://github.com/RamaAditya49/titen	Apache-2.0	read in part, third round		2027-01-01

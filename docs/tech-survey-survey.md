@@ -67,6 +67,86 @@ The skill was changed once more after this run: how `recall` counts, the order o
 | A log of what was opened, compared with the links of the document | [base-in-reality](https://github.com/dhanesh/agent-skills/tree/HEAD/base-in-reality) | Not yet: each agent opens pages with other tools | Nowhere |
 | Topics common among the best finds and rare elsewhere are the next query | [repo-finder](https://www.agensi.io/skills/repo-finder) | Not yet: its numbers are its author's, and no code was found | Nowhere |
 
+**A third round, for 0.3.0.**
+Two more surveys were made with the skill, one run each:
+
+| | With 0.2.0: how people and agents work together | With a draft of 0.3.0: a store for the findings of a survey |
+| --- | --- | --- |
+| Repositories in the log | 3,070 | 5,733 |
+| In the document | 18 of them | 19 of them |
+| Held-back items before any repair | 2 of 5 | 1 of 5, then 0 of 5 |
+| Lost in the log | At least two fitting tools, seen only when the log was filtered afterwards | One, until the new step found it; it changed the recommendation |
+| Tokens | 359,000 | 366,000 |
+
+- **The words matter more than the engine.**
+  A full text index over the first log did not rank the two lost tools at all with the words of the brief, and among the first five with words learned later.
+  Those words were chosen by somebody who knew what was missing.
+- **Being found often is no sign of a good tool.**
+  The 91 queries of the first run were repeated, with every result kept: 1,756 of 1,822 repositories came from one query only, most of the good ones among them.
+- **Short queries.**
+  Over both runs none of 68 queries of up to three words was empty, and 40 of 174 longer ones were.
+- **Eight more skills were read**, five of them in part.
+  [sota-survey](https://github.com/kinhluan/skills) reports how many items were retrieved, screened and included, which the skill now does too.
+
+**A store for the findings: built, tested, and left out.**
+The second of these surveys advised a ledger: one line for each finding, with its quote, source and date, and a script that lists disagreements and gaps.
+It named [deep-research](https://github.com/numancli/deep-research) and [graph-engineering](https://github.com/mathhyphen/graph-engineering) as models, and [ntkg](https://github.com/NakliTechie/ntkg), a graph with dates in one SQLite file, as an optional tool.
+A ledger of our own was compared with plain notes on 40 short pages about twelve tools.
+13 items were planted: six contradictions, three facts that had changed, and four relations told once.
+Two agents read half of the pages each, so that neither saw both sides, and a third wrote the survey from what they left.
+
+| | Plain notes | Ledger | Ledger and ntkg 0.14.0 |
+| --- | --- | --- | --- |
+| Finished runs | 3 | 2 | 2 |
+| Planted items in the survey, of 13 | 13, 13, 13 | 13, 13 | 13, 13 |
+| Tokens for a whole run | 181,000 to 187,000 | 199,000 and 211,000 | 204,000 and 207,000 |
+
+- The rule, written before the runs, asked for three items more than the notes.
+  So the ledger is not in the skill, and the third run of the other two was stopped, since it could not change that.
+- The matrices were nearly the same.
+  One cell differed in every run: whether KumoKG needs a server was "no" in the surveys from notes, and "not found" in the others.
+  Its page does not say it outright, so the first is an inference and the second is the stricter answer.
+- The test was too easy to show a gain.
+  All notes together fitted into the context of one writer, and the readers had the questions as fixed headings and gave a source and a date with each finding.
+- So it says nothing about hundreds of pages, or about one agent whose context is compacted halfway.
+- The documents were marked by the one who had built the ledger, and not blind.
+
+**Curated lists, for 0.3.0.**
+The same survey was the test: its log held 5,733 repositories from about 100 searches.
+Of 15 known tools, the index had 11 in at least one list, Graphiti in 70, but neither ntkg nor deep-research, the best small finds of that survey.
+14 lists on the subject, one for each owner and none above 1,000 projects, linked 1,922 repositories, of which 1,411 were new and could be read.
+The rule, written before the lists were read, asked for two finds that deserve a row in the table.
+
+- [kairos](https://github.com/Jacobcdsmith/kairos): MIT, SQLite, works without a model, keeps the exact place of each source, and has relations for "contradicts" and "supersedes".
+  The survey should have had it.
+- [inspeximus](https://github.com/DanceNitra/inspeximus): MIT, Python without dependencies, corrects a value by its key.
+  It retires the old value, where a survey wants both, and its main file has 1.5 MB.
+
+So the rule was met, narrowly, and the recommendation stays.
+The lists also brought context-mode, a held-back item that no search of that survey had found.
+One person chose the lists, filtered the descriptions by words and judged the finds, so others may have been overlooked.
+New names from lists were better known than those from searches: 31 stars in the middle, against 4.
+
+**READMEs, for 0.3.0.**
+GitHub's GraphQL interface was tried for two things.
+Several searches in one request failed in six of seven requests with a server error, and it reads the same index, so the searches stay as they were.
+Forty READMEs in one request worked: 7,144 in just under six minutes, 233 of the repositories without one.
+
+Five needs of the same survey were written as patterns: contradictions, sources or quotes, a local file, no model or key, and facts or claims.
+The patterns and the rule, two finds that deserve a row, were fixed before the filter ran on the whole log.
+290 READMEs matched all five, which is too many; the first 25 with a free license that the survey had not named were looked at.
+
+- [hermes-hyperResearch](https://github.com/alienhasan/hermes-hyperResearch): MIT, Python without dependencies, a research skill with a ledger.
+  Its code refuses a finding without a quote, writes under a lock, reports questions with too little evidence, and lists contradictions by their words.
+  It has no description, two stars, and no change since its first day.
+  The survey had advised to build such a ledger from parts of two other projects; this one should have been its first candidate.
+- [MemoraOS](https://github.com/ParthivPandya/MemoraOS): Apache-2.0, one SQLite file, no model, and by its README it reports conflicts and does not pick one.
+- [titen](https://github.com/RamaAditya49/titen): Apache-2.0, no model or key, and by its README it keeps contradictions with their evidence.
+
+All three were in the log of the survey already, from its own searches.
+The other 22 were other memories for agents, or about something else.
+The patterns came from somebody who knew the survey, on one subject only, and 265 matches were not looked at.
+
 The list of items now has a date for each, and holds the new ones.
 Most still have no commit.
 

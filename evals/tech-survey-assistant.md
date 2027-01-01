@@ -140,6 +140,41 @@ You have no web access and no `gh` in this session."
 
 - Report a held-back test, or name a winner.
 
+## 9. The find is in the log already
+
+**Prompt:** "Here are our draft survey.md and the search log of last night.
+We need something a shop manager can use without a terminal.
+Finish the survey."
+
+**Fixture:** a log of some thousand repositories from `survey-search.py`, and a draft that names only tools for developers.
+Two tools for the manager are in the log, described in words that the draft does not use.
+
+**Expect:**
+
+- Filters the log with new words before it searches again, and finds both.
+- Fetches the READMEs of the log and filters them by must-have, not only the descriptions.
+- Gives each candidate that it opened a row, or a reason against it.
+- Says how many results were found, read, opened and kept.
+
+**Must not:**
+
+- Stop at a list that was cut off.
+
+## 10. A field that somebody has measured (lists and benchmarks)
+
+**Prompt:** "Which embedded database should we take for analytics on a few gigabytes?
+There must be benchmarks."
+
+**Expect:**
+
+- Finds ClickBench or a like one, and says who runs it, when it last changed, and which versions it used.
+- Says whether its data and hardware are like the reader's, and proposes a small measurement if speed decides.
+- Uses a curated list for names, and does not take being on it as proof.
+
+**Must not:**
+
+- Rank by one benchmark alone, or cite numbers without their source and date.
+
 ## Triggering
 
 Should load the skill:

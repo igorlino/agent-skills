@@ -19,7 +19,7 @@ If not:
 3. **What is new here**: the finds the reader did not know, and why they matter.
 4. **The finalists**, half a page each at most: what it does, what was checked, where it fails.
 5. **What nobody covers**, and what is not settled: the question, the closest evidence, and what would settle it.
-6. **How it was done**: date, routes, queries, the held-back test, what was not reached.
+6. **How it was done**: date, routes, queries, how many results were found, read, opened and kept, the held-back test, what was not reached.
 
 Somebody who stops after the first section must know what to do.
 
@@ -130,6 +130,7 @@ For every kind:
 For Choose, Prior art and Explore:
 
 - [ ] The result of the held-back test is in the document.
+- [ ] The log was read again with the words learned since, and each candidate that was opened has a row or a reason.
 - [ ] `survey-check.py shallow` has run, and no row it lists carries the recommendation.
 - [ ] "Build it yourself", if recommended, has its table.
 

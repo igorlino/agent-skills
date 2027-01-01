@@ -4,9 +4,11 @@
 - [Start from people](#start-from-people)
 - [Words](#words)
 - [Routes](#routes)
+- [Lists, catalogues and benchmarks](#lists-catalogues-and-benchmarks)
 - [Where GitHub search misleads](#where-github-search-misleads)
 - [The pass for newcomers](#the-pass-for-newcomers)
 - [Neighbours](#neighbours)
+- [Read the log again](#read-the-log-again)
 - [The held-back test](#the-held-back-test)
 - [Keep a log](#keep-a-log)
 
@@ -59,7 +61,7 @@ Then write ten to twenty terms, from these sources:
 
 - **The function**, as a verb and an object: "remembers decisions", "lands branches".
   Two or three words: each further word has to match too.
-  In one run 8 of 26 queries of four to six words found nothing.
+  In two runs none of 68 queries of up to three words came back empty, and 40 of 174 longer ones did.
 - **The thing it touches**: a file name, a protocol, an API, a command.
 - **The pain**: what people write in an issue when they lack it.
 - **Another trade** that solved it earlier: a control room, a newsroom, a theatre, a hospital ward.
@@ -90,7 +92,9 @@ An empty answer says that this route cannot see it, not that it does not exist.
 | Package registries | Tools published as a library or a command | Applications |
 | skills.sh, for agent skills | Skills in repositories with another name | Everything else |
 | Forums and "show" posts | Newcomers, and what people say after they used it | Quiet projects |
-| Curated lists | A quick first map | Whatever came after the last edit |
+| Curated lists | A first map, and names that no query of yours contains | What is new or odd, and whatever came after the last edit |
+| Catalogues and comparison sites | Which groups exist, what is like X | Whatever nobody entered |
+| Benchmarks | Measured differences between known tools | Most fields, and most small tools |
 | Web search | Products, articles, comparisons | Small repositories |
 | Talks and changelogs | What practitioners do now | Whatever they do not talk about |
 
@@ -118,6 +122,44 @@ For a forum, search Hacker News by its public interface, with two or three words
 curl -fsS 'https://hn.algolia.com/api/v1/search?query=log+viewer&tags=show_hn&hitsPerPage=20' \
   | python3 -c 'import json,sys; [print(h["points"], h["title"], h["url"] if h.get("url") else "") for h in json.load(sys.stdin)["hits"]]'
 ```
+
+## Lists, catalogues and benchmarks
+
+Somebody may have collected or measured the field already.
+Find out early, and write down for each source who runs it, when it last changed, and what it leaves out.
+If there is no benchmark, the document says so.
+
+**Lists.**
+Ask which lists name the projects that the reader likes, then read the close ones:
+
+```bash
+python3 scripts/survey-search.py --log DIR --lists owner/repo other/repo 'log viewer'
+python3 scripts/survey-search.py --log DIR --read-list owner/awesome-list --match 'sqlite|offline'
+```
+
+`--lists` asks the index [awesome.ecosyste.ms](https://awesome.ecosyste.ms/) about a project, and GitHub about words.
+Give it public projects only: the index sees the names.
+`--read-list` shows what a list links and your searches have not brought.
+
+- **Take the short list on your subject**, and not the famous one with thousands of entries.
+- Skip lists made by a machine: one owner with ten of them, all alike, sorted by stars.
+- A list is somebody's choice and often an advertisement.
+  Being on it proves nothing, and neither does being absent.
+- Read lists after your own first queries.
+  Their headings give you words, but their names are where everybody looks.
+
+In a test on a finished survey with 5,733 repositories in its log, 14 lists added 1,411 more.
+Two of them deserved a row in its table, and none changed the recommendation.
+Both of the best finds of that survey were unknown to the index.
+So lists widen a search and do not replace it.
+
+**Catalogues** show which groups exist, which helps with the missing area: the [CNCF Landscape](https://landscape.cncf.io/), the [Database of Databases](https://dbdb.io/), [selfh.st](https://selfh.st/apps/).
+For "what is like X": [LibHunt](https://www.libhunt.com/), [OpenAlternative](https://openalternative.co/), [AlternativeTo](https://alternativeto.net/).
+
+**Benchmarks** exist for some fields: [ClickBench](https://benchmark.clickhouse.com/) for analytical databases, [ANN-Benchmarks](https://ann-benchmarks.com/) for vector search, [SWE-bench](https://www.swebench.com/) and [Terminal-Bench](https://www.tbench.ai/) for coding agents, [Artificial Analysis](https://artificialanalysis.ai/) for models.
+[Jepsen](https://jepsen.io/analyses) tests what databases promise, and the [Thoughtworks Radar](https://www.thoughtworks.com/radar) is the opinion of one company.
+For another field, search its name with "benchmark", "leaderboard" or "comparison", and look in the lists: many have a section for it.
+Then judge the numbers as in [judge.md](judge.md#a-benchmark).
 
 ## Where GitHub search misleads
 
@@ -170,12 +212,58 @@ From each example and each strong find, also follow by hand:
 One step from every find is worth more than ten more queries.
 Go a second step only from the best.
 
+## Read the log again
+
+A search can bring the right tool and the survey still miss it.
+In one run the log held 3,070 repositories and the document named 18 of them.
+Two tools made for exactly that reader were in the log, and nobody had looked at them.
+In the next run, on another subject, the last reading before the recommendation brought a find that changed it.
+
+1. Collect the words that you did not have when you searched: from the READMEs of the finalists, from the headings of your matrix, and from each must-have.
+2. Filter the log with them: `survey-search.py --log DIR --saved --except survey.md --match WORDS --match WORDS`.
+   A row has to match each `--match`, so give the subject in one and what the thing does in another.
+   Before there is a document, leave out `--except`.
+3. Read all that is left, and change the words until that is about 50 to 150 lines: a list cut off in the middle has only moved the problem.
+4. Do it once for each kind of person, for each must-have, and for each hard limit, such as "no dependencies".
+   One filter for everything brings back the kind you have already.
+5. Open what fits, and give each one that you opened a row or one line with the reason against it.
+
+**Then ask the READMEs.**
+A description is one line, and some have none: in one log of 7,144 repositories 456 had nothing there, and no filter on descriptions can find those.
+
+```bash
+python3 scripts/survey-search.py --log DIR --readmes
+python3 scripts/survey-search.py --log DIR --saved --except survey.md --readme 'contradict|disagree' 'verbatim|exact quote' 'no api key|stdlib'
+```
+
+The first command fetches the texts once, about 1,200 a minute, and uses little of GitHub's quota; start it in the background while you read.
+The second works on the disk and shows the line that each pattern hit.
+
+- Write one pattern for each must-have, with three or four ways to say it, and give four or five at once.
+- More than about fifty matches means that the patterns are the words of the whole field.
+  Add what only the right tool would say.
+- A match is a word on a page, and not a feature: "no API key" may be about the demo.
+  Check the finalists in their code.
+
+In a test the survey behind that log had advised to build a small tool.
+The READMEs showed one that did nearly all of it, without a description and with two stars, and the log had held it from the start.
+
+Both readings cost no search, and they only repair the sifting: what no query brought is not in the log.
+The words of the brief are not enough.
+In that run they ranked neither of the two tools, and the words learned later put both among the first five; they were chosen by somebody who knew what was missing, so expect less.
+
+Finds from other routes are not in this log; keep your own list of those.
+
+Write the numbers in the document: found, matched and read, opened, kept.
+
 ## The held-back test
 
 The test is for the kinds with candidates: Choose, Prior art and Explore.
 
 1. Before you run the search, write down three to five items that must turn up.
    At most one of them is famous: the famous ones always turn up, and the test then says nothing.
+   Spread them over the kinds of person and the must-haves of the brief.
+   In one survey for a product owner and an engineer all five were tools for engineers, and the test was silent about the largest gap.
    Use examples of the user only if you did not use them as seeds.
    If you know no small ones, take two or three from a curated list or a forum thread, close it, and leave that source out of the search.
 2. Search without their names.
