@@ -51,13 +51,14 @@ export RELEASES="$work/release" PATH="$work/bin:$PATH"
 
 # shellcheck disable=SC2016 # the dollars belong to the script that is made
 fill() { # PROBES: the template for "demo", with these probes
-    awk -v probes="$1" '
+    # Through the environment: the awk of macOS refuses a newline in a value of -v.
+    PROBES="$1" awk '
         /^repo=/ { print "repo=o/demo"; next }
         /^tool=/ { print "tool=demo"; next }
         /^asset\(\) \{/ { print "asset() { echo \"$tool-$1.tar.gz\"; }"; skip = 1; next }
         skip { if (/^}/) skip = 0; next }
         { print }
-        /^probe "--help"/ { print probes }' "$template" >"$work/demo-compare.sh"
+        /^probe "--help"/ { print ENVIRON["PROBES"] }' "$template" >"$work/demo-compare.sh"
 }
 
 fill 'probe "a bad option exits 2" "^exit=2$" "" --bad
