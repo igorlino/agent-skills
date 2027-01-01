@@ -6,6 +6,17 @@ A heading names the skill and that version: `## <skill> v<version> - YYYY-MM-DD`
 
 Entries are sorted by date, newest first.
 
+## tech-survey-assistant v0.1.0 - 2027-01-01
+
+### Added
+
+- The skill: a survey of tools, projects or techniques from the brief to the recommendation, with a size for each request and a path for a survey that disappointed.
+- Seven kinds of survey, each with its own row, table and end: choose, prior art, explore, practice, learn, options and watch.
+- Six references: `brief.md`, `search.md`, `practice.md`, `judge.md`, `document.md` and `delegate.md`.
+- `scripts/survey-search.py`: lists what is one step from a project the reader likes, runs searches on GitHub, logs both, and refuses queries that GitHub misreads without an error.
+- `scripts/survey-check.py`: `rows` finds matrix rows without a link, empty cells and items judged twice; `shallow` lists rows judged without code or a run; `recall` tests a survey against known items; `facts` reads license, dates, moves and archived repositories from GitHub.
+  It changes nothing.
+
 ## github-actions-assistant v0.1.1 - 2027-01-01
 
 ### Fixed

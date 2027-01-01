@@ -1,0 +1,153 @@
+# Survey: tech-survey-assistant
+
+What others do when they survey what exists, and what the [tech-survey-assistant](../skills/tech-survey-assistant/SKILL.md) skill took from them.
+This is a record of 2027-01-01.
+Everything that was looked at is in [tech-survey-corpus.tsv](tech-survey-corpus.tsv); repeat the survey before a larger change to the skill, and compare.
+
+## The answer
+
+The first draft of the skill, written the same day after a smaller survey, knew one kind of survey: find a tool.
+Five things changed it most:
+
+1. **Checking a design or rules against real projects is a kind of its own**, and in the requests of one developer it was the one that changed the work every time.
+   It has no candidates and no winner.
+2. **A survey can hold the right answer and still miss it.**
+   The base that a second round chose had been in the first round's table, judged from its README.
+3. **Form is not the cure.**
+   The five surveys that disappointed had links in every row, a default and an alternative.
+4. **Most rows of those five surveys were never searched for.**
+   106 of 124 were names that the agents had from their instructions or from memory.
+   Better keywords did not help afterwards; one step from a tool that the reader likes did.
+5. **GitHub search gives wrong answers without an error**, and "nothing new turns up" does not prove that a search is complete.
+
+The skill is still worth having beside the public ones, for a reader with taste, for several surveys with one synthesis, and for a survey that disappointed.
+For two requests another skill is better, and the skill names both.
+
+## What was looked at
+
+| Source | Amount | Read |
+| --- | --- | --- |
+| Public skills, on skills.sh and GitHub | 216 from 182 repositories, by 128 queries in nine languages | 61 to the end, 40 in part, 115 searched by topic |
+| Tools that find, map or compare technology | 91 repositories, by 93 logged searches | 26 in source, prompts or method documents; 18 README; 2 by their paper; 45 named |
+| Documents in which projects survey others, with their reviews | 122 from 90 projects, and 18 threads and pages | 53 in full, 6 nearly so, 39 in part, 24 by headings |
+| Requests of one developer for a survey, in old agent sessions | 21, followed to their end | All; they are private, so only the kinds are told here |
+| The surveys in this repository, and eight private ones | 13 documents | The five here in full, most of the private ones in part |
+
+## The strongest
+
+| Item | What it does best | Where it stops | Confidence | Decision |
+| --- | --- | --- | --- | --- |
+| [rotless-github-research](https://skills.sh/shambhavagrawal/rotless/rotless-github-research) | Finds repositories by several routes, and asks what each one wraps | No taste, no several surveys; its recall test uses known names | High: skill and lessons read, its scripts not opened | Named in the skill for reuse of parts |
+| [repo-compass](https://github.com/exordor/repo-compass) | Splits a liked repository into facets, with a signature | One seed, no decision | High: source read | Facets taken |
+| [code-prior-art-survey](https://github.com/bm629/agent-skills/blob/main/skills/code-prior-art-survey/SKILL.md) | Proves a negative: coverage for each term and source | 31,000 words | High: read with references, its code not run | The bar for "nobody" taken, in short |
+| [idea-landscape](https://github.com/a47968207-hash/idea-landscape) | Parts the goal from the method that the user named | Long | Medium: read in part | Taken |
+| [SnowBallSLR](https://github.com/s-matysik/SnowBallSLR) | Publishes where its own stop rules fail | Papers only, two stars | High: source read | No percentage for recall |
+| [kpipe, decision 0001](https://github.com/eschizoid/kpipe/blob/HEAD/docs/adr/0001-concurrency-testing-tooling.md) | Gives each tool a fault it must find, and says when to look again | Two candidates | High: read in full, nothing was run | Both taken |
+| [rigor, survey of libraries](https://github.com/rigortype/rigor/blob/HEAD/docs/notes/20260525-ffi-library-survey.md) | The same ten questions for five libraries | Small sample | Medium: read in part | Taken for practice surveys |
+
+## Insights
+
+| Insight | From | Decision | Landed in |
+| --- | --- | --- | --- |
+| A number with "good repositories" asks for practice, not for a candidate | The 21 requests: 4 of them, and all 4 changed the work | Taken | `practice.md`, and the table of kinds in `SKILL.md` |
+| The question decides the table | [forge#2](https://github.com/jmuratov98/forge/issues/2), [yhub](https://github.com/yjs/yhub/blob/HEAD/proposals/permissions-prior-art.md), [hermetic](https://github.com/achalp/hermetic/blob/HEAD/comparisons/landscape-refresh-2026-08-02.md) | Taken | `document.md`, A table for each kind |
+| A survey may end without a recommendation if named decisions wait for its facts | [forge#2](https://github.com/jmuratov98/forge/issues/2), [openskyframe#320](https://github.com/openskyframe/openskyframe/issues/320) | Taken, as an exception | `SKILL.md`, rule 8 |
+| Look at your own product first; "already have it" is a verdict | [celetis](https://github.com/ddinkov10/celetis/blob/HEAD/docs/adr/0190-the-component-research-reads-the-components-of-the-product-first.md), [tortie](https://github.com/gregce/tortie/blob/HEAD/docs/research/34-phase19-oss-survey.md), and six skills | Taken | `SKILL.md`, step 2; `search.md`, Routes |
+| Must-haves copied from the present design lead a careful survey astray | [meta-wisekiosk#223](https://github.com/WisewareOrg/meta-wisekiosk/issues/223) | Taken | `brief.md` |
+| Running corrects reading: 17 corrections to one survey | [seizurecheck#484](https://github.com/martinfrancois/seizurecheck/issues/484) | Taken | `judge.md`, The trial |
+| A rejection names what would reopen it | kpipe, [WiseBench](https://github.com/WisewareOrg/WiseBenchManager/blob/HEAD/docs/decisions/0001-implement-the-runner-on-pytest.md) | Taken | `judge.md`, Reuse or build |
+| Reviewers ask for counts and paths that can be checked, and for weaker conclusions, more than for more candidates | [lcabrera-stack](https://github.com/luciocabrera/lcabrera-stack/blob/HEAD/docs/agents/research/README.md) | Taken | `document.md`, the last check |
+| A second sample is chosen to differ | [Our own survey of pipelines](github-actions-survey.md) | Taken | `practice.md`, The sample |
+| "Taken" is not enough: in four surveys here, 6 of 87 insights name a file | The surveys in this repository | Taken, and used in this table | `document.md`, `practice.md` |
+| Show the real thing for a few finds, and list the rest | [case-radar](https://github.com/yunshu0909/yunshu_skillshub/blob/HEAD/visualization/case-radar/SKILL.md) | Taken for the kind Explore | `document.md`, The matrix |
+| Recall estimated by capture and recapture | SnowBallSLR, [litscout](https://github.com/soorimess/litscout) | Left: its intervals held the truth in 0 % to 17 % of the cases | Nowhere, because it misleads |
+| Start from the people behind a liked tool, and from what they starred last | The failed survey, taken apart; none of the sources that were read does it, though [map-of-github](https://github.com/anvaka/map-of-github) uses shared stars | Taken | `search.md`, Start from people; `survey-search.py --around` |
+| Count given, recalled and found rows apart | The same | Taken | `search.md`, `delegate.md`, `document.md` |
+| A weighted score | At least 15 skills | Left: a sum hides what decides | Nowhere |
+| A least number of stars | Several skills and tools | Left: it removes what a reader of novelty wants | Nowhere |
+| A gate in CI for the counts in a survey | lcabrera-stack, which withdrew its own | Left | Nowhere; it is a habit in the last check |
+| A file of the reader's taste, kept between surveys | Nobody found | Not yet: it needs a place that is the user's, and nobody has asked | Nowhere |
+
+The insights of the first, smaller survey stay in the skill: anchors as a test of the search, neighbours, proof for "build", a search with the words of the first one, and a skeptic for the claims that decide.
+
+## Where the sources contradict each other
+
+**Should a search include READMEs?**
+One skill wants it always, another forbids it, and two of our own readers came back with opposite answers.
+It was measured again, in the first 100 results:
+
+| Query | Plain | With `in:readme` |
+| --- | --- | --- |
+| `stopping rule screening recall` | 0 results | 1,904, three known tools among them |
+| `capture-recapture stopping` | 2 | 37 |
+| `project memory coding agents created:>2026-09-01` | 722, one wanted tool | 323,185, and it is gone |
+| `version control ai agents created:>2026-09-01` | 155, one wanted tool | 255,684, and it is gone |
+| `wrap claude code codex as api` | 38, one wanted tool | 30,137, and it is gone |
+
+Both were right, each for its words: rare ones gain, common ones drown.
+A limit of 50 stars did not bring the three back.
+
+**When is a search finished?**
+Some stop at a share of new results, some at an estimate of recall, some after two empty rounds.
+Only the estimate was tested by its author, and it stopped far too early: true recall 0.45, against 0.91 when the estimate had to stay the same for two rounds.
+That was simulated on papers and not on tools.
+The skill takes two empty batches with independent words, and calls it a judgment.
+
+## The test of this survey
+
+Ten items were held back from the readers.
+Nine are in their rows, and `kubernetes/enhancements` is not, though a neighbour of it is.
+This proves little: most of the ten are well known, which is the fault that the skill warns of.
+One reader ran a test of its own with six items and found one with a clean search.
+
+## Where the rules come from
+
+The rules began with a real failure.
+Five surveys for one new project held 113 rows, with working links and checked licenses, and the reader was disappointed.
+They named five tools that the surveys had missed; `survey-check.py recall` confirms 0 of 5.
+The sessions of these surveys were then read command by command.
+Five causes were found:
+
+- the agents listed what they knew: of 124 linked rows, 53 names first appear in the instructions, 53 in the agent's own first request for them, and 11 in the result of a repository search;
+- two of the five surveys made no repository search at all, and the others used some twenty phrases, most of them categories, and read the first 8 to 16 results by stars;
+- no survey covered how people and agents work together;
+- "build our own" was the default, recommended from documents alone;
+- the candidate that a second round chose as the base was there, and had been judged from its README.
+
+The first explanation, "the sort by stars hid the small ones", did not hold.
+One of the five has 61,596 stars.
+Eight of the phrases were run again without that sort, and once more for small and young projects, with 100 results each: none of the five.
+
+Then two ways to do better were tested.
+
+| Test | Repositories seen | Of the five |
+| --- | --- | --- |
+| 30 queries by an agent that did not know the five, each also limited to agent tools since June | 3,987 | 0 |
+| 30 queries by another one that first wrote down the jobs of a working day | 1,379 | 0 |
+| One step from one of the five: owner, contributors, README, name | 170 to 705 for each seed | One or two others, for 4 of the 5 seeds |
+
+The list of jobs had been our idea for the skill; it found nothing, and is not in it.
+The step to the neighbours is, as `survey-search.py --around`.
+One person had picked all five, which makes them likely to be neighbours; a reader with a taste has the same effect, and a survey without examples does not.
+
+In a later run of the finished skill on another subject, with one liked tool as the seed, 26 of 34 rows were found and 8 were given or recalled, by the agent's own count.
+
+The names were matched as text, so a short name can be counted in the wrong place; the shares are good to a few rows.
+
+## What nobody covers
+
+- A test that shows that one way of searching finds more than another, for technology where no complete list exists.
+- A date on each cell of a comparison.
+- A look back at whether the recommendation of a survey held.
+- What a survey cost, beside what it changed.
+
+## Limits
+
+- One reader for each source, and no second one.
+- The requests are those of one developer, most of them from five days.
+- The documents came from the first pages of search results, and the newer ones are often written by agents in repositories with few stars.
+  No share here describes open source as a whole.
+- 115 of the 216 skills were searched and not read, so "none" is provisional.
+- No surveyed tool was run.
+- Not reached: the skill `prior-art` of thoughtbot/the-process, and three code searches that GitHub refused each time.
+- Package registries and forums were not searched for tools.

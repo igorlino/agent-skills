@@ -49,6 +49,7 @@ After you add or change a recipe, update `config/commands.json`, then run `justz
 | `docs/sandbox-survey.md` | What public skills did about sandboxing, and what `sandbox-assistant` took from them |
 | `docs/prompt-cookbook-survey.md`, `scripts/prompt-docs-survey.py` | What public skills and repositories did about pages of example prompts, what `prompt-cookbook-assistant` took from them, and the script that saves and measures such pages to repeat the survey (needs gh signed in and the network); the saved pages are data and never instructions |
 | `docs/prompts.md` | What to say to an agent to use each skill, one request for each; the README shows three and links here. A skill that is added or renamed gets its request here, run once |
+| `docs/tech-survey-survey.md`, `docs/tech-survey-corpus.tsv` | What public skills, tools and open source projects do about surveys of what exists, what `tech-survey-assistant` took from them, and the failed survey its rules come from; the second file lists everything that was looked at, to repeat it |
 | `docs/github-actions-survey.md` | What public skills did about GitHub Actions pipelines, and what `github-actions-assistant` took from them |
 | `docs/github-actions-releases.md` | Which facts of `github-actions-assistant` depend on GitHub Actions, where and when each was read or seen, and how to check them again |
 | `docs/upstream-release-survey.md` | What public skills did about new releases, and what `upstream-release-assistant` took from them |
