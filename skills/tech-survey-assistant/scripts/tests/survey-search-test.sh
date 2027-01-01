@@ -25,6 +25,10 @@ cat > "${work}/bin/gh" <<'SH'
 #!/usr/bin/env bash
 printf '%s\n' "$*" >> "${GH_LOG}"
 case "$*" in
+  *repos/acme/tool/readme*) [[ -n "${README_DOWN:-}" ]] && { echo "gh: Server Error (HTTP 500)" >&2; exit 1; }
+     printf 'See [near](https://github.com/Near/one.git), https://github.com/acme/tool and https://github.com/topics/x. Gone: github.com/gone/away\n' ;;
+  *graphql*) echo '{"data":{"r0":{"nameWithOwner":"near/one","isPrivate":false,"stargazerCount":4,"createdAt":"2026-01-02T00:00:00Z","pushedAt":null,"description":"n"},"r1":null}}'; exit 1 ;;
+  *repos/acme/absent/*) echo "gh: Not Found (HTTP 404)" >&2; exit 1 ;;
   *refuse*) echo "gh: API rate limit exceeded (HTTP 403)" >&2; exit 1 ;;
   *busy*) [[ -e "${GH_LOG}.busy" ]] || { touch "${GH_LOG}.busy"; echo "gh: API rate limit exceeded (HTTP 403)" >&2; exit 1; }
      echo '{"total_count":0,"incomplete_results":false,"items":[]}' ;;
@@ -59,6 +63,9 @@ is "nothing ran, not even the good query" "$(wc -l < "${GH_LOG}" | tr -d ' ')" 0
 out="$(run 'agents topic:a topic:b "updated: today" language:go')"; rc=$?
 is "two topics, and a colon in a phrase, are fine" "${rc}" 0
 
+out="$(run 'agents sort:stars visibility:public')"; rc=$?
+is "sort and visibility are qualifiers" "${rc}" 0
+
 echo "log"
 rm -rf "${work}/log"
 out="$(run 'first words')"; rc=$?
@@ -89,6 +96,9 @@ is "every way was answered" "${rc}" 0
 is "what two people lead to comes first" "$(sed -n 2p <<<"${out}" | cut -f1)" "zed/liked"
 has "with the ways that led there" "${out}" "acme/tool: owner's stars; acme/tool: stars of a contributor"
 has "the owner's other work" "${out}" "acme/sister"
+has "what the README links" "${out}" $'near/one\t4'
+is "before the other single ways" "$(sed -n 3p <<<"${out}" | cut -f1)" "near/one"
+hasnt "a link that is gone is no find" "${out}" "gone/away"
 hasnt "a fork is left out" "${out}" "acme/copy"
 hasnt "and so is the seed" "$(cut -f1 "${work}/near/hits.tsv")" "acme/tool"
 hasnt "no bot is asked" "$(cat "${GH_LOG}")" "ci[bot]"
@@ -98,15 +108,29 @@ has "and the rest is there" "${out}" "zed/liked"
 python3 "${search}" --wait 0 --log "${work}/near3" --around tool >/dev/null 2>&1; rc=$?
 is "a seed without an owner" "${rc}" 1
 
+out="$(README_DOWN=1 python3 "${search}" --wait 0 --log "${work}/near4" --around acme/tool 2>&1)"; rc=$?
+is "a README that refused is not a pass" "${rc}" 2
+out="$(python3 "${search}" --wait 0 --log "${work}/near5" --around https://github.com/acme/tool/ 2>&1)"; rc=$?
+is "a pasted link is a seed" "${rc}" 0
+out="$(python3 "${search}" --wait 0 --log "${work}/near6" --around acme/absent 2>&1)"; rc=$?
+is "a seed that does not exist" "${rc}" 2
+has "brings no hits for its name" "${out}" "0 repositories"
+run --around acme/tool --match '[' >/dev/null; rc=$?
+is "a broken pattern stops before the first request" "${rc}" 2
+
 out="$(run --around acme/tool --match 'SIST')"
 has "a match prints its rows" "${out}" "acme/sister"
 hasnt "and no others" "${out}" "zed/liked"
-has "and counts all" "${out}" "3 repositories, 1 shown"
+has "and counts all" "${out}" "4 repositories, 1 shown"
 
 echo "advice"
-has "an empty answer" "$(run 'nothing here')" "fewer words"
+has "an empty answer" "$(run 'nothing here')" "two or three words"
 has "a flood from READMEs" "$(run 'wide words in:readme')" "too wide for in:readme"
-has "more than can be reached" "$(run 'wide words')" "first 1000"
+has "more than was read" "$(run 'wide words')" "100 of 300000 read"
+rm -rf "${work}/log"
+has "the new repositories of a query" "$(run --show 5 'plain words')" $'acme/alpha\t3\t2026-11-02'
+rm -rf "${work}/log"
+has "or those that match" "$(run --match 'zzz' 'plain words')" "1 new repositories, 0 match"
 printf '# comment\n\nfrom a file\n' > "${work}/q.txt"
 out="$(run --file "${work}/q.txt")"
 has "queries from a file" "${out}" "from a file"

@@ -3,18 +3,21 @@
 
   survey-check.py rows    FILE...                      rows without a link, empty cells, one item judged twice
   survey-check.py shallow FILE...                      rows whose ground is a README, a document, a list or a name
-  survey-check.py recall  FILE... --expect ITEM ...    which known items have a row in a matrix
+  survey-check.py recall  FILE... --expect ITEM ...    which known items have a row in a matrix; with --log DIR,
+                                                       also which ones survey-search.py brought before that
   survey-check.py facts   FILE...                      archived, license, stars and dates of every GitHub repository in a matrix
 
 `rows`, `shallow` and `recall` read the files and nothing else.
 `facts` asks GitHub through `gh api graphql`; it only reads, and sends nothing but the repository names.
 A matrix is a Markdown table with a column whose heading contains "confidence".
-For a table of another kind, name one of its columns: --column "Landed in".
+For a table of another kind, name one of its columns: --column "Landed in"; it may name one source in several rows.
+`shallow` is for candidates. It guesses from the words of the cell, so look at what it lists, and at a few it does not.
 
 Exit: 0 = nothing to look at, 1 = something to look at, 2 = wrong use or no answer from GitHub.
 """
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -23,9 +26,9 @@ REPO = re.compile(r"https?://(?:www\.)?github\.com/([A-Za-z0-9-]+)/([A-Za-z0-9._
 NOT_OWNERS = {"topics", "orgs", "search", "features", "marketplace", "sponsors", "about", "advisories", "collections"}
 LINK = re.compile(r"https?://[^\s)>\]|]+")
 EMPTY = {"", "-", "–", "—", "?", "n/a", "tbd", "todo"}
-SHALLOW = re.compile(r"\b(readme|docs?|documents?|documentation|description|named|list|snippet|summary)\b", re.I)
-# A file in backticks, such as `src/main.rs`, was opened; a README was too, and is no code.
-DEEP = re.compile(r"\b(ran|code|source|inspected|tried|measured)\b|`(?!readme)[^`\s]*\w\.\w+`", re.I)
+# A named file, such as src/main.rs, was opened; a page of text was too, and is no code.
+TEXT = re.compile(r"\S*\.(md|mdx|rst|txt|adoc|html?)\b|\bsource (code )?(of the readme|is an? )[^,;]*", re.I)
+DEEP = re.compile(r"\b(ran|used it|code|source|inspected|tried|tested|measured|installed)\b|\b[\w-]+(/[\w.-]+)*\.[a-z]{1,4}\b", re.I)
 NEGATED = re.compile(r"\b(not|never|without|no)\b", re.I)
 BATCH = 40
 
@@ -101,7 +104,7 @@ def cmd_rows(args):
                     key = (repos(row[0]) or repos(" ".join(row)) or [links[0].rstrip("/")])[0].lower()
                     seen.setdefault(key, []).append((path, number, row[conf]))
     for key, places in sorted(seen.items()):
-        if len(places) > 1:
+        if len(places) > 1 and args.column == "confidence":
             said = "; ".join("%s:%d says %s" % p for p in places)
             notes.append("%s is judged %d times: %s" % (key, len(places), said))
     print("\n".join(notes + ["%d row(s), %d thing(s) to look at" % (count, len(notes))]))
@@ -117,11 +120,14 @@ def cmd_shallow(args):
             for number, row in rows:
                 count += 1
                 ground = row[at] if at < len(row) else ""
-                if not any(DEEP.search(c) and not NEGATED.search(c) for c in re.split(r"[.,;:](?=\s|$)", ground)):
+                if not any(DEEP.search(TEXT.sub(" ", c)) and not NEGATED.search(c) for c in re.split(r"[.,;:](?=\s|$)", ground)):
                     shallow += 1
-                    why = ground if SHALLOW.search(ground) else "no ground given: " + (ground or "empty")
+                    bare = re.fullmatch(r"\W*(\w+\W*)?", ground)
+                    why = "no ground given: " + (ground or "empty") if bare else ground
                     print("%s:%d: %s: %s" % (path, number, name_of(row), why))
     print("%d of %d row(s) judged without code or a run" % (shallow, count))
+    if not count:
+        print("no table with a %s column" % args.column)
     return 1 if shallow or not count else 0
 
 
@@ -133,15 +139,27 @@ def cmd_recall(args):
         # Only a row counts: the document also names the items it reports as missed.
         for _, rows in matrices(path, args.column):
             table += "".join(" | ".join(row) + "\n" for _, row in rows)
-    missed = []
+    if args.log:
+        with open(os.path.join(args.log, "hits.tsv"), encoding="utf-8") as handle:
+            brought = "\n".join("\t".join(line.split("\t")[:1]) for line in handle)
+    missed, searched = [], 0
     for item in args.expect:
         pattern = re.compile(r"(?<![A-Za-z0-9-])" + re.escape(item) + r"(?![A-Za-z0-9-])", re.I)
         hit = pattern.search(table)
         note = "" if hit or not pattern.search(text) else "\tnamed outside the matrix only"
-        print("%s\t%s%s" % ("found " if hit else "MISSED", item, note))
+        if args.log:
+            came = bool(pattern.search(brought))
+            searched += came
+            note += "\tin the search log" if came else "\tnot in the search log"
+        print("%s\t%s%s" % ("found " if hit else "MISSED" if not args.log or not came else "no row", item, note))
         if not hit:
             missed.append(item)
+    if not table:
+        print("no table with a %s column" % args.column)
     print("%d of %d found" % (len(args.expect) - len(missed), len(args.expect)))
+    if args.log:
+        print("%d of %d brought by the search" % (searched, len(args.expect)))
+        return 1 if searched < len(args.expect) else 0
     return 1 if missed else 0
 
 
@@ -195,7 +213,9 @@ def cmd_facts(args):
             print("\t".join([name, str(repo["stargazerCount"]), spdx or "none", repo["createdAt"][:10],
                              (repo["pushedAt"] or "never")[:10], ", ".join(flags)]))
     print("%d repositories, %d to look at" % (len(names), look))
-    return 1 if look else 0
+    if not names:
+        print("no table with a %s column holds a repository of GitHub" % args.column)
+    return 1 if look or not names else 0
 
 
 def main():
@@ -209,6 +229,7 @@ def main():
         one.set_defaults(call=call)
         if name == "recall":
             one.add_argument("--expect", nargs="+", required=True, metavar="ITEM")
+            one.add_argument("--log", metavar="DIR", help="the log of survey-search.py: test the search, and not only the document")
     args = parser.parse_args()
     if not args.command:
         parser.print_usage(sys.stderr)

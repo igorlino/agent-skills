@@ -17,7 +17,7 @@ If not:
 1. **The answer**, in three sentences: what to take, the runner-up, what would change the choice.
 2. **The matrix.**
 3. **What is new here**: the finds the reader did not know, and why they matter.
-4. **The finalists**, half a page each: what it does, what was checked, where it fails.
+4. **The finalists**, half a page each at most: what it does, what was checked, where it fails.
 5. **What nobody covers**, and what is not settled: the question, the closest evidence, and what would settle it.
 6. **How it was done**: date, routes, queries, the held-back test, what was not reached.
 
@@ -27,7 +27,8 @@ The message in the chat is the part that is surely read.
 It names three finds that are new to the reader, with a link and what each makes possible, before it says how crowded the field is.
 Without such a find, say that there is none.
 
-One area fits in about 1,500 words, without its tables and the trial.
+One area fits in about 1,500 words, without its tables, the trial and the log.
+The finalists share that room: two or three finds shown well are worth more than each one at the same length.
 Put the brief and the log at the end, and the surprise near the top.
 Draw a new idea: ten lines of what the user would see on the screen tell more than a paragraph.
 
@@ -110,12 +111,12 @@ The synthesis links to the survey, and does not copy the row.
 
 ## Before you hand it over
 
+For every kind:
+
 - [ ] The first section answers the decision in the brief.
 - [ ] At least one find would surprise the reader, or the document says that there was none.
-- [ ] `survey-check.py rows` and `facts` have run, and each thing they name was looked at.
-- [ ] The document says how many rows were given, recalled and found.
-- [ ] The result of the held-back test is in the document.
-- [ ] "Build it yourself", if recommended, has its table.
+- [ ] `survey-check.py rows` and `facts` have run, with `--column` for another table, and each thing they name was looked at.
+- [ ] The document says how many items were given, recalled and found.
 - [ ] If nobody could object to the conclusion, it says nothing yet: write the sharper one.
 - [ ] Each count has its denominator, and the command or the rule that gave it.
 - [ ] Each path and link was opened, and none was written from memory.
@@ -123,6 +124,14 @@ The synthesis links to the survey, and does not copy the row.
 - [ ] Gaps in the user's own project were checked again today.
 - [ ] Nothing private of the user is in it, if it goes public.
 - [ ] Every number has a date.
+- [ ] A number keeps what it was measured on: the whole query, the sample, the cause that its author gives.
+- [ ] A table copied from somebody else's survey counts as one source; the rows that matter were looked up again.
+
+For Choose, Prior art and Explore:
+
+- [ ] The result of the held-back test is in the document.
+- [ ] `survey-check.py shallow` has run, and no row it lists carries the recommendation.
+- [ ] "Build it yourself", if recommended, has its table.
 
 ## A record or a living page
 

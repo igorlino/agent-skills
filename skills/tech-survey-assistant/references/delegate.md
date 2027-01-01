@@ -14,7 +14,7 @@ For one small area, do it yourself: each handover loses detail.
 One agent can also do several areas in turn: one brief and one held-back list for all of them, one search log, a document for each area, and the synthesis last.
 
 Agents cost money, and many at once cost it quickly.
-Start as many as there are areas, and tell the user how many before you start.
+Propose as many as there are areas, and start after a yes, or at once if the user has set the size.
 
 ## Cut the areas
 

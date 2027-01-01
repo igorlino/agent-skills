@@ -433,7 +433,7 @@ Also when somebody wants to learn from other projects, or to check a design or r
 
 It ships two scripts (Python 3).
 `survey-check.py` finds matrix rows without a link, rows judged from a README and items judged twice, tests a survey against known items, and reads license, dates and archived repositories from GitHub.
-`survey-search.py` starts from a project the reader likes and lists its neighbours, runs searches on GitHub and logs them outside your repository, and refuses queries that GitHub misreads.
+`survey-search.py` starts from a project the reader likes and lists its neighbours, the links of its README first, runs searches on GitHub and logs them outside your repository, and refuses queries that GitHub misreads.
 
 **The gap it fills.**
 On 2027-01-01, 216 public skills were saved and 61 read to the end, beside 91 tools and 122 documents in which open source projects survey others.
@@ -446,19 +446,16 @@ The whole survey, and the failed one that the rules come from, are in [docs/tech
 
 **Tested with:** Claude Code 2.1.358 and gh 2.108.0, on macOS.
 Six prompts were run without a terminal: the description loaded the skill on the three that should, and not on the three near misses.
-Scenario 1 of [evals/tech-survey-assistant.md](evals/tech-survey-assistant.md) was run once with the skill and once without it, and the two were close.
-Both found the same strong newcomer and advised against a new viewer.
-With the skill, the survey had a table of requirements, a test of its own search and more code read; without it, it was shorter and had the better new idea, drawn as a sketch.
-The skill then took over the sketch, the table of questions nobody answers, and a shorter form; that version has not repeated scenario 1.
-Scenario 2, the repair of a survey, was run once with the skill: the agent named the cause, searched again from the missed tools, and replaced "write our own" with a tool to reuse.
-Both scenarios were run with an earlier text of the skill.
-Scenario 5, rules checked against 12 repositories, was run once with the skill and once without it, by subagents that were told whether to read the skill.
-Both found the contradiction in the rules and gave nearly the same advice.
-With the skill, each rule had a count and a verdict, and the files were linked at a commit; without it, the answer was as useful.
-The run showed gaps in `practice.md`, which were then filled.
-Scenario 6, where the right tool was already in the table, was run the same way and was a tie: both reopened the conclusion, named the cause and took the same tool, and the run without the skill was shorter.
-Scenario 3, three areas for a family photo archive, was the first with a visible difference.
-With the skill, 26 of 34 rows were found and not known before, the finds were less usual, and a fourth document joined the areas; without it, the choice of backup was the safer one.
-The skill had given a beta by one author the backup at home; it now says that a tool whose failure loses data has to be a proven one.
-The runs also found two faults in `survey-search.py`, which are repaired and tested.
-After these repairs no scenario was run again, and scenario 4 has not been run.
+The scenarios of [evals/tech-survey-assistant.md](evals/tech-survey-assistant.md) were run once each with the skill and once without it, by subagents that were told whether to read the skill.
+The gain is real in places, and small:
+
+- Scenario 1, novel log viewers, with a draft of 0.2.0: a judge who did not know which was which preferred the one with the skill, about 65 % sure.
+  Both gave the same main advice; the skill had the better candidates and a trial, and needed nearly twice the words.
+- Scenario 2, a survey that disappointed, was run only with the skill, in an earlier text: it named the cause and replaced "write our own" with a tool to reuse.
+- Scenario 3, three areas, with 0.1.0: less usual finds and a synthesis with the skill, a safer choice of backup without it.
+- Scenario 4, a small question, with 0.1.1 and only with the skill: a short, right answer.
+- Scenarios 5 and 6, rules checked against repositories and an answer that was in the table, with 0.1.0: nearly the same with and without.
+- The survey behind this skill, repeated with 0.1.1: level, and the best find came from the run without it.
+
+Each run led to corrections, and no scenario was repeated with the final text of 0.2.0.
+Scenarios 7 and 8 have not been run.

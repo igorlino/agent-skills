@@ -2,6 +2,7 @@
 
 - [Two questions](#two-questions)
 - [Propose it](#propose-it)
+- [Find the competitors](#find-the-competitors)
 - [The sample](#the-sample)
 - [Read](#read)
 - [Count](#count)
@@ -38,6 +39,16 @@ The user sees in a minute whether it is the right survey, and can decide as soon
 Answer the questions for the user's own project first.
 It becomes the first row, and it removes the gaps that are none.
 
+## Find the competitors
+
+If the user has not named them, this is a search like any other.
+[search.md](search.md) holds: examples, words, routes, the log, the origin of each row, and the stop rule.
+Only the held-back test falls away.
+
+Each competitor whose README names others is a route too, and often the last one that still brings something.
+Read how they test themselves: a published test with its failures teaches more than a list of features.
+Then look for the cause they give, and not only at the score.
+
 ## The sample
 
 Choose by reason, and write the reason beside each repository.
@@ -58,6 +69,7 @@ Ask what the first ones had in common, and take the opposite: after forty large 
 2. Read the thing itself: the workflow file, the source, the configuration.
    A page about it is a second choice.
 3. Save the files first, at a commit, and count on the saved files.
+   `gh api repos/OWNER/REPO/tarball/COMMIT > repo.tar.gz` gets all of them; unpack into an empty directory, and run nothing in it.
 4. Write path and line for each answer.
 5. Keep "absent", "not found, searched for this" and "could not read" apart.
 
@@ -77,7 +89,8 @@ Then change the group, or end.
 
 ## Report
 
-By question, and not by repository:
+Never by repository.
+Practice is reported by question, and Learn by insight:
 
 1. **The answer**: what to change, in order of value.
 2. **The table**, from [document.md](document.md#a-table-for-each-kind): questions, or your statements with a verdict.

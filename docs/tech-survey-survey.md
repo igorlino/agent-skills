@@ -4,6 +4,72 @@ What others do when they survey what exists, and what the [tech-survey-assistant
 This is a record of 2027-01-01.
 Everything that was looked at is in [tech-survey-corpus.tsv](tech-survey-corpus.tsv); repeat the survey before a larger change to the skill, and compare.
 
+## Checked again, the same day
+
+Version 0.1.1 of the skill was given the survey that had led to it, and another agent tried to refute its numbers.
+The text below stays as it was written; where it differs from this section, this section holds.
+
+**What was wrong or too strong:**
+
+- "106 of 124 were names that the agents had before they searched" says too much.
+  They first appear in the instructions (53) or in the agent's own words (53), and 9 of these after its first search.
+  124 counts every linked table row; in the matrices alone it is 92 of 109.
+- "One step from a liked tool" was compared with queries that had been given no tool, which is not fair.
+  Two of the four successes exist only because one person wrote both tools.
+  The same step from 19 tools that the surveys already had reached one of the five for 2 of them.
+  With equal knowledge the step still does better: 15 queries made from the descriptions of the five led from none to another.
+  The name search and the README links brought none of the five.
+- The sort by stars is cleared only for the eight phrases that were repeated, and two of the five were outside the limits of the pass for small and young projects.
+- Of the 17 points of seizurecheck#484 about three are corrections by running; the others are new results and a second reading.
+- The page of lcabrera-stack names wrong counts, paths and conclusions as what its reviews caught.
+  It does not compare them with requests for more candidates, and it does not say that a gate was withdrawn.
+- In `search.md` two numbers had lost the words of their query.
+
+**The same survey, with the skill and without it**, once each, with the same request, two liked examples and the same limits:
+
+| | With 0.1.1 | Without |
+| --- | --- | --- |
+| Items | 49 | 45 |
+| Not in our list of 454 | 33, of which 12 are documents of real projects | 23, of which 4 are papers from memory |
+| Claims that hold, of 6 drawn at random | 6, one without the cause that its source gives | 6 |
+| Tokens | 267,000 | 261,000 |
+
+They share 10 items, so each missed much of what the other found, and so had we.
+The find that taught most, [mouseketool](https://github.com/iDiagoValeta/mouseketool), came from the run without the skill.
+One run each shows no clear winner.
+
+**A second comparison, on another subject.**
+After the repairs, a draft of 0.2.0 and an agent without a skill got scenario 1, log viewers.
+A third agent judged the two documents without knowing which was which.
+
+| | With the draft of 0.2.0 | Without |
+| --- | --- | --- |
+| Advice | Try the same nine-day-old tool first, build no plain viewer | The same |
+| Judged better at | Correctness and candidates, both narrowly; advice, with a trial and a condition that overturns it | Use: the same answer in half the length |
+| Words | 2,913 | 1,590 |
+| Tokens | 269,000 | 200,000 |
+
+The judge preferred the one with the skill, and was about 65 % sure.
+Two of the three gaps that the other named as open were filled by a tool that it had missed.
+In both comparisons the agent without the skill sent its first searches as exact phrases, and noticed late.
+The skill was changed once more after this run: how `recall` counts, the order of two steps, and the length of the document.
+
+**What the second round added:**
+
+| Insight | From | Decision | Landed in |
+| --- | --- | --- | --- |
+| If the best candidate lacks a must-have, search again for exactly that | [mouseketool, tests of 2026-11-10](https://github.com/iDiagoValeta/mouseketool/blob/HEAD/evals/results/2026-11-10/README.md): three projects were missed without it | Taken | `SKILL.md`, step 7 |
+| Agents pick the young look-alike as a base | The same tests | Taken: between two bases that fit, the mature one wins | `judge.md`, New against proven |
+| The README of a liked project names its rivals | The failed first step of our own run: 147 repositories, none useful, while the README linked two | Taken | `survey-search.py --around` |
+| Quiet searches in one index prove little: eight passes reached 55 % | [missing-mass](https://github.com/raj200501/missing-mass), on a public test collection | Taken: two different indexes | `SKILL.md`, the stop rule |
+| A draft that exists is one candidate | [cycliclab](https://github.com/cycliclab/prior-art/blob/HEAD/skills/prior-art/SKILL.md) | Taken | `judge.md`, Reuse or build |
+| A test in which no route works | [ghspain](https://github.com/ghspain/github-build-or-reuse/blob/HEAD/evals/github-build-or-reuse/tasks/unavailable-search-disclosure.yaml) | Taken | `evals/`, scenario 7 |
+| A log of what was opened, compared with the links of the document | [base-in-reality](https://github.com/dhanesh/agent-skills/tree/HEAD/base-in-reality) | Not yet: each agent opens pages with other tools | Nowhere |
+| Topics common among the best finds and rare elsewhere are the next query | [repo-finder](https://www.agensi.io/skills/repo-finder) | Not yet: its numbers are its author's, and no code was found | Nowhere |
+
+The list of items now has a date for each, and holds the new ones.
+Most still have no commit.
+
 ## The answer
 
 The first draft of the skill, written the same day after a smaller survey, knew one kind of survey: find a tool.

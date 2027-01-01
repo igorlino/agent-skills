@@ -6,6 +6,33 @@ A heading names the skill and that version: `## <skill> v<version> - YYYY-MM-DD`
 
 Entries are sorted by date, newest first.
 
+## tech-survey-assistant v0.2.0 - 2027-01-01
+
+### Added
+
+- `survey-search.py --around` lists the repositories that the README of a project links, before its other neighbours, and takes a pasted link.
+- `survey-search.py` prints the new repositories of a query with `--match` or `--show`.
+- `survey-check.py recall --log` tests the search, where a find that was set aside is no miss.
+- A search step for learning from competitors that nobody has named, and skills.sh as a route.
+- When the best candidate lacks a must-have, the skill searches again for that must-have.
+
+### Changed
+
+- The stop rule asks for two quiet batches from two different indexes, not only with other words.
+- The last check says which points hold for every kind of survey and which only for candidates.
+- A small question needs three steps of the workflow, and no table if one answer is clear.
+- Between two bases that fit, the mature one wins; young tools are for ideas and parts first.
+- "Start from people" is advice for a reader with examples, and no longer the better route in general: the comparison behind it was not fair.
+
+### Fixed
+
+- Two numbers about GitHub search had lost the words of their query.
+- `survey-search.py` refused `sort:` and `visibility:`, which GitHub knows, and listed hits for a project that does not exist.
+- `survey-check.py shallow` took a page of text for code, missed tools that had been used, and called a ground missing that was there.
+- `survey-check.py facts` passed a document without a table.
+- `survey-check.py rows` reported one source of two insights as an item judged twice.
+- The order of the held-back test, and whether to ask before starting agents, were told in two ways.
+
 ## tech-survey-assistant v0.1.1 - 2027-01-01
 
 ### Fixed
