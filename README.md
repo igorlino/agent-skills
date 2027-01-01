@@ -29,6 +29,7 @@ With the skill, the agent:
 | Secrets | [biometric-1password](skills/biometric-1password/SKILL.md) | Read a [1Password](https://www.1password.dev/cli/) secret from your desktop app without printing it |
 | Skills | [skill-assistant](skills/skill-assistant/SKILL.md) | Decide whether something should be a skill, write and test one, and audit the skills you have |
 | Dependencies | [upstream-release-assistant](skills/upstream-release-assistant/SKILL.md) | Know what a new release of a tool you depend on means for your project before you merge it |
+| CI | [github-actions-assistant](skills/github-actions-assistant/SKILL.md) | Design, review, speed up and repair a GitHub Actions pipeline without losing what it proves |
 | Security | [sandbox-assistant](skills/sandbox-assistant/SKILL.md) | Run a coding agent or an untrusted program isolated, and prove from inside that the setup holds |
 | Documentation | [prompt-cookbook-assistant](skills/prompt-cookbook-assistant/SKILL.md) | Write, review and keep true the page that tells people what to say to use a repository's skills |
 | Web | [camoufox-assistant](skills/camoufox-assistant/SKILL.md) | Get a page that blocks a plain fetch, through [Camoufox](https://camoufox.com) in a container that cannot reach your machine |

@@ -11,6 +11,7 @@ A skill is listed here only when it teaches something an agent cannot get from t
 | [skill-assistant](skills/skill-assistant/SKILL.md) | Practice | The whole life of a skill: decide, survey, write, test, audit, fix, retire, with one set of rules |
 | [camoufox-assistant](skills/camoufox-assistant/SKILL.md) | Tool | Reading a page that blocks a plain fetch, with the Camoufox MCP server: diagnose, isolate the browser, wait for the real page, know when to stop |
 | [upstream-release-assistant](skills/upstream-release-assistant/SKILL.md) | Practice | New releases of the tools a repository depends on: notice them, test what the project states about them, and judge what a release means for the project |
+| [github-actions-assistant](skills/github-actions-assistant/SKILL.md) | Practice | A GitHub Actions pipeline over its whole life: what each job proves, speed and cost, proof on a real runner, red runs, releases, security, and keeping it working |
 | [sandbox-assistant](skills/sandbox-assistant/SKILL.md) | Practice | Running a coding agent or an untrusted program isolated: how much isolation a task needs, what each mechanism leaves open, and proof from inside |
 | [prompt-cookbook-assistant](skills/prompt-cookbook-assistant/SKILL.md) | Practice | The page that tells people what to say to use a repository's skills and commands: its form, one unit for each prompt, a test in a fresh session, and a review of a page that exists |
 
@@ -311,6 +312,38 @@ In nine trials against an agent without the skill, it found no more breaks, and 
 The whole survey, with each idea that was taken or left out, is in [docs/upstream-release-survey.md](docs/upstream-release-survey.md).
 
 **What it leaves out:** publishing a project's own release, choosing between tools, repairing a library update that the tests judge, scanning a package for malicious code, and hosts other than GitHub.
+
+## github-actions-assistant
+
+**Install:** `npx skills add igorlino/agent-skills --skill github-actions-assistant`
+
+**Use it when** an agent writes, reviews, speeds up or repairs the GitHub Actions pipeline of a repository, or has to say what green checks prove.
+
+**What it teaches:**
+
+- A pipeline as a set of proofs: a table of what each job proves and does not, a list of what no runner proves, and the list of faults a job has caught as the test of every cut.
+- How a green run hides a fault: shared state between steps, a switch that only the pipeline sets, a test that skips itself, a check that cannot fail; and a seeded fault as the proof of each check.
+- Speed in a fixed order: which wait is meant, several runs and their range, the job that ends last, one lever at a time, and the savings that are not worth taking.
+- Cost as a second number next to the wait: who pays, how minutes are rounded, where they go, and what not to cut for money.
+- Proving a change before a merge: what a local run shows, a run by hand on the branch for jobs that pull requests skip, and what an agent may start without asking.
+- Reading a red run: sorting it by the conclusion of each job and the first failed step before any log, the causes outside the code, the reasons why no check ran, and flaky tests without retries.
+- Design decisions: how much pipeline a project needs, what is enforced, tiers with the three conditions for running a job later, one required job, concurrency, time limits, and several repositories.
+- Security as one question about each job, a release workflow designed from its failures, and what changes without a commit.
+- The pipeline for its users: one local command, failure messages, output that an agent can read, an alarm that somebody sees, and a record of the reasons.
+- Notes on hosted Windows, WSL2 and macOS runners from real runs.
+- A script, `run-times.py`: wait, run time and billed minutes of each job over the last runs, with the job that set the wait; also what a job has caught, and which jobs turned green on a second attempt of the same commit.
+- A script, `required-checks.py`: the checks a branch requires, set against what the last pull requests reported.
+
+**The gap it fills.**
+A survey of skills.sh on 2026-12-31 saved 34 skills about CI and GitHub Actions.
+Templates, loops that fix a red pull request, speed and security reviews are covered, some of them well.
+The advice on design was then compared with the workflow files of 60 open-source projects, large and small, and changed where they do otherwise for a reason; the notes on WSL were compared with two dozen projects that run it.
+None of the skills tests a cut against what the job has caught, none proves a job that pull requests skip by a run on the branch, none reads a green run for faults, and none covers the whole life of a pipeline.
+In four trials against an agent without the skill, both found the same faults; the skill changed the decision in the case of a job that was to run only at night, where the agent without it only changed the trigger.
+The results are in [evals/github-actions-assistant.md](evals/github-actions-assistant.md).
+The whole survey, with each idea that was taken or left out, is in [docs/github-actions-survey.md](docs/github-actions-survey.md), and the facts about the service with the date each was read in [docs/github-actions-releases.md](docs/github-actions-releases.md).
+
+**What it leaves out:** choosing and repairing a dependency updater (see `upstream-release-assistant`), deployments to servers, runners that you host, AI agents inside workflows, recipes for one language, and services other than GitHub Actions.
 
 ## sandbox-assistant
 

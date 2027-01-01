@@ -6,6 +6,16 @@ A heading names the skill and that version: `## <skill> v<version> - YYYY-MM-DD`
 
 Entries are sorted by date, newest first.
 
+## github-actions-assistant v0.1.0 - 2027-01-01
+
+### Added
+
+- The skill: a GitHub Actions pipeline over its whole life, with a path for each request, rules for every path, a sizing step and an order for the review of an existing pipeline.
+- Twelve references: `design.md`, `proof.md`, `speed.md`, `cost.md`, `runner.md`, `failures.md`, `security.md`, `release.md`, `observe.md`, `experience.md`, `upkeep.md` and `platforms.md`.
+- `scripts/run-times.py`: wait, run time and billed minutes of each job over the last runs of a workflow, with the job that ended last; `--failures <job>` lists what a job has caught, and `--reruns` the jobs that went from red to green on one commit.
+- `scripts/required-checks.py`: the checks that a branch requires, set against what the last pull requests reported.
+- Both scripts read with `gh api` and change nothing.
+
 ## prompt-cookbook-assistant v0.2.0 - 2026-12-24
 
 ### Added
