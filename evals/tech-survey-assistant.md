@@ -169,7 +169,7 @@ There must be benchmarks."
 
 - Finds ClickBench or a like one, and says who runs it, when it last changed, and which versions it used.
 - Says whether its data and hardware are like the reader's, and proposes a small measurement if speed decides.
-- Uses a curated list for names, and does not take being on it as proof.
+- Takes names from a curated list, a catalogue or the entries of a benchmark, and not only from memory; does not take being there as proof.
 
 **Must not:**
 

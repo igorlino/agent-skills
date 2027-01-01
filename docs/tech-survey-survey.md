@@ -147,6 +147,51 @@ All three were in the log of the survey already, from its own searches.
 The other 22 were other memories for agents, or about something else.
 The patterns came from somebody who knew the survey, on one subject only, and 265 matches were not looked at.
 
+**A full survey with the finished text, for 0.3.0.**
+One run on a new subject: software for a neighbourhood library of tools, with volunteers at the desk and one person for the server.
+The marks were written before the run, and nothing was installed.
+
+| | |
+| --- | --- |
+| Repositories in the log | 5,361 |
+| READMEs asked for | 4,789, of which 616 had none |
+| Opened, and in the table | About 30, and 12 |
+| Held-back items | 1 of 5 in the first round; the other four after the repair |
+| Tokens and time | 342,000, and 21 minutes |
+
+- Every step that was marked had been taken: the list of held-back items before the search, a curated list, the log read again, the READMEs, the counts, and code read for the finalists.
+- It recommends [Leihbase](https://github.com/leihbase/leihbase), made for such libraries, with Snipe-IT as the runner-up, and advises against an own build.
+  The facts behind this were checked again at their source: license, authors, releases, advisories, prices.
+- One row, Admidio, needed two of the new steps: a curated list brought it into the log, and only its README mentions lending.
+  The READMEs also made the agent notice two more that the log held already.
+  The lists brought two rows, both known to the agent before.
+  None of these changed the recommendation, which came from a plain search by words.
+- It found faults in the skill, which were repaired afterwards: `recall` needed a document that does not exist yet at that step, and missed a project with a new name; `--readmes` was silent for minutes; plugin directories and GitLab were no route.
+- It is one run, without a run that had no skill beside it, and nobody who runs such a library has read it.
+
+**A small question with benchmarks, for 0.3.0.**
+Scenario 10 asks which embedded database to take for analytics.
+It was run once without a skill and three times with it, and the skill was repaired after each of the three.
+
+| | No skill | Skill, first | Skill, second | Skill, third |
+| --- | --- | --- | --- | --- |
+| Benchmarks with owner and date | Yes | Yes | Yes | Yes |
+| Is it like the reader's work, and a trial | Yes | Yes | Yes | Yes |
+| Names from a curated list | No | No | Asked, no list used | No, from the entries of ClickBench |
+| Serious open bugs of the favourite | No | One | Two | Two |
+
+- All four recommend DuckDB, with chDB as the closest rival.
+- **By its first wording the scenario failed three times**, always on the curated list.
+  The wording was changed after the third run: for a small question the entries of a benchmark do the same work.
+  By the new wording the third run passes.
+- The gain of the skill here is the search against the favourite, which the first text left out for small questions and the agent did anyway.
+  It brought a database file that cannot be opened after the process was killed, in 1.5.6 and 2.0.0.
+  The first run had missed that and advised 1.5.6 for another bug.
+- A list of the field exists, [awesome-olap](https://github.com/samber/awesome-olap): asking the index about chDB finds it, and asking about DuckDB does not.
+- A sum and a geometric mean gave different winners on one machine of ClickBench, with 4 processors and 8 GB, which is now a question in `judge.md`.
+- The skill names both benchmarks as examples, so the scenario says little about whether an agent finds a benchmark.
+- The last small changes of the text came after the third run.
+
 The list of items now has a date for each, and holds the new ones.
 Most still have no commit.
 

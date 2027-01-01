@@ -13,17 +13,21 @@ Entries are sorted by date, newest first.
 - Curated lists, catalogues and benchmarks are a step of the search, with the question who runs each one and when it last changed.
 - `survey-search.py --lists` finds the curated lists that name a project or are about some words, and `--read-list` shows what they link and the search has not brought.
 - `survey-search.py --readmes` fetches the README of every repository in the log, and `--saved --readme` filters them by several must-haves at once: in a test this found a tool without a description that would have changed the advice of a finished survey.
-- Four questions for a number from a benchmark: who ran it, which versions, is the work like the reader's, and what was not measured.
+- Five questions for a number from a benchmark: who ran it, which versions, is the work like the reader's, how it was counted, and what was not measured.
 - The skill reads its own search log again with the words it learned since, before it recommends: in a test two fitting tools had been found and never looked at.
 - `survey-search.py --saved` filters the log without a search, `--except` leaves out what a document names, and a list that is cut off says so.
 - `survey-search.py` names queries of more than three words before it runs them.
 - The brief begins with the request in the agent's own words, and with what it leaves out.
+- `survey-check.py recall --log` works before there is a document, and finds a project that has a new name.
+- Plugin directories, GitLab and Codeberg are routes of the search.
 
 ### Changed
 
 - The held-back items cover each kind of person the result is for, and not only the one who searches.
 - The document says how many results were found, read, opened and kept.
 - `--match` can be given several times, and a row has to match each.
+- A small question also gets a look at a list or the entries of a benchmark, and a search against the favourite: in a test that search changed the advice.
+- A tool made for the reader that lacks a small must-have can beat a general one that has them all, if the document says who adds it.
 
 ## tech-survey-assistant v0.2.0 - 2027-01-01
 

@@ -61,7 +61,10 @@ Then write ten to twenty terms, from these sources:
 
 - **The function**, as a verb and an object: "remembers decisions", "lands branches".
   Two or three words: each further word has to match too.
-  In two runs none of 68 queries of up to three words came back empty, and 40 of 174 longer ones did.
+  In two runs on tools for developers none of 68 queries of up to three words came back empty, and 40 of 174 longer ones did.
+  In a third, on a lending library, 8 of 85 short ones did, six of them not in English.
+- **Words that also mean software** drown the rest: "tool library" had 44,276 results, and its lists were about programming.
+  Take the word that only this trade uses, such as "lending", and its word in other languages.
 - **The thing it touches**: a file name, a protocol, an API, a command.
 - **The pain**: what people write in an issue when they lack it.
 - **Another trade** that solved it earlier: a control room, a newsroom, a theatre, a hospital ward.
@@ -90,6 +93,8 @@ An empty answer says that this route cannot see it, not that it does not exist.
 | GitHub repository search | Names, descriptions, topics | Tools that describe themselves in other words |
 | GitHub code search | A config file or an import that every such tool must contain | Young repositories it has not indexed |
 | Package registries | Tools published as a library or a command | Applications |
+| Plugin directories of WordPress, Drupal and the like | Tools for shops, clubs and offices, which often live inside a website | Everything that runs alone |
+| GitLab, Codeberg | Projects that left GitHub or never were there | Most projects |
 | skills.sh, for agent skills | Skills in repositories with another name | Everything else |
 | Forums and "show" posts | Newcomers, and what people say after they used it | Quiet projects |
 | Curated lists | A first map, and names that no query of yours contains | What is new or odd, and whatever came after the last edit |
@@ -141,7 +146,12 @@ python3 scripts/survey-search.py --log DIR --read-list owner/awesome-list --matc
 Give it public projects only: the index sees the names.
 `--read-list` shows what a list links and your searches have not brought.
 
+- **Ask about the lesser-known candidate too.**
+  A famous tool is in every general list, and the list of its own field drowns among them.
+  In a test 36 lists named the famous one, and the only one on the subject was made by a machine; a smaller rival led to a good list at once.
+- Give the short name that the field has for itself, in two words at most, and not a description of what you need.
 - **Take the short list on your subject**, and not the famous one with thousands of entries.
+- The entries of a benchmark or a catalogue are a list as well: enough for a small question, and a second source for a large one.
 - Skip lists made by a machine: one owner with ten of them, all alike, sorted by stars.
 - A list is somebody's choice and often an advertisement.
   Being on it proves nothing, and neither does being absent.
@@ -267,7 +277,8 @@ The test is for the kinds with candidates: Choose, Prior art and Explore.
    Use examples of the user only if you did not use them as seeds.
    If you know no small ones, take two or three from a curated list or a forum thread, close it, and leave that source out of the search.
 2. Search without their names.
-3. Compare before you repair anything, because afterwards the script finds what you added by hand: `survey-check.py recall survey.md --log DIR --expect <item> <item>`.
+3. Compare before you repair anything, because afterwards the script finds what you added by hand: `survey-check.py recall --log DIR --expect <item> <item>`.
+   Name a document as well when there is one, and it says which items have a row.
    An item that the search brought counts as found, also when you set it aside afterwards, but only if no query held its name.
    Finds from other routes are not in the log of the script; add those by hand.
    The script cannot see that, so take off the ones you know: some names are also the words of the function, such as `process-compose`.

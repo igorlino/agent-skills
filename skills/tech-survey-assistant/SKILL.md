@@ -87,7 +87,7 @@ The workflow below is written for the others; its search and its stop rule hold 
 
 | The request | Do |
 | --- | --- |
-| A cheap choice that is easy to undo | Answer in the chat, from two to five candidates that you checked today. Only steps 1, 2 and 7 of the workflow; no table if one answer is clear |
+| A cheap choice that is easy to undo | Answer in the chat, from two to five candidates that you checked today. Steps 1, 2, 7 and 8 of the workflow, for these few: of step 7 only issues, releases and what the choice hangs on. Before you settle on them, look for names you did not think of in one [list or the entries of one benchmark](references/search.md#lists-catalogues-and-benchmarks). No document, and a table only for numbers or a close race |
 | One area, a choice that lasts | The whole workflow; the answer and one table in the chat, and a document if they want to keep it |
 | More than one agent, or more than about ten repositories to read | First propose it in a few lines: questions, sample, what would count as yes and as no, number of agents. Start after a yes, or at once if the user has already set the size |
 | Several areas, or a new project | One brief, one document for each area, then a synthesis; see [delegate.md](references/delegate.md) |

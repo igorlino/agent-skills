@@ -249,6 +249,9 @@ is "a batch that is too big is cut" "${rc}" 0
 has "what is on disk is not fetched again" "${out}" "6 in the log, 1 on disk, 5 to fetch"
 has "one without a README is counted" "${out}" "5 fetched, 3 of them without a README"
 has "a half-written line costs nothing else" "$(texts --readmes)" "6 on disk, 0 to fetch"
+mkdir "${work}/slow"
+cp "${work}/texts/hits.tsv" "${work}/slow/"
+has "a long run shows how far it is" "$(SURVEY_PROGRESS=0 python3 "${search}" --log "${work}/slow" --readmes 2>&1)" "6 of 6"
 : > "${GH_LOG}"
 out="$(texts --saved --readme 'exact quote' 'no api key')"; rc=$?
 is "filtering the READMEs" "${rc}" 0

@@ -4,10 +4,12 @@
   survey-check.py rows    FILE...                      rows without a link, empty cells, one item judged twice
   survey-check.py shallow FILE...                      rows whose ground is a README, a document, a list or a name
   survey-check.py recall  FILE... --expect ITEM ...    which known items have a row in a matrix; with --log DIR,
-                                                       also which ones survey-search.py brought before that
+                                                       also which ones survey-search.py brought before that,
+                                                       and then FILE may be left out
   survey-check.py facts   FILE...                      archived, license, stars and dates of every GitHub repository in a matrix
 
-`rows`, `shallow` and `recall` read the files and nothing else.
+`rows` and `shallow` read the files and nothing else, and so does `recall` without --log.
+With --log it asks GitHub whether an item that the log lacks has a new name.
 `facts` asks GitHub through `gh api graphql`; it only reads, and sends nothing but the repository names.
 A matrix is a Markdown table with a column whose heading contains "confidence".
 For a table of another kind, name one of its columns: --column "Landed in"; it may name one source in several rows.
@@ -131,7 +133,28 @@ def cmd_shallow(args):
     return 1 if shallow or not count else 0
 
 
+def renamed(items):
+    """The names that GitHub has now for the repositories among the items."""
+    names = [item for item in items if re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9._-]+", item)]
+    if not names:
+        return {}
+    try:
+        answers = ask(names)
+    except (RuntimeError, OSError, subprocess.TimeoutExpired) as error:
+        print("survey-check: not checked for new names: %s" % error, file=sys.stderr)
+        return {}
+    return {name: repo["nameWithOwner"] for name, repo in zip(names, answers)
+            if repo and repo["nameWithOwner"].lower() != name.lower()}
+
+
+def named(item):
+    return re.compile(r"(?<![A-Za-z0-9-])" + re.escape(item) + r"(?![A-Za-z0-9-])", re.I)
+
+
 def cmd_recall(args):
+    if not args.files and not args.log:
+        print("survey-check: recall needs a document, or --log DIR", file=sys.stderr)
+        return 2
     text = table = ""
     for path in args.files:
         with open(path, encoding="utf-8") as handle:
@@ -142,21 +165,30 @@ def cmd_recall(args):
     if args.log:
         with open(os.path.join(args.log, "hits.tsv"), encoding="utf-8") as handle:
             brought = "\n".join("\t".join(line.split("\t")[:1]) for line in handle)
-    missed, searched = [], 0
+    missed, searched, now = [], 0, {}
+    if args.log:
+        now = renamed([item for item in args.expect if not named(item).search(brought)])
     for item in args.expect:
-        pattern = re.compile(r"(?<![A-Za-z0-9-])" + re.escape(item) + r"(?![A-Za-z0-9-])", re.I)
-        hit = pattern.search(table)
-        note = "" if hit or not pattern.search(text) else "\tnamed outside the matrix only"
+        patterns = [named(name) for name in (item, now.get(item)) if name]
+        hit = any(p.search(table) for p in patterns)
+        note = "" if hit or not any(p.search(text) for p in patterns) else "\tnamed outside the matrix only"
+        if item in now:
+            note += "\tnow " + now[item]
         if args.log:
-            came = bool(pattern.search(brought))
+            came = any(p.search(brought) for p in patterns)
             searched += came
             note += "\tin the search log" if came else "\tnot in the search log"
-        print("%s\t%s%s" % ("found " if hit else "MISSED" if not args.log or not came else "no row", item, note))
+        if not args.files:
+            word = "found " if came else "MISSED"
+        else:
+            word = "found " if hit else "MISSED" if not args.log or not came else "no row"
+        print("%s\t%s%s" % (word, item, note))
         if not hit:
             missed.append(item)
-    if not table:
-        print("no table with a %s column" % args.column)
-    print("%d of %d found" % (len(args.expect) - len(missed), len(args.expect)))
+    if args.files:
+        if not table:
+            print("no table with a %s column" % args.column)
+        print("%d of %d found" % (len(args.expect) - len(missed), len(args.expect)))
     if args.log:
         print("%d of %d brought by the search" % (searched, len(args.expect)))
         return 1 if searched < len(args.expect) else 0
@@ -223,7 +255,7 @@ def main():
     sub = parser.add_subparsers(dest="command")
     for name, call in (("rows", cmd_rows), ("shallow", cmd_shallow), ("recall", cmd_recall), ("facts", cmd_facts)):
         one = sub.add_parser(name)
-        one.add_argument("files", nargs="+")
+        one.add_argument("files", nargs="*" if name == "recall" else "+")
         one.add_argument("--column", default="confidence", type=str.lower, metavar="WORD",
                          help="a word in the heading that marks the table (default: %(default)s)")
         one.set_defaults(call=call)

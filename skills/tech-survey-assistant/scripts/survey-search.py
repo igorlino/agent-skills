@@ -66,6 +66,8 @@ LINKS = 60
 LIST_LINKS = 1000
 BATCH = 100
 README_BATCH = 40
+# Seconds between two lines of progress: a silent run of minutes looks like one that hangs.
+PROGRESS = float(os.environ.get("SURVEY_PROGRESS", 15))
 WORKERS = 3
 README_LONGEST = 100000
 README_NAMES = ["README.md", "readme.md", "Readme.md", "README.rst", "README"]
@@ -305,6 +307,7 @@ def cmd_readmes(args):
     parts = [names[i:i + README_BATCH] for i in range(0, len(names), README_BATCH)]
     print("%d in the log, %d on disk, %d to fetch" % (len(rows), len(rows) - len(names), len(names)), flush=True)
     done = empty = refused = 0
+    told = time.monotonic()
     path = os.path.join(args.log, "readmes.jsonl")
     with open(path, "a", encoding="utf-8") as handle, ThreadPoolExecutor(WORKERS) as pool:
         if handle.tell():
@@ -319,6 +322,9 @@ def cmd_readmes(args):
                 empty += not record["text"]
                 handle.write(json.dumps(record) + "\n")
             handle.flush()
+            if time.monotonic() - told > PROGRESS:
+                told = time.monotonic()
+                print("%d of %d" % (done + refused, len(names)), file=sys.stderr, flush=True)
     print("%d fetched, %d of them without a README; they are in %s" % (done, empty, path))
     return finish(refused)
 
