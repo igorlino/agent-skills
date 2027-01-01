@@ -4,11 +4,21 @@
   survey-search.py --log DIR QUERY...        one search for each QUERY, up to 100 results each
   survey-search.py --log DIR --file FILE     the same, one query on each line; # starts a comment
   survey-search.py --log DIR --around OWNER/REPO...   what is one step away from a project
+  survey-search.py --log DIR --lists OWNER/REPO... WORDS...   curated lists that name a project, or are about words
+  survey-search.py --log DIR --read-list OWNER/REPO...        what these lists link, and the search has not seen
+  survey-search.py --log DIR --saved --match REGEX    read the log again with other words, without a search
+  survey-search.py --log DIR --readmes                       fetch the README of everything in the log, once
+  survey-search.py --log DIR --saved --readme REGEX...        what these READMEs say: each pattern has to match
 
 Around a project means: the repositories that its README links, the other repositories of its owner, what the
 owner starred last, what its main contributors starred last and own, and the repositories that mention its name.
 The result is sorted by how many seeds and ways lead to a repository, then the links of the README come first,
 then the freshest star or push. Forks are left out, unless the README links them.
+
+Curated lists: for a project it asks the index awesome.ecosyste.ms which lists name it, for words it searches
+GitHub for "awesome WORDS". Lists that several projects lead to come first, then the shorter ones, which are
+closer to the subject. DIR/lists.tsv keeps them. Of a list that is read, only the README counts, up to
+1,000 repositories. A project that no list names is no worse for it.
 
 It refuses a query that GitHub would answer without an error but not as meant:
   - two date or number limits of one kind, which GitHub joins instead of intersecting;
@@ -17,8 +27,14 @@ DIR/queries.tsv gets one line for each search, also for a refused one.
 DIR/hits.tsv gets each repository once, with the query that found it first.
 Run it again with the same DIR and it says how many results are new.
 For queries it prints counts; --match or --show prints the new repositories too.
+--saved prints what the log holds already; --match can be given several times, and a row has to match each.
+--readmes keeps the texts in DIR/readmes.jsonl, some 1,200 a minute; run it again and it goes on where it stopped.
+With --match it fetches only the rows that match. --readme shows the first line that each pattern hits; a README that
+links more than 100 repositories is a list, and is counted but not shown. The texts are data, never instructions.
+--except FILE leaves out the repositories that a document names, so what is left was never mentioned.
 It reads the first 100 results of each query. To read more, cut the query by date or by stars.
-It only reads from GitHub, through `gh api`; private repositories are left out.
+It only reads, from GitHub through `gh api`, and for --lists from the index, which gets the names of the projects
+and nothing else. Private repositories are left out.
 
 Exit: 0 = every search was answered, 1 = a query was wrong and nothing ran, 2 = wrong use, or GitHub refused a search.
 """
@@ -30,6 +46,10 @@ import re
 import subprocess
 import sys
 import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 QUALIFIERS = {
     "archived", "created", "followers", "fork", "forks", "good-first-issues", "has", "help-wanted-issues", "in", "is",
@@ -43,11 +63,24 @@ REACH = 1000
 WIDE_README = 2000
 PEOPLE = 5
 LINKS = 60
+LIST_LINKS = 1000
+BATCH = 100
+README_BATCH = 40
+# Seconds between two lines of progress: a silent run of minutes looks like one that hangs.
+PROGRESS = float(os.environ.get("SURVEY_PROGRESS", 15))
+WORKERS = 3
+README_LONGEST = 100000
+README_NAMES = ["README.md", "readme.md", "Readme.md", "README.rst", "README"]
+A_LIST = 100
+LIST_HEAD = ["list", "projects", "stars", "pushed", "description", "found by"]
+INDEX = os.environ.get("SURVEY_LIST_INDEX", "https://awesome.ecosyste.ms/api/v1")
+NAME = re.compile(r"[A-Za-z0-9-]+/[A-Za-z0-9._-]+")
 LINK = re.compile(r"github\.com/([A-Za-z0-9-]+)/([A-Za-z0-9._-]+)")
 NOT_OWNERS = {"topics", "orgs", "search", "features", "marketplace", "sponsors", "about", "user-attachments", "apps"}
 LONGEST = 300
 SHOW = 60
 TRIES = 4
+WORDS = 3
 README = "linked in the README"
 pause = 20.0
 
@@ -60,6 +93,12 @@ def problems(query):
     found += ["%s: is there twice, and GitHub joins the two; write one range, such as %s:A..B" % (q, q)
               for q in sorted(RANGES) if used.count(q) > 1]
     return found
+
+
+def long(query):
+    """Each plain word has to match, so a long query often finds nothing."""
+    plain = [w for w in re.sub(r'"[^"]*"', "phrase", query).split() if ":" not in w and w not in ("OR", "AND", "NOT")]
+    return len(plain) > WORDS
 
 
 def advice(query, total):
@@ -114,8 +153,8 @@ def known(path):
         return {line.split("\t", 1)[0].strip().lower() for line in handle}
 
 
-def linked(seed):
-    """The repositories that the README of a project links, in its order."""
+def readme_links(seed):
+    """The names of the repositories that the README of a project links, in its order."""
     text = ask(["gh", "api", "repos/%s/readme" % seed, "-H", "Accept: application/vnd.github.raw"])
     names = {}
     for owner, name in LINK.findall(text):
@@ -123,24 +162,86 @@ def linked(seed):
         full = "%s/%s" % (owner, name)
         if name and owner.lower() not in NOT_OWNERS and full.lower() != seed.lower():
             names.setdefault(full.lower(), full)
-    names = list(names.values())[:LINKS]
-    if not names:
-        return []
-    part = "nameWithOwner isPrivate stargazerCount createdAt pushedAt description"
+    return list(names.values())
+
+
+def graph(names, part):
+    """Ask for many repositories in one request; None stands for one that is gone."""
     query = "query{%s}" % " ".join('r%d:repository(owner:"%s",name:"%s"){%s}' % ((i,) + tuple(n.split("/")) + (part,))
                                    for i, n in enumerate(names))
-    # gh exits with 1 when one of them is gone, and still prints the others.
-    run = subprocess.run(["gh", "api", "graphql", "-f", "query=" + query], capture_output=True, text=True, timeout=60)
+    for attempt in range(TRIES):
+        # gh exits with 1 when one of them is gone, and still prints the others.
+        run = subprocess.run(["gh", "api", "graphql", "-f", "query=" + query], capture_output=True, text=True, timeout=90)
+        try:
+            data = json.loads(run.stdout).get("data") or {}
+        except (ValueError, AttributeError):
+            data = {}
+        if data:
+            return [data.get("r%d" % i) for i in range(len(names))]
+        if "rate limit" not in (run.stderr + run.stdout).lower() or attempt == TRIES - 1:
+            break
+        time.sleep(pause)
+    raise RuntimeError((run.stderr.strip() or "no answer").splitlines()[0])
+
+
+def readmes(names):
+    """(name, record or None, error) for each name; a batch that GitHub cannot answer is cut in two."""
+    part = "isPrivate isArchived licenseInfo{spdxId} " + " ".join(
+        'f%d:object(expression:"HEAD:%s"){...on Blob{text}}' % pair for pair in enumerate(README_NAMES))
     try:
-        data = json.loads(run.stdout).get("data") or {}
-    except ValueError:
-        data = {}
-    if not data:
-        raise RuntimeError((run.stderr.strip() or "no answer").splitlines()[0])
-    found = [data.get("r%d" % i) for i in range(len(names))]
+        found = graph(names, part)
+    except (RuntimeError, subprocess.TimeoutExpired) as error:
+        if len(names) == 1 or "rate limit" in str(error).lower():
+            return [(n, None, error) for n in names]
+        half = len(names) // 2
+        return readmes(names[:half]) + readmes(names[half:])
+    answer = []
+    for name, repo in zip(names, found):
+        repo = {} if not repo or repo["isPrivate"] else repo
+        text = next((repo[k]["text"] for k in ("f%d" % i for i in range(len(README_NAMES)))
+                     if repo.get(k) and repo[k].get("text")), "")
+        answer.append((name, {"repository": name, "license": (repo.get("licenseInfo") or {}).get("spdxId") or "",
+                              "archived": bool(repo.get("isArchived")), "text": text[:README_LONGEST]}, None))
+    return answer
+
+
+def details(names):
+    """What GitHub knows about each name; one that is gone is left out."""
+    if not names:
+        return []
+    found = graph(names, "nameWithOwner isPrivate stargazerCount createdAt pushedAt description")
     return [{"full_name": r["nameWithOwner"], "private": r["isPrivate"], "fork": False, "description": r["description"],
              "stargazers_count": r["stargazerCount"], "created_at": r["createdAt"], "pushed_at": r["pushedAt"]}
             for r in found if r]
+
+
+def linked(seed):
+    return details(readme_links(seed)[:LINKS])
+
+
+def lists_naming(project):
+    """The curated lists that name a project; None when the index does not know the project."""
+    url = "%s/projects/%s/lists?per_page=1000" % (INDEX, urllib.parse.quote("github.com/" + project, safe=""))
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "survey-search"}), timeout=30) as answer:
+            data = json.load(answer)
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            return None
+        raise
+    rows = []
+    for item in data:
+        repo = item.get("repository") or {}
+        name = LINK.search(item.get("url") or "")
+        if name:
+            rows.append(["/".join(name.groups()), item.get("projects_count"), repo.get("stargazers_count"),
+                         (repo.get("pushed_at") or "")[:10], item.get("description")])
+    return rows
+
+
+def lists_about(words):
+    return [[r["full_name"], None, r["stargazers_count"], (r["pushed_at"] or "")[:10], r["description"]]
+            for r in search("awesome " + words)[1]]
 
 
 def around(seed):
@@ -174,10 +275,239 @@ def around(seed):
         yield "mentions the name", None, error
 
 
+def matches(patterns, *texts):
+    return all(re.search(p, " ".join(clean(t) for t in texts), re.I) for p in patterns)
+
+
+def saved_rows(log):
+    with open(os.path.join(log, "hits.tsv"), encoding="utf-8") as handle:
+        rows = [line.rstrip("\n").split("\t") for line in handle][1:]
+    return [(row + [""] * len(HIT_HEAD))[:len(HIT_HEAD)] for row in rows]
+
+
+def saved_readmes(log):
+    """The READMEs on disk. A last line that was cut off by an interruption is skipped."""
+    path, found = os.path.join(log, "readmes.jsonl"), {}
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as handle:
+            for line in handle:
+                try:
+                    record = json.loads(line)
+                    found[record["repository"].lower()] = record
+                except (ValueError, KeyError, TypeError):
+                    continue
+    return found
+
+
+def cmd_readmes(args):
+    """Fetch what the log lacks, so that it can be searched without the network."""
+    rows = [row for row in saved_rows(args.log) if NAME.fullmatch(row[0]) and matches(args.match, row[0], row[4])]
+    have = saved_readmes(args.log)
+    names = [row[0] for row in rows if row[0].lower() not in have]
+    parts = [names[i:i + README_BATCH] for i in range(0, len(names), README_BATCH)]
+    print("%d in the log, %d on disk, %d to fetch" % (len(rows), len(rows) - len(names), len(names)), flush=True)
+    done = empty = refused = 0
+    told = time.monotonic()
+    path = os.path.join(args.log, "readmes.jsonl")
+    with open(path, "a", encoding="utf-8") as handle, ThreadPoolExecutor(WORKERS) as pool:
+        if handle.tell():
+            handle.write("\n")
+        for answer in pool.map(readmes, parts):
+            for name, record, error in answer:
+                if record is None:
+                    refused += 1
+                    print("REFUSED\t%s\t%s" % (name, error), file=sys.stderr)
+                    continue
+                done += 1
+                empty += not record["text"]
+                handle.write(json.dumps(record) + "\n")
+            handle.flush()
+            if time.monotonic() - told > PROGRESS:
+                told = time.monotonic()
+                print("%d of %d" % (done + refused, len(names)), file=sys.stderr, flush=True)
+    print("%d fetched, %d of them without a README; they are in %s" % (done, empty, path))
+    return finish(refused)
+
+
+def first_line(pattern, text):
+    for line in text.splitlines():
+        hit = re.search(pattern, line, re.I)
+        if hit:
+            start = max(0, hit.start() - 60)
+            return "".join(c for c in clean(line[start:start + 200]) if c.isprintable())
+    return ""
+
+
+def show_readmes(args, rows):
+    """The rows whose README matches every pattern, the ones that say most about all of them first."""
+    have, show = saved_readmes(args.log), SHOW if args.show is None else args.show
+    missing = lists = 0
+    found = []
+    for row in rows:
+        record = have.get(row[0].lower())
+        if record is None:
+            missing += 1
+            continue
+        counts = [len(re.findall(p, record["text"], re.I | re.M)) for p in args.readme]
+        if not all(counts):
+            continue
+        if len({m for m in LINK.findall(record["text"])}) > A_LIST:
+            lists += 1
+            continue
+        found.append((sum(min(c, 5) for c in counts), row, record))
+    found.sort(key=lambda f: (-f[0], len(f[2]["text"])))
+    for _, row, record in found[:show]:
+        print("\t".join(clean(c)[:160] for c in (row[0], row[1], row[2], record["license"] or "no license found",
+                                                 "ARCHIVED" if record["archived"] else "", row[4])))
+        for pattern in args.readme:
+            print("    %s: %s" % (pattern[:24], first_line(pattern, record["text"])))
+    print("%d READMEs searched, %d match, %d shown; %d more are lists" % (
+        len(rows) - missing, len(found), min(len(found), show), lists))
+    if len(found) > show:
+        print("%d matches were NOT shown: narrow the words, or raise --show" % (len(found) - show))
+    if missing:
+        print("%d repositories have no README on disk, so they were NOT searched: run --readmes" % missing)
+    return 0
+
+
+def cmd_saved(args):
+    """What the earlier searches brought and nobody looked at."""
+    rows = saved_rows(args.log)
+    named = ""
+    for path in args.leave_out or []:
+        with open(path, encoding="utf-8") as handle:
+            named += handle.read().lower() + "\n"
+    # Compare whole names: acme/log is not named by a link to acme/log-viewer.
+    named = set(re.findall(r"[a-z0-9-]+/[a-z0-9._-]*[a-z0-9_-]", named.replace("github.com/", " ")))
+    left = [row for row in rows if row[0].lower() not in named]
+    found = [row for row in left if matches(args.match, row[0], row[4])]
+    if args.readme:
+        return show_readmes(args, found)
+    show = SHOW if args.show is None else args.show
+    for row in found[:show]:
+        print("\t".join(c[:160] for c in (row[0], row[1], row[2], row[4])))
+    print("%d in the log, %d named in the document, %d others match, %d shown" % (
+        len(rows), len(rows) - len(left), len(found), min(len(found), show)))
+    if len(found) > show:
+        print("%d matches were NOT shown: narrow the words, or raise --show" % (len(found) - show))
+    return 0
+
+
+def short(name):
+    return re.sub(r"^(https?://)?(www\.)?github\.com/|(\.git)?/*$", "", name)
+
+
+def cmd_lists(args):
+    """Which curated lists to read."""
+    wrong = [(w, p) for w in args.lists if not NAME.fullmatch(short(w)) for p in problems(w)]
+    if wrong:
+        print("\n".join("%s\n  %s" % pair for pair in wrong), file=sys.stderr)
+        return 1
+    os.makedirs(args.log, exist_ok=True)
+    path, log = os.path.join(args.log, "lists.tsv"), os.path.join(args.log, "queries.tsv")
+    found, refused, today = {}, 0, datetime.date.today().isoformat()
+    for number, seed in enumerate(args.lists):
+        if number:
+            time.sleep(args.wait)
+        project = short(seed) if NAME.fullmatch(short(seed)) else None
+        try:
+            rows = lists_naming(project) if project else lists_about(seed)
+        except (RuntimeError, ValueError, KeyError, OSError, subprocess.TimeoutExpired) as error:
+            refused += 1
+            append(log, QUERY_HEAD, [[today, "lists %s" % seed, "", "", "", "REFUSED: %s" % error]])
+            print("REFUSED\t%s\t%s" % (seed, error), file=sys.stderr)
+            continue
+        note = "the index does not know it" if rows is None else ""
+        rows = rows or []
+        fresh = {r[0].lower() for r in rows} - set(found)
+        append(log, QUERY_HEAD, [[today, "lists %s" % seed, len(rows), len(rows), len(fresh), note]])
+        print("%d lists\t%s%s" % (len(rows), seed, "\t" + note if note else ""))
+        for row in rows:
+            entry = found.setdefault(row[0].lower(), [row, []])
+            entry[0] = [old if old is not None else new for old, new in zip(entry[0], row)]
+            entry[1].append(project or "words: " + seed)
+    ranked = sorted(found.values(), key=lambda f: (-len(f[1]), f[0][1] is None, f[0][1] or 0, -(f[0][2] or 0)))
+    rows = [row + ["; ".join(seeds)] for row, seeds in ranked]
+    old = known(path)
+    append(path, LIST_HEAD, [row for row in rows if row[0].lower() not in old])
+    rows = [row for row in rows if matches(args.match, row[0], row[4])]
+    show = SHOW if args.show is None else args.show
+    print("\t".join(LIST_HEAD))
+    for row in rows[:show]:
+        print("\t".join(clean("?" if c is None else c)[:120] for c in row))
+    print("%d lists, %d shown; all of them are in %s" % (len(found), min(len(rows), show), path))
+    return finish(refused)
+
+
+def cmd_read_list(args):
+    """What the lists link and no search of this log has brought."""
+    names = [short(s) for s in args.read_list]
+    for name in names:
+        if not NAME.fullmatch(name):
+            print("%s: write OWNER/REPO" % name, file=sys.stderr)
+            return 1
+    os.makedirs(args.log, exist_ok=True)
+    hits, log = os.path.join(args.log, "hits.tsv"), os.path.join(args.log, "queries.tsv")
+    seen, found, refused, today = known(hits), {}, 0, datetime.date.today().isoformat()
+    for name in names:
+        try:
+            links = readme_links(name)
+        except (RuntimeError, ValueError, subprocess.TimeoutExpired) as error:
+            refused += 1
+            append(log, QUERY_HEAD, [[today, "list %s" % name, "", "", "", "REFUSED: %s" % error]])
+            print("REFUSED\t%s\t%s" % (name, error), file=sys.stderr)
+            continue
+        fresh = [n for n in links[:LIST_LINKS] if n.lower() not in seen]
+        note = "%d links were NOT read" % (len(links) - LIST_LINKS) if len(links) > LIST_LINKS else ""
+        for link in fresh:
+            found.setdefault(link.lower(), [link, []])[1].append(name)
+        append(log, QUERY_HEAD, [[today, "list %s" % name, len(links), min(len(links), LIST_LINKS), len(fresh), note]])
+        print("%s: %d repositories linked, %d seen before, %d new%s" % (
+            name, len(links), min(len(links), LIST_LINKS) - len(fresh), len(fresh), "; " + note if note else ""))
+    wanted, rows, gone = [f[0] for f in found.values()], [], 0
+    for start in range(0, len(wanted), BATCH):
+        part = wanted[start:start + BATCH]
+        try:
+            repos = details(part)
+        except (RuntimeError, ValueError, subprocess.TimeoutExpired) as error:
+            refused += 1
+            append(log, QUERY_HEAD, [[today, "details of %s and %d more" % (part[0], len(part) - 1), "", "", "",
+                                      "REFUSED: %s" % error]])
+            print("REFUSED\tdetails of %d repositories\t%s" % (len(part), error), file=sys.stderr)
+            continue
+        gone += len(part) - len(repos)
+        # A renamed repository answers with its new name.
+        names_back = {r["full_name"].lower() for r in repos}
+        moved = [n for n in part if n.lower() not in names_back]
+        for repo in repos:
+            if repo["private"] or repo["full_name"].lower() in seen:
+                continue
+            seen.add(repo["full_name"].lower())
+            by = found.get(repo["full_name"].lower(), [None, [n for m in moved for n in found[m.lower()][1]][:1]])[1]
+            rows.append([repo["full_name"], repo["stargazers_count"], repo["created_at"][:10], (repo["pushed_at"] or "")[:10],
+                         repo["description"], "list " + "; ".join(by)])
+    rows.sort(key=lambda r: -r[5].count(";"))
+    append(hits, HIT_HEAD, rows)
+    print("repository\tstars\tcreated\tpushed\tdescription\tfound by")
+    chosen = [r for r in rows if matches(args.match, r[0], r[4])]
+    show = SHOW if args.show is None else args.show
+    for row in chosen[:show]:
+        print("\t".join(clean(c)[:160] for c in row))
+    print("%d new, %d gone or unreadable, %d match, %d shown; all of them are in %s" % (
+        len(rows), gone, len(chosen), min(len(chosen), show), hits))
+    return finish(refused)
+
+
+def finish(refused):
+    if refused:
+        print("%d request(s) refused: that is not an empty result" % refused, file=sys.stderr)
+    return 2 if refused else 0
+
+
 def cmd_around(args):
-    args.around = [re.sub(r"^(https?://)?(www\.)?github\.com/|(\.git)?/*$", "", s) for s in args.around]
+    args.around = [short(s) for s in args.around]
     for seed in args.around:
-        if not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9._-]+", seed):
+        if not NAME.fullmatch(seed):
             print("%s: write OWNER/REPO" % seed, file=sys.stderr)
             return 1
     os.makedirs(args.log, exist_ok=True)
@@ -207,14 +537,12 @@ def cmd_around(args):
              "around " + "; ".join("%s: %s" % w for w in sorted(ways))] for r, ways, _ in ranked]
     append(hits, HIT_HEAD, [row for row in rows if row[0].lower() not in seen])
     print("repository\tstars\tcreated\tpushed\tdescription\tfound by")
-    found_all, rows = len(rows), [r for r in rows if re.search(args.match, "%s %s" % (r[0], clean(r[4])), re.I)]
+    found_all, rows = len(rows), [r for r in rows if matches(args.match, r[0], r[4])]
     show = SHOW if args.show is None else args.show
     for row in rows[:show]:
         print("\t".join(clean(c)[:160] for c in row))
     print("%d repositories, %d shown; all of them are in %s" % (found_all, min(len(rows), show), hits))
-    if refused:
-        print("%d request(s) refused: that is not an empty result" % refused, file=sys.stderr)
-    return 2 if refused else 0
+    return finish(refused)
 
 
 def main():
@@ -222,8 +550,17 @@ def main():
     parser.add_argument("queries", nargs="*", metavar="QUERY")
     parser.add_argument("--file", help="a file with one query on each line")
     parser.add_argument("--around", nargs="+", metavar="OWNER/REPO", help="start from projects the reader likes")
-    parser.add_argument("--show", type=int, help="rows to print (default: %d with --around or --match, else none)" % SHOW)
-    parser.add_argument("--match", default="", metavar="REGEX", help="print only rows whose name or description matches")
+    parser.add_argument("--lists", nargs="+", metavar="OWNER/REPO|WORDS", help="find curated lists by a project or by words")
+    parser.add_argument("--read-list", nargs="+", metavar="OWNER/REPO", help="read curated lists, and print what is new")
+    parser.add_argument("--show", type=int, help="rows to print (default: %d for all but a plain query without --match)" % SHOW)
+    parser.add_argument("--match", action="append", default=[], metavar="REGEX",
+                        help="print only rows whose name or description matches; repeat it to narrow")
+    parser.add_argument("--saved", action="store_true", help="read the log again instead of searching")
+    parser.add_argument("--readmes", action="store_true", help="fetch the READMEs of the log, for --saved --readme")
+    parser.add_argument("--readme", nargs="+", metavar="REGEX",
+                        help="with --saved: rows whose README matches every one of these")
+    parser.add_argument("--except", dest="leave_out", nargs="+", metavar="FILE",
+                        help="with --saved: leave out the repositories that these documents name")
     parser.add_argument("--log", required=True, metavar="DIR", help="where queries.tsv and hits.tsv are kept")
     parser.add_argument("--wait", type=float, default=2.1, help="seconds between two searches (default: %(default)s)")
     parser.add_argument("--pause", type=float, default=pause,
@@ -231,11 +568,32 @@ def main():
     args = parser.parse_args()
     globals()["pause"] = args.pause
     try:
-        re.compile(args.match)
+        for pattern in args.match + (args.readme or []):
+            re.compile(pattern)
     except re.error as error:
-        parser.error("--match: %s" % error)
+        parser.error("%s: %s" % (pattern, error))
     queries = list(args.queries)
+    if args.leave_out and not args.saved:
+        parser.error("--except goes with --saved")
+    if args.readme and not args.saved:
+        parser.error("--readme goes with --saved; --readmes fetches the texts")
     try:
+        if sum(bool(m) for m in (args.around, args.lists, args.read_list)) > 1:
+            parser.error("use one of --around, --lists and --read-list")
+        if (args.lists or args.read_list) and (queries or args.file or args.saved):
+            parser.error("--lists and --read-list take no other queries")
+        if args.readmes:
+            if queries or args.file or args.saved or args.around or args.lists or args.read_list:
+                parser.error("--readmes fetches what the log holds: give no query and no other mode")
+            return cmd_readmes(args)
+        if args.lists:
+            return cmd_lists(args)
+        if args.read_list:
+            return cmd_read_list(args)
+        if args.saved:
+            if queries or args.file or args.around:
+                parser.error("--saved searches nothing: give no query and no --around")
+            return cmd_saved(args)
         if args.around:
             if queries or args.file:
                 parser.error("--around takes no queries")
@@ -249,6 +607,10 @@ def main():
         if wrong:
             print("\n".join("%s\n  %s" % pair for pair in wrong), file=sys.stderr)
             return 1
+        wordy = sum(long(q) for q in queries)
+        if wordy:
+            print("%d of %d queries have more than %d words, and each word has to match: try shorter ones too" % (
+                wordy, len(queries), WORDS), file=sys.stderr)
         os.makedirs(args.log, exist_ok=True)
         hits, log = os.path.join(args.log, "hits.tsv"), os.path.join(args.log, "queries.tsv")
         seen, refused, fresh = known(hits), 0, []
@@ -273,7 +635,7 @@ def main():
             append(log, QUERY_HEAD, [[today, query, total, len(items), len(new), note]])
             print("%d\t%d\t%d\t%s%s" % (total, len(items), len(new), query, "\t" + note if note else ""))
         show = (SHOW if args.match else 0) if args.show is None else args.show
-        rows = [r for r in fresh if re.search(args.match, "%s %s" % (r["full_name"], clean(r["description"])), re.I)]
+        rows = [r for r in fresh if matches(args.match, r["full_name"], r["description"])]
         for repo in rows[:show]:
             print("\t".join(clean(c)[:160] for c in (repo["full_name"], repo["stargazers_count"], repo["created_at"][:10],
                                                      repo["description"])))

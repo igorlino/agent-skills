@@ -124,7 +124,17 @@ out="$(python3 "${check}" recall "${work}/good.md" --expect other/tool 2>&1)"; r
 is "an item that is only reported as missed is a miss" "${rc}" 1
 has "and the output says where it is" "${out}" $'MISSED\tother/tool\tnamed outside the matrix only'
 
-mkdir "${work}/log"
+mkdir "${work}/log" "${work}/renamed"
+cat > "${work}/renamed/gh" <<'SH'
+#!/usr/bin/env bash
+[[ -n "${GH_DOWN:-}" ]] && { echo "gh: not signed in" >&2; exit 4; }
+[[ "$*" == *'name:"old"'* ]] && { echo '{"data":{"r0":{"nameWithOwner":"acme/aside"}}}'; exit 0; }
+echo '{"data":{"r0":null,"r1":null}}'
+exit 1
+SH
+chmod +x "${work}/renamed/gh"
+saved_path="${PATH}"
+PATH="${work}/renamed:${PATH}"
 printf 'repository\tstars\tcreated\tpushed\tdescription\tquery\nacme/alpha\t1\t\t\tlike other/thing\tq\nacme/aside\t1\t\t\td\tq\n' > "${work}/log/hits.tsv"
 out="$(python3 "${check}" recall "${work}/good.md" --log "${work}/log" --expect acme/alpha acme/aside 2>&1)"; rc=$?
 is "with the log, a find that was set aside is no miss" "${rc}" 0
@@ -135,6 +145,19 @@ has "a name in a description is no hit" "${out}" $'MISSED\tother/thing'
 has "the count of the search" "${out}" "0 of 2 brought by the search"
 python3 "${check}" recall "${work}/good.md" --log "${work}/nolog" --expect a/b >/dev/null 2>&1; rc=$?
 is "a log that is not there" "${rc}" 2
+out="$(python3 "${check}" recall --log "${work}/log" --expect acme/alpha acme/aside 2>&1)"; rc=$?
+is "the log alone is enough, before there is a document" "${rc}" 0
+has "and what it holds is found" "${out}" $'found \tacme/aside\tin the search log'
+hasnt "and nothing is said about a matrix" "${out}" "confidence"
+out="$(python3 "${check}" recall --log "${work}/log" --expect firm/old 2>&1)"; rc=$?
+is "a repository with a new name is found" "${rc}" 0
+has "and the new name is shown" "${out}" $'firm/old\tnow acme/aside\tin the search log'
+out="$(GH_DOWN=1 python3 "${check}" recall --log "${work}/log" --expect firm/old 2>&1)"; rc=$?
+is "without GitHub it is a miss" "${rc}" 1
+has "and the output says what was not checked" "${out}" "not checked for new names"
+python3 "${check}" recall --expect firm/old >/dev/null 2>&1; rc=$?
+is "neither a document nor a log" "${rc}" 2
+PATH="${saved_path}"
 
 echo "facts"
 mkdir "${work}/bin"

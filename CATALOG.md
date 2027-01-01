@@ -423,7 +423,10 @@ Also when somebody wants to learn from other projects, or to check a design or r
 - Why good tools stay hidden: most surveys check names that were known before.
   How to start from the people and neighbours of a liked tool, then by function, with a pass of its own for young and small projects.
 - Where GitHub search gives a wrong answer without an error, and when to search the READMEs.
+- The READMEs of everything in the log, filtered by the must-haves, because one line of description hides what a tool does.
+- Curated lists, catalogues and benchmarks: how to find those of a field, and what to ask before you believe one.
 - The held-back test: a few known items are kept out of the search, and show what it cannot see.
+- A second reading of the search log with the words learned since, because a good find is easily lost among thousands.
 - Maturity is a column with its risk named, and not a filter; what is new about a candidate has a column too.
 - Four levels of reading, and what each one allows you to say.
 - "Build it yourself" is a candidate that needs the same proof as the others, and "nobody has built this" has a bar of its own.
@@ -433,10 +436,10 @@ Also when somebody wants to learn from other projects, or to check a design or r
 
 It ships two scripts (Python 3).
 `survey-check.py` finds matrix rows without a link, rows judged from a README and items judged twice, tests a survey against known items, and reads license, dates and archived repositories from GitHub.
-`survey-search.py` starts from a project the reader likes and lists its neighbours, the links of its README first, runs searches on GitHub and logs them outside your repository, and refuses queries that GitHub misreads.
+`survey-search.py` starts from a project the reader likes and lists its neighbours, the links of its README first, finds the curated lists that name a project and shows what is new in them, runs searches on GitHub and logs them outside your repository, refuses queries that GitHub misreads, and filters its log again, by descriptions or by READMEs, without a search.
 
 **The gap it fills.**
-On 2027-01-01, 216 public skills were saved and 61 read to the end, beside 91 tools and 122 documents in which open source projects survey others.
+On 2027-01-01, 216 public skills were saved and 64 read to the end, beside 91 tools and 122 documents in which open source projects survey others.
 Many skills score candidates that are already named, and a few find repositories very well.
 None of those read starts from the reader's taste, repairs a survey that disappointed, or joins several surveys.
 If you only want code to reuse from GitHub, take `rotless-github-research`; for repositories like a given one, `repo-compass`.
@@ -456,6 +459,11 @@ The gain is real in places, and small:
 - Scenario 4, a small question, with 0.1.1 and only with the skill: a short, right answer.
 - Scenarios 5 and 6, rules checked against repositories and an answer that was in the table, with 0.1.0: nearly the same with and without.
 - The survey behind this skill, repeated with 0.1.1: level, and the best find came from the run without it.
+- A survey on how people and agents work together, with 0.2.0: nine tools that eight earlier surveys did not have, and at least two fitting ones that it had found and never looked at.
+- A survey on a store for findings, with a draft of 0.3.0: the new reading of the log brought the find that changed the recommendation.
+  The held-back test found 1 of 10 before any repair.
 
-Each run led to corrections, and no scenario was repeated with the final text of 0.2.0.
-Scenarios 7 and 8 have not been run.
+Each run led to corrections, and no scenario was repeated with the final text of 0.3.0.
+The search of curated lists was tried on the finished survey about a store for findings: 14 lists brought 1,411 repositories that its searches had not, two of them worth a row, and no change of the recommendation.
+Filtering the READMEs of its log brought three more, and one of them would have changed it.
+Scenarios 7, 8 and 9 have not been run.

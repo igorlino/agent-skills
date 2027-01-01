@@ -2,6 +2,7 @@
 
 - [Depth](#depth)
 - [What to read in a finalist](#what-to-read-in-a-finalist)
+- [A benchmark](#a-benchmark)
 - [Confidence](#confidence)
 - [New against proven](#new-against-proven)
 - [Reuse or build](#reuse-or-build)
@@ -39,6 +40,29 @@ In [one small study](https://github.com/Nathanjr123/repo-testify) 10 of 75 READM
 
 Look for the dead ones too.
 A project that did the same and stopped tells you more than a living one: read its last issues, and write when and why.
+
+## A benchmark
+
+A number from a benchmark goes into the document with five answers:
+
+- **Who ran it?**
+  If a maker of one of the tools did, it is a claim of the vendor, also when the code is open.
+  ClickBench is run by the company behind ClickHouse, and ClickHouse is in it.
+  The [db-benchmark](https://github.com/duckdblabs/db-benchmark) is run by the makers of DuckDB, and DuckDB is in it.
+  Look for a second one with another owner, and read how each tool was started: one that keeps running between queries has a warm cache, and one that starts anew does not.
+- **Which versions, and when?**
+  A site can be up long after the work stopped: the repository of TechEmpower's benchmark was archived when this was written, and its page still answered.
+- **Is that work like the reader's?**
+  Size of the data, one user or many, cold or warm, the hardware.
+  The fastest at a billion rows says little about ten thousand.
+- **How was it counted?**
+  Each tool in memory or from disk, with or without the start of the program, and a sum or a geometric mean: a sum follows the few longest queries, and the two can name different winners.
+- **What was not measured?**
+  Upkeep, lost data and the way out are seldom in the table.
+
+If two benchmarks disagree, show both and look for the setting that explains it.
+A small difference decides nothing.
+If the choice hangs on speed, measure the top two on the reader's own data.
 
 ## Confidence
 
@@ -79,6 +103,8 @@ Fill this for the three closest candidates and for the own build:
 
 - Order the answers: use it, configure it, extend it, fork it, take a part, build.
   Go one step down only when the step above fails a must-have.
+  A tool made for this reader that lacks a small must-have can beat a general one that has them all.
+  Then say who adds it, what it takes, and which candidate wins if nobody does.
 - "We need only a little of it" is a reason to take a part, not to write one.
 - If the answer is "build", name the smallest thing that is missing, and reuse the rest.
 - Code that exists already, such as a draft of the user's or of yours, is one candidate among the others.

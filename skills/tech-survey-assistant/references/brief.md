@@ -8,6 +8,8 @@
 ## What it holds
 
 Half a page, written before the first search and shown to the user.
+Begin it with the request in one sentence of your own, and with what you leave out.
+In one survey "store the knowledge" was read as "store the list of repositories", and the first round of searches answered a smaller question than the user had asked.
 
 | Part | A good entry |
 | --- | --- |

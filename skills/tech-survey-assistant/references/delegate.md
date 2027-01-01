@@ -24,6 +24,8 @@ Two agents with the same question and different websites return the same list tw
 Two cases are cut differently:
 
 - **Many repositories, the same questions**: give each agent a batch of repositories, and all of them the same numbered questions and the same form for an answer.
+  Ask for the source and its date with each finding.
+  In a test with 40 pages, plain notes of this kind carried all of 13 planted contradictions, changes and relations from two readers to a writer, three times out of three; a database for the findings added nothing.
   The reports then join into one table.
 - **One wide area**: two agents that write their words independently find more than one that searches longer.
 
@@ -63,7 +65,7 @@ Prepare what needs all of them: the form of the synthesis, the check of names an
 
 1. Read the documents, not only the reports.
    A report leaves out its doubts.
-2. Run the held-back test on all documents together.
+2. Run the held-back test on all documents together, and read their [logs again](search.md#read-the-log-again): what one agent passed over may be the find of another area.
 3. Run `survey-check.py rows` and `facts` on all of them.
 4. Open the source of each claim that carries a decision.
    When two agents contradict each other, measure it yourself: both may be right, each for its own case.

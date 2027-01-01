@@ -20,7 +20,7 @@ compatibility: >
 metadata:
   author: igorlino
   domain: research
-  version: "0.2.0"
+  version: "0.3.0"
   tested-with: "Claude Code 2.1.358, gh 2.108.0, Python 3.9.6, on macOS; GitHub search as of 2027-01-01"
   tags: "survey, landscape, research, comparison, prior-art, open-source, build-vs-reuse"
 ---
@@ -87,7 +87,7 @@ The workflow below is written for the others; its search and its stop rule hold 
 
 | The request | Do |
 | --- | --- |
-| A cheap choice that is easy to undo | Answer in the chat, from two to five candidates that you checked today. Only steps 1, 2 and 7 of the workflow; no table if one answer is clear |
+| A cheap choice that is easy to undo | Answer in the chat, from two to five candidates that you checked today. Steps 1, 2, 7 and 8 of the workflow, for these few: of step 7 only issues, releases and what the choice hangs on. Before you settle on them, look for names you did not think of in one [list or the entries of one benchmark](references/search.md#lists-catalogues-and-benchmarks). No document, and a table only for numbers or a close race |
 | One area, a choice that lasts | The whole workflow; the answer and one table in the chat, and a document if they want to keep it |
 | More than one agent, or more than about ten repositories to read | First propose it in a few lines: questions, sample, what would count as yes and as no, number of agents. Start after a yes, or at once if the user has already set the size |
 | Several areas, or a new project | One brief, one document for each area, then a synthesis; see [delegate.md](references/delegate.md) |
@@ -106,16 +106,20 @@ The workflow below is written for the others; its search and its stop rule hold 
 3. **Hold back.**
    Write down three to five items that a good survey must find.
    At most one is famous, and none is an example you search from.
+   Take at least one for each kind of person the result is for, and not only for yourself.
    Do not search for them by name.
    If you work alone, write the queries of the first round, then this list, and then start to search; `--around` is part of the search.
 4. **Search wide.**
    What is one step from the examples, then several routes and vocabularies, and one pass for newcomers.
+   Find out who has collected or measured the field already: curated lists, catalogues, benchmarks.
    See [search.md](references/search.md).
 5. **Test the search.**
    Which of the held-back items turned up?
    For each one that did not, find out which words or which route would have led to it, and search again that way.
-6. **Look for the missing area.**
-   Ask which kind of thing has no row yet: another layer, another trade that has the same problem, the human side of a technical question.
+6. **Look for what is missing**, in two places.
+   *Outside:* which kind of thing has no row yet: another layer, another trade that has the same problem, the human side of a technical question?
+   *In your own log:* a good find is easily lost among thousands of results.
+   Read the log again with the words that you learned since, then the READMEs of all of it, and once more before you write; see [search.md](references/search.md#read-the-log-again).
 7. **Read deep, on few.**
    Five to ten finalists: code, issues, releases, advisories.
    See [judge.md](references/judge.md).
@@ -166,10 +170,25 @@ Their paths are relative to this skill's directory.
 
 ```bash
 python3 scripts/survey-search.py --log DIR --around owner/repo
+python3 scripts/survey-search.py --log DIR --lists owner/repo 'log viewer'   # curated lists; then --read-list
 python3 scripts/survey-search.py --log DIR 'project memory coding agents created:>2026-09-01' 'decision log agents' --match 'memory|log'
 ```
 
 For queries it prints counts, and with `--match` or `--show 20` the new repositories too.
+
+With `--saved` it reads its log again and searches nothing; `--except` leaves out what the document names already:
+
+```bash
+python3 scripts/survey-search.py --log DIR --saved --except survey.md --match 'agents?|claude' --match 'page|canvas|comment'
+```
+
+A description often hides what a tool does.
+`--readmes` fetches the README of everything in the log, and `--readme` filters those texts, with one pattern for each must-have:
+
+```bash
+python3 scripts/survey-search.py --log DIR --readmes
+python3 scripts/survey-search.py --log DIR --saved --readme 'offline|no server' 'sqlite|one file' 'undo|history'
+```
 
 `DIR` is a temporary directory outside the user's repository, unless they want to keep the log with the survey.
 
