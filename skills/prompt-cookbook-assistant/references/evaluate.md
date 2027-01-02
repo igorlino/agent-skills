@@ -93,7 +93,7 @@ Answer each with yes, partly or no, and with the line, the count or the quote it
 | 7 | Does a reader start with something safe? | The first unit: what it changes |
 | 8 | Does the page say what the agent will not do, and what to say when a result is wrong? | The sentence, or its absence |
 | 9 | Does the page cover what its reader has, and nothing that is gone? | `not-named`, the count "next to a prompt", `unknown-slash`, `missing-path`; then what the script cannot see |
-| 10 | Is there a sign that the prompts were run, and is it still true? | A line with agent, version and date, on the page or in another file, compared with the disk; for your own repository, the three runs |
+| 10 | Is there a sign that the prompts were run, and is it still true? | A line with agent, version and date, on the page or in another file, compared with the disk; the states of `prompt-run-log.py stale`, where the page has a run log; for your own repository, the three runs |
 | 11 | Is anything in the page owned by another file? | Install steps, a skill's rules, how skills are built, the page's history |
 | 12 | Can a reader find a unit without reading the page? | `no-index`; then the skim test: only the headings, the table at the top and the tag lines, read for one goal. And whether anybody looked at the page where it is shown |
 

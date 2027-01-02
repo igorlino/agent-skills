@@ -34,6 +34,8 @@ Safe to try first: the agent reads and answers.
 
 ### Find out why Markdown lint fails only in CI
 
+<!-- unit: rumdl-ci -->
+
 `rumdl` · changes nothing
 
 ```text
@@ -48,6 +50,8 @@ The agent compares the two setups and reports the cause.
 
 ### Decide whether something should be a skill
 
+<!-- unit: skill-or-script -->
+
 `skill-assistant` · changes nothing
 
 ```text
@@ -57,6 +61,8 @@ Should this workflow be a skill, and what do public skills already cover? The wo
 The answer is a verdict with its reasons: a skill, a script, or a part of a skill that exists.
 
 ### Know whether a tool upgrade is safe to merge
+
+<!-- unit: tool-upgrade -->
 
 `upstream-release-assistant` · changes nothing
 
@@ -68,6 +74,8 @@ The agent reads the release notes of the versions in between and checks what you
 
 ### Find out why CI is slow before you change it
 
+<!-- unit: slow-ci -->
+
 `github-actions-assistant` · changes nothing
 
 ```text
@@ -77,6 +85,8 @@ Our GitHub Actions CI takes too long. Measure where the time goes and tell me wh
 The agent measures the last runs with `gh`, names the job that sets the wait, and lists what each slow job has caught.
 
 ### Find out what exists before you build
+
+<!-- unit: what-exists -->
 
 `tech-survey-assistant` · changes nothing
 
@@ -89,6 +99,8 @@ It says which of them are probably new to you, and which ones it knew before it 
 
 ### Find one of your repositories by name
 
+<!-- unit: find-repository -->
+
 `gik-cli`, from [igorlino/gik](https://github.com/igorlino/gik) · changes nothing
 
 ```text
@@ -99,6 +111,8 @@ The agent asks `gik` for the path.
 
 ### See what commands a project has
 
+<!-- unit: project-commands -->
+
 `justz-cli`, from [igorlino/justz](https://github.com/igorlino/justz) · changes nothing
 
 ```text
@@ -108,6 +122,8 @@ Show me this project's commands with justz.
 The agent lists the commands and runs none of them.
 
 ### Find out what is wrong with your machine
+
+<!-- unit: check-machine -->
 
 `rigz-cli`, from [igorlino/rigz](https://github.com/igorlino/rigz) · changes nothing
 
@@ -124,6 +140,8 @@ The agent finds out or asks before it acts.
 
 ### Get a page that blocks a plain fetch
 
+<!-- unit: blocked-page -->
+
 `camoufox-assistant` · plans or asks first
 
 ```text
@@ -134,6 +152,8 @@ The agent first finds out why the fetch failed, and uses the browser only when t
 
 ### Run something you do not trust
 
+<!-- unit: untrusted-script -->
+
 `sandbox-assistant` · plans or asks first
 
 ```text
@@ -143,6 +163,8 @@ I want to run a script I downloaded without it reaching my files or my network. 
 The answer names one way to isolate the script on your machine, with the command, and says what it leaves open.
 
 ### Tell people what to say to use your skills
+
+<!-- unit: prompt-page -->
 
 `prompt-cookbook-assistant` · plans or asks first
 
@@ -158,6 +180,8 @@ Run these in a repository under version control, so that you can read the change
 
 ### Add Markdown linting
 
+<!-- unit: rumdl-setup -->
+
 `rumdl` · writes files
 
 ```text
@@ -167,6 +191,8 @@ Add Markdown linting with rumdl to this repository.
 The agent tries configurations on a copy and asks before a choice that rewrites many files.
 
 ### Add a banner to the README
+
+<!-- unit: readme-banner -->
 
 `readme-banner-authoring` · writes files
 
@@ -178,6 +204,8 @@ The agent proposes what the banner shows, from a command of your project and its
 
 ### Make a justfile people can discover
 
+<!-- unit: justfile-setup -->
+
 `justfile-authoring`, from [igorlino/justz](https://github.com/igorlino/justz) · writes files
 
 ```text
@@ -188,6 +216,8 @@ The agent assesses the repository and asks one batch of questions before it writ
 
 ### Use a 1Password secret in a recipe
 
+<!-- unit: recipe-secret -->
+
 `biometric-1password`, and `justfile-authoring` as well when it is installed · writes files
 
 ```text
@@ -197,6 +227,8 @@ This recipe needs a token from 1Password.
 The agent tells you before an approval prompt appears, and never prints the secret.
 
 ### Keep your own apps and extensions in a rigz overlay
+
+<!-- unit: rigz-overlay -->
 
 `rigz-overlay-authoring`, from [igorlino/rigz](https://github.com/igorlino/rigz) · writes files
 

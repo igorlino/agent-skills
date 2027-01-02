@@ -6,6 +6,23 @@ A heading names the skill and that version: `## <skill> v<version> - YYYY-MM-DD`
 
 Entries are sorted by date, newest first.
 
+## prompt-cookbook-assistant v0.3.0 - 2027-01-02
+
+### Added
+
+- `prompt-run-log.py` keeps a log of the test runs next to the page, in `<page>.runs.json`.
+  `record` takes the version and the fingerprints of the skill from the copy that the session loaded, `wrote` keeps the version of this skill that wrote the page, and `review` says that a change was read and needs no run.
+  Until now a page said on which agent its prompts were run, and not on which version of the skills.
+- `prompt-run-log.py stale` gives each unit a state: never run, load-tested, tested, suspect, broken, not found or unknown, with the reason.
+  A changed description asks for a load check; other changed files touch only the units that had a full run.
+- A unit has an id, in a comment under its heading, which stays when the heading or the prompt changes.
+
+### Changed
+
+- "Keep the page true" in `SKILL.md` starts from the states, and says what each allows the page to claim.
+- `references/testing.md` says what goes into the log and where to read which copy a session loaded.
+- The description also covers the question which documented prompts are out of date.
+
 ## tech-survey-assistant v0.4.0 - 2027-01-01
 
 ### Added

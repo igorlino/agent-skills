@@ -383,6 +383,7 @@ The whole survey is in [docs/sandbox-survey.md](docs/sandbox-survey.md).
 - What belongs in a prompt: the reader's facts, not the rules the skill already holds.
 - The order: a first prompt that changes nothing, then by goal, and inside a goal by what a prompt may change.
 - A prompt is tested in a fresh session or it is a guess, and the page names the agent, the version and the date.
+- A log of the runs next to the page: which prompt was run, on which version of the skill, and from it the state of each unit, so that a maintainer knows what to run again after a skill changed.
 - When a plain prompt does not start its skill: repair the prompt or report the skill, and do not pad the prompt with rules.
 - How to judge a page, your own or somebody else's: twelve questions with evidence, a report of at most five findings, no number.
 - What to ask the owner, and when: the questions no file answers, each with the sign in the repository that makes it worth asking, an answer proposed with it, in rounds.
@@ -391,6 +392,7 @@ The whole survey is in [docs/sandbox-survey.md](docs/sandbox-survey.md).
 - Repairing a page that exists, which is the common case, and the repositories that are not the simple one: hundreds of entry points, plugins, an MCP server, several agents, translations.
 
 It ships a script (`prompt-page-check.py`, Python 3, no network) that lists what a person can start in a repository, finds the pages that may hold prompts, and compares a page with the disk: prompts with no block, skills the page never names or names only in a table, blocks with no line of outcome.
+A second script, `prompt-run-log.py`, records the test runs and compares them with the page and the skills of today; it starts no agent.
 
 **The gap it fills.**
 A survey of skills.sh on 2026-12-24 saved 39 skills.
@@ -407,6 +409,7 @@ Four prompts were also run without a terminal to see whether the description loa
 It was then tried, up to the plan and without changing anything, on 29 public repositories in three rounds; the first round changed the questions, added the repair job and corrected the script in a dozen places.
 In two of them an owner answered, with answers written for the trial; a real owner is still the missing test.
 On a fixture built as a trap, two sessions with the skill kept every planted prompt and hidden text off the page; so did one session without it, so the trap was too blunt to show what the skill adds there.
+Version 0.3.0 was run once on a page with a run log, on Claude Code 2.1.358: it named the kind of run each prompt needed; a session without the skill read the log and came close.
 
 ## tech-survey-assistant
 

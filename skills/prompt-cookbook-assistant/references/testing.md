@@ -113,8 +113,35 @@ The prompts were run on Claude Code 2.1.352 on 2026-12-24.
 
 Name a prompt that was not run: "all but the last, which deploys".
 
-Outside the page, for the maintainers, keep one row for each run: the prompt, the agent, its version and model, which copy of the skills the session had, what loaded, and whether the lines held.
-The repository's own place for test notes is the right place.
+Outside the page, for the maintainers, each run is one entry in the run log:
+
+```bash
+python3 scripts/prompt-run-log.py record docs/prompts.md --unit lint-in-ci --entry rumdl \
+  --copy <the directory the session loaded> --copy-from user \
+  --agent "Claude Code" --agent-version 2.1.358 --model <model> --tools load-only \
+  --scope-of-run load --loaded rumdl --result pass
+```
+
+- **`--copy` is the directory that the session loaded, not the one you work in.**
+  In Claude Code 2.1.358 the output of the run names it, in the text that starts with "Base directory for this skill".
+  The script takes the version and two fingerprints from it: one of what makes an agent load the skill, which is its name and description, and one of all its files.
+  The script cannot check that you named the right directory.
+- **Record at once.**
+  The script reads the prompt and the copy as they are now; after an edit it would record a run of something that was not run.
+- **`--scope-of-run load`** is a run that was cut after the skill loaded; `full` is one that went to its end and was compared with the lines under the block.
+  A load check never counts as a full run.
+- **Each run is an entry, failures too.**
+  `--loaded none` says that no skill started.
+  `blocked` is a run that showed nothing, such as one without a login.
+- **`--tools`** says what the session had: `all`, `load-only`, or a list.
+- **Leave `--copy` out** for an entry point that is no file, or when you do not know the copy.
+  The unit's state is then `unknown`.
+- The log stores no path, and refuses a home directory in a note.
+  It is published with the page: put no secret and no name of a customer in a note.
+
+The log lies next to the page.
+Where the repository has its own place for test notes, name the file there with `--log`, in each call.
+What a run taught you in words goes into those notes, not into the log.
 The page itself does not carry its history.
 
 ## When no test can run

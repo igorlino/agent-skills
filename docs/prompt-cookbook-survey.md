@@ -149,6 +149,37 @@ Each is a reason for one clear line in the new skill, not for naming a repositor
 `igorlino/agent-skills` shows six prompts in its README as quoted bullets, with no block, no line on what comes back, and no word on which skill each one starts.
 It has seven skills, so a section of the README is the right size, and the page is the first case for the new skill.
 
+## Second survey, 2027-01-02: who records what a prompt was tested on
+
+Made before version 0.3.0, which adds the run log.
+The question: does a public skill record on which version of a skill a documented prompt was tested, and find what is out of date?
+
+**Search.**
+`skill-survey.py find` with 16 queries: "stale docs", "documentation drift", "docs freshness", "skill drift", "provenance", "prompt versioning", "prompt registry", "skill versioning", "skill eval results", "prompt regression", "skill lockfile", "prompt testing", "skill changelog", "outdated documentation", "content hash", "verification record".
+They returned 1,434 different lines.
+20 skills were chosen by name and 14 saved.
+Six were not fetched: two repositories were not found (`thoven-corp/agent-skills` `doc-freshness`, `skillsmithhq/skills` `prompt-versioning-check`), and four had no `SKILL.md` under that name (`rheinmir/setup` `skill-provenance`, `khoahyh/skills` `record-verification`, `hmu332233/skills` `imported-provenance`, `larsartmann/skills` `docs-freshness-check`).
+Seven were read in full and one in large part; the others were only searched for words.
+
+**Result.**
+None of those read does it.
+The closest by name, `skill-provenance`, could not be read, so this does not show that nobody does.
+
+| Skill | What it does | What was taken |
+| --- | --- | --- |
+| `fiberplane/drift` | Ties documents to code with fingerprints in a file, and refuses to refresh a stale one until the person says that the document still holds | A record changes only after a run, or after a review with its reason |
+| `yeachan-heo/oh-my-claudecode` `maintain-verification-skill` | Compares with the last recorded revision; separates drift of the document, a defect of the product and a blocked check | A failed run is explained before the page is changed; `blocked` is a result of its own |
+| `chrono-meta/forge-harness` `prompt-regression` | Maps changed files to the checks they touch, and says that reading text proves nothing about behavior | The states choose what to run and never say that a prompt works |
+| `agentscope-ai/openjudge` `prompt-regression` | Warns that another model version spoils a comparison | The model is in each entry |
+
+**Measured here.**
+For the ten skills of this repository, the commit that added each one's request to `docs/prompts.md` was compared with the state of 2027-01-02.
+Files had changed in five of ten, the description in none.
+One fingerprint for the whole package would have asked for five new load checks for nothing, so the log keeps the trigger apart from the files.
+
+**Not taken:** a tool of its own with a lock file for every document, which is what `drift` is.
+It was read and not run.
+
 ## Not done
 
 - The pages were read, not used: no prompt of another repository was run.
