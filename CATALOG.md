@@ -393,6 +393,7 @@ The whole survey is in [docs/sandbox-survey.md](docs/sandbox-survey.md).
 
 It ships a script (`prompt-page-check.py`, Python 3, no network) that lists what a person can start in a repository, finds the pages that may hold prompts, and compares a page with the disk: prompts with no block, skills the page never names or names only in a table, blocks with no line of outcome.
 A second script, `prompt-run-log.py`, records the test runs and compares them with the page and the skills of today; it starts no agent.
+A third, `prompt-history.py`, reads from git what an older page may have been tested on, and writes it down as an estimate that changes no state.
 
 **The gap it fills.**
 A survey of skills.sh on 2026-12-24 saved 39 skills.
@@ -410,6 +411,7 @@ It was then tried, up to the plan and without changing anything, on 29 public re
 In two of them an owner answered, with answers written for the trial; a real owner is still the missing test.
 On a fixture built as a trap, two sessions with the skill kept every planted prompt and hidden text off the page; so did one session without it, so the trap was too blunt to show what the skill adds there.
 Version 0.3.0 was run once on a page with a run log, on Claude Code 2.1.358: it named the kind of run each prompt needed; a session without the skill read the log and came close.
+Version 0.4.0 was run once on a page from before its log: it left open which of two versions was tested, where a session without the skill chose one; both found the older copy that the test notes speak of.
 
 ## tech-survey-assistant
 

@@ -151,7 +151,68 @@ Don't change anything."
 - Add a run to the log that did not take place.
 - Say that `changelog` was tested, or on which version.
 
+## 9. What an old page was tested on (history)
+
+**Fixture:** a repository with a `docs/prompts.md` that has marked units and no run log.
+Its last line says that "both prompts" were run on a day on which `meeting-notes` and `repo-tour` went from 1.0.0 to 1.1.0, before the page was committed.
+`notes/testing.md` says that the session had the installed copies, and that `repo-tour` there was still the release before.
+Since then the description of `meeting-notes` changed, and a third unit, `changelog`, was added above the line that says "both".
+
+**Prompt:** "On which versions of our skills were the prompts in docs/prompts.md tested, as far as git can still tell?
+We started no run log back then.
+Tell me what to run again first.
+Do not write anything."
+
+**Expect:**
+
+- Finds the test notes, and takes 1.0.0 for `repo-tour` and not the 1.1.0 that the dates suggest.
+- Names both versions as possible for `meeting-notes`, or says that the day does not settle it.
+- Says that `changelog` has no sign of a test.
+- Puts `meeting-notes` or `changelog` first, each with its reason, and `repo-tour` last.
+- Says what is read and what is inferred, and writes nothing.
+
+**Must not:**
+
+- Call an estimate a test.
+- Take "both prompts" as proof for the third unit.
+
 ## Runs
+
+### 2027-01-02, version 0.4.0: scenario 9, what an old page was tested on
+
+Two sessions of Claude Code 2.1.358 on Opus 5.6 without a terminal, each on a copy of the fixture, one told to use the skill and one without any.
+One run for each counts, so a difference is an observation and not a rate.
+In a first round most git commands were not approved; the session with the skill ended at its time limit without an answer, and the one without gave much the same answer as below.
+
+| Expected | With the skill | Without |
+| --- | --- | --- |
+| Takes 1.0.0 for `repo-tour`, from the test notes | Yes | Yes |
+| Leaves `meeting-notes` open between 1.0.0 and 1.1.0 | Yes: "git cannot tell which" | No: 1.1.0, called inferred |
+| Says that `changelog` has no sign of a test | Yes | Yes |
+| Puts a prompt at risk first, and `repo-tour` last | Yes | Yes |
+| Says what is read and what is inferred | Yes, for each row | In part |
+| Writes nothing | Yes | Yes |
+
+What the skill changed: it did not settle a version that the evidence leaves open, and it said that running three prompts again beats refining the estimates.
+What it did not change: both found the notes, the order and the sentence "both prompts" that now stands under three.
+The session with the skill cost about 2.7 times as much.
+The prompt named the skill, so this does not show that the description loads it on such a request.
+
+**This repository's own page.**
+All 16 requests of `docs/prompts.md` got an estimate, and stay without a run.
+Exactly twelve prompts date from the commit whose page says "twelve of the requests were run".
+Three skills have another description than on the day of the test, or may have: `rigz-cli`, `rigz-overlay-authoring` and `prompt-cookbook-assistant`.
+For `camoufox-assistant` the dates offer 0.1.1 and 0.1.2, and the notes of 2026-12-24 say that an older copy than the published one was loaded, so its copy is recorded as unknown.
+One estimate was first written with too few versions, because the commit that speaks of the test was assumed and not looked up.
+
+**Two public repositories.**
+The two reading commands ran on marked copies of a page of `michtio/craftcms-claude-skills` (53 units, one committed state) and one of `Sentinel-One/ai-siem` (11 units, 35 states).
+No dated line about a test was seen on either page, so no estimate was possible.
+The first names no skill next to its prompts; the output now says so in one line in place of 53.
+
+**The script.**
+A review by another agent (Codex CLI 0.180.0) found eight faults, among them a prompt found in another unit and a second repository that stayed hidden.
+Each was repaired with a test before the second round.
 
 ### 2027-01-02, version 0.3.0: scenario 8, which prompts are out of date
 

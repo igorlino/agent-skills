@@ -28,6 +28,8 @@ prompt changes. Its code blocks are the prompt; the text around them is the prom
 
 The log is JSON: PAGE without its ending plus `.runs.json`, or the file of --log.
 `record`, `review` and `wrote` write that file and nothing else; `stale` writes nothing.
+Estimates from the history of a repository come from prompt-history.py. `stale` shows one only
+where no run is recorded, and uses it only to say which unit to run first.
 No command starts an agent, uses the network, or stores a path.
 Needs Python 3.9 or later and nothing else.
 
@@ -58,7 +60,7 @@ UNIT_RE = re.compile(r"^\s*<!--\s*unit:\s*(.*?)\s*-->\s*$")
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 HEADING_RE = re.compile(r"^#{1,6}\s")
 SKIP_DIRS = {".git", "__pycache__", "node_modules"}
-SKIP_FILES = {".DS_Store"}
+SKIP_FILES = {".DS_Store", ".git"}  # in a linked worktree `.git` is a file
 # What decides whether an agent loads a skill by itself.
 TRIGGER_KEYS = ("name", "description", "when_to_use", "disable-model-invocation", "user-invocable")
 HOME_PATH_RE = re.compile(r"(/Users/|/home/|/root/|[A-Za-z]:\\+Users\\)", re.I)
@@ -97,7 +99,10 @@ def squash(text):
 
 def units_of(page):
     """The marked units of a page, by id, and the prompt blocks that stand in none."""
-    text = page_check.read(page)
+    return units_in(page_check.read(page))
+
+
+def units_in(text):
     lines = text.splitlines()
     units, cur, heading, fence, block = {}, None, "", None, []
     for no, ln in enumerate(lines, 1):
@@ -169,6 +174,21 @@ def content(path):
         return fh.read().replace(b"\r\n", b"\n")
 
 
+def files_digest_of(files):
+    """One digest over the names and the content of files, given as {relative path: bytes}."""
+    h = hashlib.sha256()
+    for rel in sorted(files):
+        h.update(rel.encode("utf-8") + b"\0" + hashlib.sha256(files[rel]).digest())
+    return h.hexdigest()
+
+
+def facts_of(text, files_digest):
+    fm = page_check.frontmatter(text)
+    trigger = digest("\n".join(f"{k}={squash(fm.get(k, ''))}" for k in TRIGGER_KEYS))
+    name = page_check.skill_name(fm, "*")  # a title is no name: the star stands for a directory not known here
+    return {"name": None if name == "*" else name, "version": version_of(text), "trigger": trigger, "files": files_digest}
+
+
 def fingerprint(path):
     """Version, trigger and files of a skill directory, or of one command or prompt file."""
     path = os.path.realpath(path)
@@ -187,21 +207,16 @@ def fingerprint(path):
                     files.append(d)
             dirs[:] = [d for d in dirs if d not in SKIP_DIRS and not os.path.islink(os.path.join(base, d))]
             found += [os.path.join(base, f) for f in files if f not in SKIP_FILES]
-        h = hashlib.sha256()
-        for rel, full in sorted((os.path.relpath(f, path).replace(os.sep, "/"), f) for f in found):
-            # A link is taken as its target's name: what it points to may be outside the skill.
-            data = b"link:" + os.readlink(full).encode() if os.path.islink(full) else content(full)
-            h.update(rel.encode("utf-8") + b"\0" + hashlib.sha256(data).digest())
-        files_digest = h.hexdigest()
+        # A link is taken as its target's name: what it points to may be outside the skill.
+        files_digest = files_digest_of({
+            os.path.relpath(f, path).replace(os.sep, "/"): b"link:" + os.readlink(f).encode() if os.path.islink(f) else content(f)
+            for f in found})
     elif os.path.isfile(path):
         main = path
         files_digest = hashlib.sha256(content(path)).hexdigest()
     else:
         raise Fault("--copy names nothing that exists")
-    text = page_check.read(main)
-    fm = page_check.frontmatter(text)
-    trigger = digest("\n".join(f"{k}={squash(fm.get(k, ''))}" for k in TRIGGER_KEYS))
-    return {"name": fm.get("name") or None, "version": version_of(text), "trigger": trigger, "files": files_digest}
+    return facts_of(page_check.read(main), files_digest)
 
 
 # The log
@@ -252,6 +267,12 @@ def load(path):
         if e["kind"] == "run" and e["copy"] is not None and not (
                 isinstance(e["copy"], dict) and e["copy"].get("trigger") and e["copy"].get("files")):
             raise Fault(f"entry {i} of the log {path} has a copy without its fingerprints")
+        if e["kind"] == "reconstructed":
+            copies = e.get("copies", [])
+            if not isinstance(copies, list) or not all(
+                    isinstance(c, dict) and isinstance(c.get("version"), (str, type(None)))
+                    and all(isinstance(c.get(k), str) for k in ("trigger", "files", "commit")) for c in copies):
+                raise Fault(f"entry {i} of the log {path} is an estimate with a copy that cannot be read")
         if e["kind"] == "review" and not all(k in e for k in ("files", "promise")):
             raise Fault(f"entry {i} of the log {path} is a review with a missing field")
     return log
@@ -390,12 +411,29 @@ def versions(run, now):
     return f"recorded {old or 'without a version'}, on disk {new or 'without a version'}"
 
 
+def named_now(u, names):
+    """The known entry points that the lines around a prompt name in code, the first one first: the tag comes first."""
+    text = "\n".join(u["text"])
+    at = [(m.start(), n) for n in names for m in [re.search(r"`(?:[\w.-]+:)?" + re.escape(n) + r"`", text)] if m]
+    return [n for _, n in sorted(at)]
+
+
+def moved(u, entry, disk):
+    """The entry point the page names today, when it is no longer the one that was tested."""
+    tested = entry.split(":")[-1]
+    names = named_now(u, set(disk) | {tested})
+    return names[0] if names and tested not in names else None
+
+
 def judge(u, runs, reviews, disk):
     """The state of one unit in one agent, with the reasons."""
     runs = [r for r in runs if r["result"] != "blocked"]
     if not runs:
         return "never-run", ["only blocked runs are recorded"]
     last = runs[-1]
+    other = moved(u, last["entry"], disk)
+    if other:
+        return "suspect", [f"the page names {other} now, and the runs were for {last['entry']}: run it again"]
     copies = disk.get(last["entry"].split(":")[-1], [])
     if not last["copy"]:
         why = ["the last run does not say which copy it had"]
@@ -455,6 +493,32 @@ def judge(u, runs, reviews, disk):
     return "load-tested", ["no full run: the lines of outcome rest on the skill's text"]
 
 
+def guess(u, e, disk):
+    """What an estimate says about a unit without a run: how urgent the first run is (0 is first), and why."""
+    about = f"estimate from history, no run: about {e['date']}"
+    copies = e.get("copies", [])
+    if copies:
+        seen = list(dict.fromkeys(c["version"] or f"without a version (commit {c['commit']})" for c in copies))
+        about += f", {e.get('entry')} {' or '.join(seen)}"
+    else:
+        about += ", the copy is not known"
+    now = disk.get(str(e.get("entry", "")).split(":")[-1], [])
+    if e.get("prompt") != u["prompt"]:
+        return 0, [about, "the prompt is not known to be the one of that time: run it first"]
+    other = moved(u, str(e.get("entry", "")), disk)
+    if other:
+        return 0, [about, f"the page names {other} now: run it first"]
+    if len(now) != 1 or not copies:
+        return 1, [about, "nothing to compare with"]
+    if any(c.get("trigger") != now[0]["trigger"] for c in copies):
+        return 0, [about, "the name or description has changed since, or may have: run it first"]
+    if e.get("scope") == "load":
+        return 3, [about, "the prompt, and what makes the skill start, have not changed since that load check: run it last"]
+    if any(c.get("files") != now[0]["files"] for c in copies) or e.get("promise") != u["promise"]:
+        return 2, [about, "other files of the skill, or the lines around the prompt, have changed since, or may have"]
+    return 3, [about, "nothing it rests on has changed since: run it last"]
+
+
 ORDER = ("broken", "suspect", "not-found", "unknown", "never-run", "load-tested", "tested")
 
 
@@ -470,15 +534,17 @@ def cmd_stale(a):
     entries.sort(key=lambda e: e["date"])
     for i, e in enumerate(entries):
         e["_no"] = i
-    disk = on_disk([root] + a.skills) if any(e["kind"] == "run" for e in entries) else {}
+    disk = on_disk([root] + a.skills) if any(e["kind"] != "review" for e in entries) else {}
     rows = []
     for uid, u in units.items():
         mine = [e for e in entries if e["unit"] == uid]
         runs = [e for e in mine if e["kind"] == "run"]
-        guesses = sum(1 for e in mine if e["kind"] == "reconstructed")
-        extra = [f"{guesses} estimate(s) from history, which are no run"] if guesses else []
         if not runs:
-            rows.append({"unit": uid, "line": u["line"], "state": "never-run", "agent": None, "why": ["no run is recorded"] + extra})
+            # A run replaces every estimate; without one, the last estimate says how urgent the first run is.
+            guesses = [e for e in mine if e["kind"] == "reconstructed"]
+            turn, extra = guess(u, guesses[-1], disk) if guesses else (1, [])
+            rows.append({"unit": uid, "line": u["line"], "state": "never-run", "agent": None, "turn": turn,
+                         "why": ["no run is recorded"] + extra})
         for agent in sorted({r["agent"] for r in runs}):
             its = [r for r in runs if r["agent"] == agent]
             state, why = judge(u, its, [e for e in mine if e["kind"] == "review"], disk)
@@ -486,10 +552,10 @@ def cmd_stale(a):
             started = sum(1 for r in seen if any(same_name(r["entry"], n) for n in r["loaded"]))
             # A blocked run showed nothing, so its agent and date must not stand next to a state.
             shown = ([r for r in its if r["result"] != "blocked"] or its)[-1]
-            rows.append({"unit": uid, "line": u["line"], "state": state, "why": why + extra,
+            rows.append({"unit": uid, "line": u["line"], "state": state, "why": why,
                          "agent": agent, "agent_version": shown.get("agent_version"), "model": shown.get("model"),
                          "date": shown["date"], "started": started, "runs_of_this_prompt": len(seen)})
-    rows.sort(key=lambda r: (ORDER.index(r["state"]), r["line"]))
+    rows.sort(key=lambda r: (ORDER.index(r["state"]), r.get("turn", 0), r["line"]))
     gone = sorted({e["unit"] for e in entries} - set(units))
     last = log["written"][-1] if log["written"] else None
     if a.json:

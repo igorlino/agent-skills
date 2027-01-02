@@ -165,6 +165,12 @@ def frontmatter(text):
     return out
 
 
+def skill_name(fm, directory):
+    """What a person types for a skill. A name with spaces or capitals is a title: then it is the directory."""
+    name = fm.get("name", "")
+    return name if re.match(r"^[a-z0-9][a-z0-9._:-]*$", name) else directory or name
+
+
 def in_scope(path, scopes):
     return not scopes or any(path == s or path.startswith(s.rstrip("/") + "/") for s in scopes)
 
@@ -192,11 +198,7 @@ def inventory(root, scopes=None):
             if f == "SKILL.md":
                 text = read(path)
                 fm = frontmatter(text)
-                # A name with spaces or capitals is a title: the directory is what a person types.
-                name = fm.get("name", "")
-                if not re.match(r"^[a-z0-9][a-z0-9._:-]*$", name):
-                    name = parts[-1] if parts else name
-                kind = "skill"
+                kind, name = "skill", skill_name(fm, parts[-1] if parts else "")
             elif f.endswith(".prompt.md"):
                 text = read(path)
                 fm = frontmatter(text)

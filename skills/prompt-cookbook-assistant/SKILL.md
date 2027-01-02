@@ -15,13 +15,13 @@ description: >
   prompt library, or for instructions meant for the
   agent, such as `AGENTS.md`.
 compatibility: >
-  The scripts need Python 3.9 or later and nothing else. Checked on Linux under WSL2, and
+  The scripts need Python 3.9 or later, and the one for history needs git. Checked on Linux under WSL2, and
   on macOS. The way to see which skill a prompt loaded was reproduced in Claude Code only.
 metadata:
   author: igorlino
   domain: documentation
-  version: "0.3.0"
-  tested-with: "Claude Code 2.1.352 and 2.1.358; Python 3.14.4 and 3.15.3 on Linux under WSL2, 3.9.6 on macOS"
+  version: "0.4.0"
+  tested-with: "Claude Code 2.1.352 and 2.1.358; Python 3.14.4 and 3.15.3 on Linux under WSL2, 3.9.6 on macOS; git 2.98.0"
   tags: "prompts, documentation, skills, cookbook, usage, onboarding, evaluation"
 ---
 
@@ -73,7 +73,7 @@ They hold for writing, for judging and for upkeep.
    Show the plan for the page and wait for a yes before you rewrite a README or a page.
    A review of somebody else's repository ends as a report to the person who asked, never as an issue or a pull request they did not ask for.
 
-## Four jobs
+## Five jobs
 
 | Job | Do |
 | --- | --- |
@@ -81,6 +81,7 @@ They hold for writing, for judging and for upkeep.
 | Repair a page that exists | Steps 1 and 2, then judge it with [references/evaluate.md](references/evaluate.md); keep what works, and do steps 3 to 8 for what the findings name. The plan of step 3 opens with the findings that drive it |
 | Judge a page or a whole repository | [references/evaluate.md](references/evaluate.md); it uses the same rules and ends in a report |
 | Bring a page back in line after the skills changed, or find what is out of date | [Keep the page true](#keep-the-page-true): the states first, then steps 1 and 8, then steps 4 and 7 for each unit they point to |
+| Find out what an older page was tested on, from git | [references/history.md](references/history.md); it ends in estimates that say what to run first, never in a test |
 
 Most repositories that ask already have a page, so the second job is the common one.
 Do not replace a page that serves its reader because it has another form than you would have chosen.
@@ -302,6 +303,7 @@ The state decides what the page may say, and what to do next.
   Equal fingerprints do not show that a prompt works.
 - **The log holds only what took place.**
   Never add a run from memory or from today's checkout to fill a gap: the unit stays `never-run`.
+  What git tells about older tests goes in as an estimate, which changes no state: [references/history.md](references/history.md).
 - **A record changes after a run or a review, never to make a state go away.**
   Use `review`, with the reason, when you read the change in a skill and the lines of the page still hold.
   It cannot cover a changed prompt or description: only a run shows what starts.
@@ -309,7 +311,7 @@ The state decides what the page may say, and what to do next.
   A page that describes the defect of a skill hides the defect.
 - The script does not see a new skill that answers the same request, or a newer agent or model.
   After one of those, run the units close to it again.
-- A skill was added, renamed or removed: do the fourth job in the table above; `stale` does not see a skill that has no unit.
+- A skill was added, renamed or removed: do the fourth job in the table of jobs; `stale` does not see a skill that has no unit.
 - Offer `check --strict` as a step in the repository's own checks, with the scope and the names left out on purpose in the command.
   It exits with 1 on a warning, so a new skill with no prompt fails the build.
   Offer it; do not add it unasked.
@@ -337,3 +339,4 @@ The state decides what the page may say, and what to do next.
 | [references/shapes.md](references/shapes.md) | The repository is not the simple case: many entry points, plugins or packs, prompts on several pages, a generated or translated page, several agents, an MCP server or a command-line program |
 | [references/evaluate.md](references/evaluate.md) | Judging a page or a repository's usage documentation, your own or somebody else's, or repairing a page that exists |
 | [references/testing.md](references/testing.md) | Running the prompts in a fresh session, reading what loaded, recording the runs in the log |
+| [references/history.md](references/history.md) | The page is older than its run log, and somebody asks what it was tested on or what to run first |
