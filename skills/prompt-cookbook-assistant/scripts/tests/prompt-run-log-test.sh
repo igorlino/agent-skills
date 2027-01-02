@@ -179,7 +179,7 @@ has "an entry point that is gone" "$(stale)" "not-found    lint-ci"
 mkdir -p "${work}/other/skills"; rm -rf "${work}/other/skills/lint"
 cp -R "${work}/repo/skills/gone" "${work}/other/skills/lint"; edit "${work}/other/skills/lint/SKILL.md" "name: gone" "name: lint"
 has "--skills finds it in another repository" "$(stale --skills "${work}/other")" "load-tested  lint-ci"
-fresh
+fresh; edit "${page}" "changes nothing" "changes nothing, with \`some_tool\`"
 python3 "${tool}" record "${page}" --unit lint-ci --entry some_tool --agent A --agent-version 1 --model m --tools all \
     --scope-of-run full --result pass --loaded some_tool >/dev/null
 has "a run without a copy" "$(stale)" "unknown      lint-ci"
@@ -199,7 +199,7 @@ fresh
 echo '{"schema": 1, "written": [], "entries": [{"kind": "reconstructed", "unit": "lint-ci", "date": "2026-01-01"}]}' > "${log}"
 out="$(stale)"
 has "an estimate is never a run" "${out}" "never-run    lint-ci"
-has "and is shown" "${out}" "1 estimate(s) from history"
+has "and is shown" "${out}" "estimate from history, no run"
 
 echo "the same content, another checkout"
 fresh; run lint-ci full pass lint >/dev/null

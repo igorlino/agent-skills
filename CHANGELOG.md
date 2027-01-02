@@ -6,6 +6,25 @@ A heading names the skill and that version: `## <skill> v<version> - YYYY-MM-DD`
 
 Entries are sorted by date, newest first.
 
+## prompt-cookbook-assistant v0.4.0 - 2027-01-02
+
+### Added
+
+- A fifth job, with `references/history.md`: find out from git what the prompts of an older page may have been tested on.
+- `prompt-history.py evidence` says since when each prompt stands as it does, and which lines of the page speak of a test; `copies` says which versions of each skill existed on the day of a test, also in the repository a skill comes from.
+- `prompt-history.py estimate` writes the result to the run log as an estimate, with its evidence and its basis.
+  An estimate is no run: the unit stays `never-run`, and a run replaces it.
+
+### Changed
+
+- `prompt-run-log.py stale` sorts the units that were never run by their estimates, so that the ones whose prompt or description changed come first.
+
+### Fixed
+
+- `stale` kept the state of a unit whose page names another skill than the one that was tested; it is `suspect` now.
+- A skill whose `name` is a title, such as "Lint Helper", could not be recorded under the name of its directory.
+- The fingerprint of a skill at the root of a repository was another one in a linked worktree.
+
 ## prompt-cookbook-assistant v0.3.0 - 2027-01-02
 
 ### Added

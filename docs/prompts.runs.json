@@ -1,5 +1,481 @@
 {
   "schema": 1,
   "written": [],
-  "entries": []
+  "entries": [
+    {
+      "kind": "reconstructed",
+      "unit": "rumdl-ci",
+      "date": "2026-12-24",
+      "made": "2027-01-02",
+      "entry": "rumdl",
+      "basis": "inferred",
+      "scope": "load",
+      "evidence": "docs/prompts.md: twelve requests run on 2026-12-24, cut after the skill loaded; the twelve are the prompts of its first commit. The copy was the one installed for the user: evals/prompt-cookbook-assistant.md",
+      "copies": [
+        {
+          "version": "1.1.0",
+          "trigger": "fe3d46beecec99114a963bd7c8228358c965bfa0136c2d6344ce61891afa861a",
+          "files": "fecf1404566fa6d40b89fa551da8597509db980d207b7be8eb1dbf0e71cabb2d",
+          "commit": "17e3897785b9"
+        },
+        {
+          "version": "1.1.1",
+          "trigger": "fe3d46beecec99114a963bd7c8228358c965bfa0136c2d6344ce61891afa861a",
+          "files": "ab73666a72bc5073d018d09f7dfc508cb98fbc16aecb9f1037d50868b15cc7da",
+          "commit": "11d2b14f215d"
+        }
+      ],
+      "prompt": "a7a8e188d9646f399faf0a7acde382198f84ff160ba7c712d5c05ef0236caaed",
+      "promise": "c3e1c847b1a10c2ca8a5c6524acf64526b91b0bca7c9053591172398a423c9bb"
+    },
+    {
+      "kind": "reconstructed",
+      "unit": "skill-or-script",
+      "date": "2026-12-24",
+      "made": "2027-01-02",
+      "entry": "skill-assistant",
+      "basis": "inferred",
+      "scope": "load",
+      "evidence": "docs/prompts.md: twelve requests run on 2026-12-24, cut after the skill loaded; the twelve are the prompts of its first commit. The copy was the one installed for the user: evals/prompt-cookbook-assistant.md",
+      "copies": [
+        {
+          "version": "0.2.0",
+          "trigger": "aae811fa95d36dc91133211642d5c7ee8e2b457aab04b95df58a55d95c66b781",
+          "files": "1fc46add4fb75cce1eaf56cf182cf8e09a246dd66ae293e00df8aba76d7fa28b",
+          "commit": "17e3897785b9"
+        },
+        {
+          "version": "0.2.1",
+          "trigger": "aae811fa95d36dc91133211642d5c7ee8e2b457aab04b95df58a55d95c66b781",
+          "files": "dfabfa04637561ccedb7ffc24a0dbb6d46cdb1813c044cfae0990839e6297445",
+          "commit": "d4216ee39623"
+        },
+        {
+          "version": "0.3.0",
+          "trigger": "aae811fa95d36dc91133211642d5c7ee8e2b457aab04b95df58a55d95c66b781",
+          "files": "147150636c8c3c6b229add085e3609c50598558e4a0c4622fa98b2dd7d78407f",
+          "commit": "0022c4025147"
+        }
+      ],
+      "prompt": "9d79e2fb991754ee5389127eb6a2164756646114764fc3214e3d8cbf897a7a64",
+      "promise": "faea1e5267fbc9e8e14f4bd2c976dd8841a9f139aa92ed41a2f4c87cb215f923"
+    },
+    {
+      "kind": "reconstructed",
+      "unit": "tool-upgrade",
+      "date": "2026-12-24",
+      "made": "2027-01-02",
+      "entry": "upstream-release-assistant",
+      "basis": "inferred",
+      "scope": "load",
+      "evidence": "docs/prompts.md: twelve requests run on 2026-12-24, cut after the skill loaded; the twelve are the prompts of its first commit. The copy was the one installed for the user: evals/prompt-cookbook-assistant.md",
+      "copies": [
+        {
+          "version": "0.1.0",
+          "trigger": "a24720c6684f42a22f80e226052fd39d1cd459fd93b9b7b1cea2e2c851e2f2c0",
+          "files": "377e3655c7281700afda109685ee2a9489d9d8a7f9741a9c3a560cb90b605f34",
+          "commit": "a9cfdc9e774e"
+        },
+        {
+          "version": "0.1.1",
+          "trigger": "a24720c6684f42a22f80e226052fd39d1cd459fd93b9b7b1cea2e2c851e2f2c0",
+          "files": "8561d75788226b30923ec15167a26bbdea3bc657cefa31ea805dae753b9c8c11",
+          "commit": "e4e6369dd3db"
+        },
+        {
+          "version": "0.1.2",
+          "trigger": "a24720c6684f42a22f80e226052fd39d1cd459fd93b9b7b1cea2e2c851e2f2c0",
+          "files": "1624b8c4e052a9647846caa9d80972c5dabc9b4d0378b27ae79b28d10af20015",
+          "commit": "11d2b14f215d"
+        }
+      ],
+      "prompt": "f40eb832684e1ef2bf2f619da769a7333503223bb01bd68912f0fa607b7fed8e",
+      "promise": "07c4639418661fbf2a81d79dbad5b0830bd4bf557b92fd52e6e6fbdb3b56e148"
+    },
+    {
+      "kind": "reconstructed",
+      "unit": "untrusted-script",
+      "date": "2026-12-24",
+      "made": "2027-01-02",
+      "entry": "sandbox-assistant",
+      "basis": "inferred",
+      "scope": "load",
+      "evidence": "docs/prompts.md: twelve requests run on 2026-12-24, cut after the skill loaded; the twelve are the prompts of its first commit. The copy was the one installed for the user: evals/prompt-cookbook-assistant.md",
+      "copies": [
+        {
+          "version": "0.1.0",
+          "trigger": "3787e5efe11bd176020b08d4764525ebd6175cb28132700e47479c76e4d13df8",
+          "files": "2172a739f4a76b65a39e8714a661732bf90ef23c76da2445a0106d5538747a59",
+          "commit": "e91998b7015f"
+        },
+        {
+          "version": "0.1.1",
+          "trigger": "3787e5efe11bd176020b08d4764525ebd6175cb28132700e47479c76e4d13df8",
+          "files": "7dde02a22c2d5e508388f4a1b6f4413fcb2736f59aa5d3ced613e55e30281037",
+          "commit": "e4e6369dd3db"
+        },
+        {
+          "version": "0.1.2",
+          "trigger": "3787e5efe11bd176020b08d4764525ebd6175cb28132700e47479c76e4d13df8",
+          "files": "8c33123acf2607d71a643f06b95d88fb9a7f8691df3cbe966024fea536289d51",
+          "commit": "a3f75b23eb32"
+        },
+        {
+          "version": "0.1.3",
+          "trigger": "3787e5efe11bd176020b08d4764525ebd6175cb28132700e47479c76e4d13df8",
+          "files": "edd8cfa63ce6e9ebd4e1aa567ca69b25d6424b510d15310acc2d7640191c7970",
+          "commit": "11d2b14f215d"
+        }
+      ],
+      "prompt": "31f3a063745a7b3a02d462fed3352a669369406e904f29a02bff93c124f10c4b",
+      "promise": "daf045f0f78e1e063d7412c4d4d17986808904769ae545fc050ab9e9d381a47f"
+    },
+    {
+      "kind": "reconstructed",
+      "unit": "rumdl-setup",
+      "date": "2026-12-24",
+      "made": "2027-01-02",
+      "entry": "rumdl",
+      "basis": "inferred",
+      "scope": "load",
+      "evidence": "docs/prompts.md: twelve requests run on 2026-12-24, cut after the skill loaded; the twelve are the prompts of its first commit. The copy was the one installed for the user: evals/prompt-cookbook-assistant.md",
+      "copies": [
+        {
+          "version": "1.1.0",
+          "trigger": "fe3d46beecec99114a963bd7c8228358c965bfa0136c2d6344ce61891afa861a",
+          "files": "fecf1404566fa6d40b89fa551da8597509db980d207b7be8eb1dbf0e71cabb2d",
+          "commit": "17e3897785b9"
+        },
+        {
+          "version": "1.1.1",
+          "trigger": "fe3d46beecec99114a963bd7c8228358c965bfa0136c2d6344ce61891afa861a",
+          "files": "ab73666a72bc5073d018d09f7dfc508cb98fbc16aecb9f1037d50868b15cc7da",
+          "commit": "11d2b14f215d"
+        }
+      ],
+      "prompt": "05be805cfc15cdceaab6e03b16d08918fa35571459ffd9d1de39af88c177d9ee",
+      "promise": "40bef2736ae751ffc1564da5ea7276c7e1ebf45a71d6a19c9d270e7a083fb517"
+    },
+    {
+      "kind": "reconstructed",
+      "unit": "readme-banner",
+      "date": "2026-12-24",
+      "made": "2027-01-02",
+      "entry": "readme-banner-authoring",
+      "basis": "inferred",
+      "scope": "load",
+      "evidence": "docs/prompts.md: twelve requests run on 2026-12-24, cut after the skill loaded; the twelve are the prompts of its first commit. The copy was the one installed for the user: evals/prompt-cookbook-assistant.md",
+      "copies": [
+        {
+          "version": "0.1.2",
+          "trigger": "fd3ffa7a2477a1e2b9c6157ef27309982d60195327cda5955ca6bca5f6f2cf11",
+          "files": "924983cc284c5c5c6fc80ecfdb3017f85ed61756dbf46436ae1a8aef5b3670d5",
+          "commit": "17e3897785b9"
+        },
+        {
+          "version": "0.1.3",
+          "trigger": "fd3ffa7a2477a1e2b9c6157ef27309982d60195327cda5955ca6bca5f6f2cf11",
+          "files": "d4fc14c7c34cb5fc79b127e0c4054bf2d73edd14eff131666802ad4600dac53b",
+          "commit": "11d2b14f215d"
+        }
+      ],
+      "prompt": "5b91e241711425737946fb0cda5f663e3a17b983838ec949da0190d44af87279",
+      "promise": "a4532f60da4e50369c2c876ae807a475fcb04d9ed7a2d1566ce80ca61b73df30"
+    },
+    {
+      "kind": "reconstructed",
+      "unit": "recipe-secret",
+      "date": "2026-12-24",
+      "made": "2027-01-02",
+      "entry": "biometric-1password",
+      "basis": "inferred",
+      "scope": "load",
+      "evidence": "docs/prompts.md: twelve requests run on 2026-12-24, cut after the skill loaded; the twelve are the prompts of its first commit. The copy was the one installed for the user: evals/prompt-cookbook-assistant.md",
+      "copies": [
+        {
+          "version": "4.1.2",
+          "trigger": "48c0f97fb70b1ea8d676e2d59ca7614f2f0a3b01eb9c534446cc1d6fc3a29246",
+          "files": "cf3aaf0856386a8d21ab0c13b880cb59a7c2fd5833ee81ca5fabb04e42e770f2",
+          "commit": "17e3897785b9"
+        }
+      ],
+      "prompt": "0078e4926d0144c1e4f7affb0a97b14f4ff77424427889958fcda37781fd9fd9",
+      "promise": "528f9303e5c3db52a7ea4965ef3d7bbd27594217e2551f8243309407926a2da8"
+    },
+    {
+      "kind": "reconstructed",
+      "unit": "prompt-page",
+      "date": "2026-12-24",
+      "made": "2027-01-02",
+      "entry": "prompt-cookbook-assistant",
+      "basis": "read",
+      "scope": "load",
+      "evidence": "evals/prompt-cookbook-assistant.md names version 0.1.0 for the runs of 2026-12-24",
+      "copies": [
+        {
+          "version": "0.1.0",
+          "trigger": "4114e23613c71e18eb9cf7a901e9adfe623fb87e7e964b9926df6c3308081c36",
+          "files": "b45f773872ac3cef7d764068701017de9ba2be98f61823db5738859039838ece",
+          "commit": "c784d3720f80"
+        }
+      ],
+      "prompt": "87ce28f92ca2dc605df7b37ba8389822cc067708ca4072ee057b432599ae5d2e",
+      "promise": "1d837abd254aee3b5c419a2739945c080688d1f5606831cd195ed4fac2b327b1"
+    },
+    {
+      "kind": "reconstructed",
+      "unit": "blocked-page",
+      "date": "2026-12-24",
+      "made": "2027-01-02",
+      "entry": "camoufox-assistant",
+      "basis": "read",
+      "scope": "load",
+      "evidence": "evals/prompt-cookbook-assistant.md: the session loaded an older copy than the published one, and no note says which",
+      "copies": [],
+      "prompt": "0b8839b44890b299798c5d3a7a31f90bb755f3bd25614212660b743cd0f183de",
+      "promise": "dd2cde488d4ec051b2deb2a64c2487fe0f35ed6c093379e35fb809c6206b6109"
+    },
+    {
+      "kind": "reconstructed",
+      "unit": "find-repository",
+      "date": "2026-12-24",
+      "made": "2027-01-02",
+      "entry": "gik-cli",
+      "basis": "inferred",
+      "scope": "load",
+      "evidence": "docs/prompts.md: twelve requests run on 2026-12-24, cut after the skill loaded; the twelve are the prompts of its first commit. The copy was the one installed for the user: evals/prompt-cookbook-assistant.md",
+      "copies": [
+        {
+          "version": null,
+          "trigger": "8c43b9eb0a6a50569143831cb4788e0eb5b1dab15dbc01747c9253f08b312c0c",
+          "files": "b7a180dfa017a209e0b6c5bf2dcc598401b0f27cf45dfdc96ef1ed1b2c47a1b2",
+          "commit": "a324a9ef28f9"
+        }
+      ],
+      "prompt": "f9411e56bc7b9624cbebeeeee4dec1afcfca1b7d2b215b19607359a9a1192e7b",
+      "promise": "f2ed8f7279503e8c9373027ac540276ba290cee0d7bead3f85ae3104b1af463c"
+    },
+    {
+      "kind": "reconstructed",
+      "unit": "project-commands",
+      "date": "2026-12-24",
+      "made": "2027-01-02",
+      "entry": "justz-cli",
+      "basis": "inferred",
+      "scope": "load",
+      "evidence": "docs/prompts.md: twelve requests run on 2026-12-24, cut after the skill loaded; the twelve are the prompts of its first commit. The copy was the one installed for the user: evals/prompt-cookbook-assistant.md",
+      "copies": [
+        {
+          "version": "0.13.0",
+          "trigger": "f936a489ce2ff4896091deb2ee37fbecd50922f976fb94503b9b16c204818790",
+          "files": "84d8001ed5966084957280d4a1740b5f600b0f3738e16d339a5e431eb13b96a2",
+          "commit": "138e0f687c17"
+        }
+      ],
+      "prompt": "d42fa22010d08bd01eaf6563b777ec556d6392c6858a12920bdba13b426e9e8f",
+      "promise": "870942c6d0720ccb23220b8e1a45f0f3165dfb6fd13072d28d8cf64a287e26af"
+    },
+    {
+      "kind": "reconstructed",
+      "unit": "justfile-setup",
+      "date": "2026-12-24",
+      "made": "2027-01-02",
+      "entry": "justfile-authoring",
+      "basis": "inferred",
+      "scope": "load",
+      "evidence": "docs/prompts.md: twelve requests run on 2026-12-24, cut after the skill loaded; the twelve are the prompts of its first commit. The copy was the one installed for the user: evals/prompt-cookbook-assistant.md",
+      "copies": [
+        {
+          "version": "1.11.0",
+          "trigger": "205265985212750abaae5e88ed1bf26de5a17d081fcdde7db0ffaa7dea294fe6",
+          "files": "78f5af36aab2efb052b5e0cd82a88b5551bfb4cabe538dc4cd76ddb854c57894",
+          "commit": "138e0f687c17"
+        }
+      ],
+      "prompt": "f74bb2b085c422afd43569afb337e7e50fa635e291d84bae57aee92f5ae2f054",
+      "promise": "dd357b4f9533a9b26f4f872d69ae671de6849e0015c235db36a411aba0904fc7"
+    },
+    {
+      "kind": "reconstructed",
+      "unit": "check-machine",
+      "date": "2026-12-30",
+      "made": "2027-01-02",
+      "entry": "rigz-cli",
+      "basis": "inferred",
+      "scope": "load",
+      "evidence": "docs/prompts.md: run twice each on 2026-12-30, without a shell; load checks",
+      "copies": [
+        {
+          "version": "2.0.0",
+          "trigger": "8783c992e7d07b61e99597ec4489bc87c6e6e4c4725dac135629893847984c36",
+          "files": "a715142aed116aa53e32419436a3934379748ca033327e0d4dc045e13d34c063",
+          "commit": "cf062131ddaa"
+        },
+        {
+          "version": "2.1.0",
+          "trigger": "8783c992e7d07b61e99597ec4489bc87c6e6e4c4725dac135629893847984c36",
+          "files": "088b36ba723e0c70ed774bbf452e6924035ba9dca109864043f16e158718220a",
+          "commit": "5291b74e6c54"
+        },
+        {
+          "version": "2.1.0",
+          "trigger": "8783c992e7d07b61e99597ec4489bc87c6e6e4c4725dac135629893847984c36",
+          "files": "fe912499758287a1b2611d24f0689719ed7a34d865916c8e003e278c4919b44c",
+          "commit": "6cc7f96615ba"
+        },
+        {
+          "version": "2.2.0",
+          "trigger": "5814a4d3a7dbebc44220bd2b49c3d168807b77af40a504ddf111127683aa23c7",
+          "files": "2d885f1833fd5afa825bd2f77415682cc4d06da7750598457fc913de65ba7926",
+          "commit": "e9971a720da2"
+        },
+        {
+          "version": "2.2.0",
+          "trigger": "5814a4d3a7dbebc44220bd2b49c3d168807b77af40a504ddf111127683aa23c7",
+          "files": "1c1d1b7ea47cdcccc24d225e31406577a03e1ed8bc5f617c1aa4a79ec584e0c1",
+          "commit": "b39488b5bb48"
+        },
+        {
+          "version": "2.2.1",
+          "trigger": "c3f6bb92a7a0a74390d0de894fb240adc1771c0e43a3733fcd52f7f99bdccdd3",
+          "files": "b4f2e9962e8927fea989407f410e89dbef1c562d23419813d5675ebaf272fcfd",
+          "commit": "211c2b44be2d"
+        }
+      ],
+      "prompt": "a73c045ae6bf01befb1a01847de66814f4ef203dcb893308d5b2300604224d60",
+      "promise": "5488663094fe06ac542f2086f17b1038c5a54f34e8812c242afec0dbb9d7550d"
+    },
+    {
+      "kind": "reconstructed",
+      "unit": "rigz-overlay",
+      "date": "2026-12-30",
+      "made": "2027-01-02",
+      "entry": "rigz-overlay-authoring",
+      "basis": "inferred",
+      "scope": "load",
+      "evidence": "docs/prompts.md: run twice each on 2026-12-30, without a shell; load checks",
+      "copies": [
+        {
+          "version": "1.0.0",
+          "trigger": "3eeb5f005c5184c11790cc303a92d0c2a1a263776b6285c059a1888e36d41adb",
+          "files": "c53f7033aeb88827bfd08119358b827237ba110506d9af8a7991790bb31d3e28",
+          "commit": "5291b74e6c54"
+        },
+        {
+          "version": "1.1.0",
+          "trigger": "3eeb5f005c5184c11790cc303a92d0c2a1a263776b6285c059a1888e36d41adb",
+          "files": "e65eff003e4681508d2798d42d661453fe3fc6b65ec1fd30847e65796e30068f",
+          "commit": "6cc7f96615ba"
+        },
+        {
+          "version": "1.2.0",
+          "trigger": "516dbf0768e9d98e89f62415950f99441cd0945abac7c0e99211469879e13611",
+          "files": "197cdf2940a0fbb02dda56b5c23de62f8215018fc499e7a531f69d42a7177800",
+          "commit": "e9971a720da2"
+        },
+        {
+          "version": "1.3.0",
+          "trigger": "516dbf0768e9d98e89f62415950f99441cd0945abac7c0e99211469879e13611",
+          "files": "024742a85d603566273ceae019260210eca4cb15f3e382381d970b42e5be29ed",
+          "commit": "a850a19692a1"
+        },
+        {
+          "version": "1.3.0",
+          "trigger": "516dbf0768e9d98e89f62415950f99441cd0945abac7c0e99211469879e13611",
+          "files": "94fac0cb07c9db04ac7b364acf7756bbe4e3dd630fd8c1d4a3d75a90310ba3c7",
+          "commit": "4b501a6535c2"
+        },
+        {
+          "version": "1.4.0",
+          "trigger": "516dbf0768e9d98e89f62415950f99441cd0945abac7c0e99211469879e13611",
+          "files": "3d0b349aebf519a3c5a67587008e96b0ba7966a12571f74944b7c5c4e934bf75",
+          "commit": "67b0cd95afce"
+        },
+        {
+          "version": "1.4.0",
+          "trigger": "516dbf0768e9d98e89f62415950f99441cd0945abac7c0e99211469879e13611",
+          "files": "fe6984834590032bc37db43884b039e852a97aceff33f3e9454db5af670ca76b",
+          "commit": "714fc58f8baf"
+        },
+        {
+          "version": "1.4.1",
+          "trigger": "516dbf0768e9d98e89f62415950f99441cd0945abac7c0e99211469879e13611",
+          "files": "fa4245e9362ac13f90ab2f064ca42d92c8772d6af6fc05c87fc820dfc8ff3f3e",
+          "commit": "0fe265cb361e"
+        },
+        {
+          "version": "1.4.1",
+          "trigger": "516dbf0768e9d98e89f62415950f99441cd0945abac7c0e99211469879e13611",
+          "files": "9354b95f0c114a117a88a2219a0f28b5262f015b9a52171ee1f25213de8d485d",
+          "commit": "22b22901dbdb"
+        },
+        {
+          "version": "1.5.0",
+          "trigger": "4a96545f088dd93e5bd15c22a1a205cdf63023f28d6db91c5d87f72df71d2f6c",
+          "files": "7045cfa6b46136961d0e054b3d2edd681ea6f27eb5c917c78ce9b5341090a227",
+          "commit": "b39488b5bb48"
+        },
+        {
+          "version": "1.5.0",
+          "trigger": "4a96545f088dd93e5bd15c22a1a205cdf63023f28d6db91c5d87f72df71d2f6c",
+          "files": "64a78b946fd32c958bbd52bfbf1e26e96215072ce8d7f617e71cb1268283eb60",
+          "commit": "189d017ae06a"
+        }
+      ],
+      "prompt": "6ca764b8dac98e128b6b6f91b14866e3be2006fb106fe11d563407c3f577c6e9",
+      "promise": "6a582f4ccce02a7e0ae331bc70f244fe339c37b481713d46cd5dfbe53cf8b3d4"
+    },
+    {
+      "kind": "reconstructed",
+      "unit": "slow-ci",
+      "date": "2027-01-01",
+      "made": "2027-01-02",
+      "entry": "github-actions-assistant",
+      "basis": "inferred",
+      "scope": "load",
+      "evidence": "docs/prompts.md: run three times on 2027-01-01, without a shell; load checks",
+      "copies": [
+        {
+          "version": "0.1.0",
+          "trigger": "bda5d1c363f620f504f87e43cd51afcdbf77322fc1907e33209989206f398b09",
+          "files": "9ff587a3ecfa44d4b80139e7bd0d5e8a21fe9d4f15e1792e428344df5b0af1ff",
+          "commit": "f7189f40be15"
+        },
+        {
+          "version": "0.1.1",
+          "trigger": "bda5d1c363f620f504f87e43cd51afcdbf77322fc1907e33209989206f398b09",
+          "files": "41ff341d21b3960e03048f15c482898b9461a2f9eeb81d322126eff693fac2e8",
+          "commit": "e878b97a650b"
+        }
+      ],
+      "prompt": "824eb9cfc0d1657b23d969d0129305d5526cea66d77bf38de9daf77a64634c32",
+      "promise": "0d3c57ec6cc762746125de022caa8ba52cfc6329cb2817678784048de295022c"
+    },
+    {
+      "kind": "reconstructed",
+      "unit": "what-exists",
+      "date": "2027-01-01",
+      "made": "2027-01-02",
+      "entry": "tech-survey-assistant",
+      "basis": "inferred",
+      "scope": "full",
+      "evidence": "docs/prompts.md: three load checks on 2027-01-01, and one run to its end in a small repository",
+      "copies": [
+        {
+          "version": "0.1.0",
+          "trigger": "c10814f09d74fbe815afcb54393d276103c4df5f45da5f0bb53a50f29df16059",
+          "files": "3d2d2c0cbef7e4c1a03c4796e442d66b7fc6a269b7b1788d7c829ca800587782",
+          "commit": "eecc94a8fbb8"
+        },
+        {
+          "version": "0.1.1",
+          "trigger": "c10814f09d74fbe815afcb54393d276103c4df5f45da5f0bb53a50f29df16059",
+          "files": "e65d91053f3732ba988eb1ec0578c1bd282395a023beee0ad643b1697ed83f31",
+          "commit": "93e03be8feed"
+        }
+      ],
+      "prompt": "fcdcae4ffcb471f38364f7695ae4d91090765de3c15252868fc63eee204a2696",
+      "promise": "def2f07ad5ef14ab49058b1a6521c213cd33cc33a9bde7cf01baff502d6d3284"
+    }
+  ]
 }
