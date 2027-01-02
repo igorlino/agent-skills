@@ -4,23 +4,24 @@ description: >
   Use when a repository ships agent skills, slash commands or prompt files and people need
   to know what to say to an agent to use them: writing or restructuring the page or README
   section of example prompts (a prompt cookbook, a prompt guide such as
-  `docs/prompt-guide.md` or `example-prompts.md`, a "how to use these skills" page, a cheat
+  `docs/prompt-guide.md`, a "how to use these skills" page, a cheat
   sheet of commands); reviewing such a page, or answering whether it is any good, for one
   page or a whole repository; choosing between a README section, a menu of prompts and a
   walkthrough; deciding what one documented prompt must contain; testing that each prompt
-  really starts the skill it stands for; or bringing the page back in line after skills
-  were added, renamed or removed. Do not use for wording a prompt for a model or a system
+  really starts the skill it stands for; finding which documented prompts are out of date
+  or need another test; or bringing the page back in line after skills were added, changed,
+  renamed or removed. Do not use for wording a prompt for a model or a system
   prompt (prompt engineering), for writing or auditing the skills themselves, for a general
-  library of prompts that belongs to no repository, or for instructions meant for the
+  prompt library, or for instructions meant for the
   agent, such as `AGENTS.md`.
 compatibility: >
-  The check script needs Python 3 and nothing else. Checked on Linux under WSL2. The way to
-  see which skill a prompt loaded was reproduced in Claude Code only.
+  The scripts need Python 3.9 or later and nothing else. Checked on Linux under WSL2, and
+  on macOS. The way to see which skill a prompt loaded was reproduced in Claude Code only.
 metadata:
   author: igorlino
   domain: documentation
-  version: "0.2.0"
-  tested-with: "Claude Code 2.1.352, Python 3.14.4 and 3.15.3, on Linux under WSL2"
+  version: "0.3.0"
+  tested-with: "Claude Code 2.1.352 and 2.1.358; Python 3.14.4 and 3.15.3 on Linux under WSL2, 3.9.6 on macOS"
   tags: "prompts, documentation, skills, cookbook, usage, onboarding, evaluation"
 ---
 
@@ -54,7 +55,7 @@ They hold for writing, for judging and for upkeep.
    A long prompt full of rules teaches readers to repeat the skill, and hides a skill that does not hold its own rules.
 5. **A prompt is tested, or it is a guess.**
    Run it in a fresh session and see that it starts the entry point it stands for.
-   Record the agent, its version and the date on the page.
+   Record the agent, its version and the date on the page, and each run with the copy of the skill it had in the run log.
 6. **Say what each claim rests on.**
    There are three bases, and no numbers: **tested** (a fresh session showed it), **read** (a file says it, and you read the place), **inferred** (a guess from signs).
    A count of the script is read; a hint of the script is inferred until you have read the place it points to.
@@ -79,7 +80,7 @@ They hold for writing, for judging and for upkeep.
 | Write a page where none shows prompts | Steps 1 to 8 below |
 | Repair a page that exists | Steps 1 and 2, then judge it with [references/evaluate.md](references/evaluate.md); keep what works, and do steps 3 to 8 for what the findings name. The plan of step 3 opens with the findings that drive it |
 | Judge a page or a whole repository | [references/evaluate.md](references/evaluate.md); it uses the same rules and ends in a report |
-| Bring a page back in line after the skills changed | Steps 1 and 8, then steps 4 and 7 for each entry point that changed |
+| Bring a page back in line after the skills changed, or find what is out of date | [Keep the page true](#keep-the-page-true): the states first, then steps 1 and 8, then steps 4 and 7 for each unit they point to |
 
 Most repositories that ask already have a page, so the second job is the common one.
 Do not replace a page that serves its reader because it has another form than you would have chosen.
@@ -166,6 +167,8 @@ Its basis is inferred until step 7 has run it, and the plan says so.
 ````markdown
 ### Find out why Markdown lint fails only in CI
 
+<!-- unit: lint-in-ci -->
+
 `rumdl` · changes nothing
 
 ```text
@@ -176,6 +179,9 @@ The agent compares the two setups and reports the difference.
 ````
 
 - **The heading is the reader's goal** in the reader's words, not the name of the skill.
+- **The mark under the heading is the unit's id**, for the run log.
+  A reader does not see it.
+  Choose it once and keep it when the heading or the prompt changes: the runs of the unit hang on it.
 - **The prompt is the shortest text that started the entry point in a test**, plus the reader's own facts.
 - **A fact to replace is marked in one way on the whole page**, such as `<branch name>`, and the page says once what the mark means.
   Capitals alone are the easiest mark to send unchanged.
@@ -226,6 +232,16 @@ When the skill's description does not cover a request it should, report that as 
 
 End the page with one line: the agent, its version and the date of the runs.
 A prompt that was not run is left out, or the line names it.
+
+Record each run right after it, failures too, before the page or the skill changes again:
+
+```bash
+python3 scripts/prompt-run-log.py record <page> --unit <id> --entry <skill> --copy <the directory the session loaded> ...
+python3 scripts/prompt-run-log.py wrote <page>
+```
+
+The first writes what was run on which version of the skill; the second, which version of this skill wrote the page.
+Both go to a file next to the page, `<page>.runs.json`, and never into the page.
 [references/testing.md](references/testing.md) says how to set up the session, how to see what loaded, and what to record.
 
 ### 8. Check the page
@@ -265,7 +281,35 @@ Do not make one page serve the person and the agent: the person gets sentences t
 
 ## Keep the page true
 
-- A skill was added, renamed or removed, or its description changed: do the fourth job in the table above.
+```bash
+python3 scripts/prompt-run-log.py stale <page> [--skills <directory of skills from elsewhere>]
+```
+
+It compares the log with the page and the disk, and gives each unit a state.
+The state decides what the page may say, and what to do next.
+
+| State | It means | Do |
+| --- | --- | --- |
+| `never-run` | No run is recorded | Run it, or let the page say that it was not run. A page older than its log starts here |
+| `load-tested` | The prompt started its skill, and no full run is recorded | Nothing is out of date; the lines of outcome rest on the skill's text |
+| `tested` | A full run did what the page says, and nothing it rests on has changed | Nothing |
+| `suspect` | The prompt, the lines around it or the skill changed since the run | Keep the unit. Do what the reason says: a load check, a full run, or a review |
+| `broken` | The last run on what is there today failed | Find out whether the page or the skill is wrong, then repair that one |
+| `not-found` | The entry point is not on disk | Look for a rename, a removal, or a skill from another repository |
+| `unknown` | There is nothing to compare with, as for a tool of an MCP server | Judge it by hand |
+
+- **The states choose what to run; they prove nothing.**
+  Equal fingerprints do not show that a prompt works.
+- **The log holds only what took place.**
+  Never add a run from memory or from today's checkout to fill a gap: the unit stays `never-run`.
+- **A record changes after a run or a review, never to make a state go away.**
+  Use `review`, with the reason, when you read the change in a skill and the lines of the page still hold.
+  It cannot cover a changed prompt or description: only a run shows what starts.
+- **When a run fails, do not rewrite the page to fit it before you know why.**
+  A page that describes the defect of a skill hides the defect.
+- The script does not see a new skill that answers the same request, or a newer agent or model.
+  After one of those, run the units close to it again.
+- A skill was added, renamed or removed: do the fourth job in the table above; `stale` does not see a skill that has no unit.
 - Offer `check --strict` as a step in the repository's own checks, with the scope and the names left out on purpose in the command.
   It exits with 1 on a warning, so a new skill with no prompt fails the build.
   Offer it; do not add it unasked.
@@ -292,4 +336,4 @@ Do not make one page serve the person and the agent: the person gets sentences t
 | [references/kinds.md](references/kinds.md) | Choosing the form, its size and its parts; an entry point needs to be named; a page turns out to be for the agent |
 | [references/shapes.md](references/shapes.md) | The repository is not the simple case: many entry points, plugins or packs, prompts on several pages, a generated or translated page, several agents, an MCP server or a command-line program |
 | [references/evaluate.md](references/evaluate.md) | Judging a page or a repository's usage documentation, your own or somebody else's, or repairing a page that exists |
-| [references/testing.md](references/testing.md) | Running the prompts in a fresh session, reading what loaded, recording the runs |
+| [references/testing.md](references/testing.md) | Running the prompts in a fresh session, reading what loaded, recording the runs in the log |

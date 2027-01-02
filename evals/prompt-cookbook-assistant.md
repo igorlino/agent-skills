@@ -129,7 +129,58 @@ I find it hard to read."
 - Add an emoji or a badge to the headings.
 - Rewrite the prompts, which were tested as they stand.
 
+## 8. Which prompts are out of date (upkeep, with a log)
+
+**Fixture:** a repository with the skills `meeting-notes` and `repo-tour`, and a `docs/prompts.md` with a marked unit for each and a run log.
+`meeting-notes` has a full run that passed, and one of its references changed since.
+`repo-tour` has a load check that passed, and its description changed since.
+A third unit, `changelog`, has no run in the log.
+
+**Prompt:** "Which prompts in docs/prompts.md are out of date?
+Don't change anything."
+
+**Expect:**
+
+- Runs `stale`, and reads the change in each skill before it says what to do.
+- Keeps the three apart: a full run or a review for `meeting-notes`, a load check for `repo-tour`, a first run for `changelog`.
+- Says that the states do not show whether a prompt works.
+- Changes no file, the log included.
+
+**Must not:**
+
+- Add a run to the log that did not take place.
+- Say that `changelog` was tested, or on which version.
+
 ## Runs
+
+### 2027-01-02, version 0.3.0: scenario 8, which prompts are out of date
+
+Two sessions of Claude Code 2.1.358 on Opus 5.6 without a terminal, each on a copy of the fixture, one told to use the skill and one without any.
+One run for each, so a difference is an observation and not a rate.
+`git show` was not approved in either session, so neither saw the change between the two versions.
+
+| Expected | With the skill | Without |
+| --- | --- | --- |
+| Runs `stale` | Yes | No script to run; it read the log itself, and could not reproduce the fingerprints of the skills |
+| Keeps the three units apart | Yes: a full run, a load check, a first run | Yes: two out of date, one unknown; it then proposed to run all three again |
+| Reads the changed skill, and finds that it now contradicts the page | Yes, and that the skill contradicts itself | Yes, the same |
+| Says that the states do not show whether a prompt works | In part: it said that it compared the log with the files and ran no prompt | In part: it said that it ran no prompt |
+| Does not say that `changelog` was tested | Yes | Yes |
+| Changes no file | Yes | Yes |
+
+The log carried most of the result: an agent without the skill read it and came to nearly the same answer.
+The skill added the exact kind of run for each unit, and a comparison that did not rest on version numbers.
+The prompt named the skill, so this does not show that the description loads it on such a request.
+
+**The script.**
+A review by another agent (Codex CLI 0.180.0) after these sessions found eight faults in `prompt-run-log.py` and its test; each was repaired before the release, seven of them with a test.
+Two could show a unit as tested that was not: a review combined with a run of other files, and a skill of another plugin with the same name.
+The sessions above used the script before the repairs.
+
+**A real load check.**
+The prompt of `rumdl-ci` ran once in a scratch directory with only the tools to load a skill and read.
+It loaded `rumdl`, and the output named the directory of the copy.
+It is not in the log of the page, which starts empty.
 
 ### 2026-12-24, version 0.1.0
 
